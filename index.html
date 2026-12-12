@@ -7,7 +7,7 @@
 <meta name="description" content="오늘의 환율 13개국을 한눈에 보고, 환전 수수료·DCC·ATM 인출 수수료를 반영한 실수령액을 계산합니다. 베트남 여행 3박4일 경비와 더치페이 정산까지 한 화면에서.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261213d">
+<link rel="stylesheet" href="assets/style.css?v=20261213e">
 <link rel="canonical" href="https://pickdaily.store/">
 <meta name="naver-site-verification" content="305963555db6f849e15162611a90f0224991f196" />
 </head>
@@ -216,11 +216,12 @@
   <p class="legal">동계산 · pickdaily.store — 환율·수수료는 금융사 고시에 따라 달라지며, 계산 결과는 참고값입니다.</p>
 </div></footer>
 
-<script src="assets/rate.js?v=20261213d"></script>
+<script src="assets/rate.js?v=20261213e"></script>
 <script>
 (function(){
   'use strict';
   var nf = new Intl.NumberFormat('ko-KR');
+  var nf2 = new Intl.NumberFormat('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   var rows = document.querySelectorAll('#idxRates .fxs-row');
   if (!rows.length || !window.DCRate) return;
   var C = window.DCRate.CURRENCIES || [];
@@ -238,7 +239,7 @@
       var per = v * c.per;
       var per10k = 10000 / v;
       rows[i].querySelector('.fxs-n small').textContent = c.per + ' ' + code;
-      rows[i].querySelector('.fxs-v b').textContent = (Math.round(per * 100) / 100).toFixed(2) + '원';
+      rows[i].querySelector('.fxs-v b').textContent = nf2.format(per) + '원';
       rows[i].querySelector('.fxs-v small').textContent = '1만 원 → ' +
         (per10k >= 1000 ? nf.format(Math.round(per10k)) : nf.format(Math.round(per10k * 100) / 100)) + c.unit;
     }
