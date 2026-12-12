@@ -28,6 +28,13 @@
   - 카페24 DNS는 루트 A 레코드를 1개만 허용합니다. GitHub 권장 4개 중 1개만 넣은 상태이며 동작에는 문제 없습니다.
 - `https_enforced`가 꺼져 있어 `http://pickdaily.store`도 열립니다. Settings → Pages에서 **Enforce HTTPS**를 체크하면 http가 https로 넘어갑니다.
 
+## 검색엔진 등록 상태 (2026-12-12)
+
+- **Google 서치콘솔**: 속성 `URL 접두어 https://pickdaily.store/` (계정 `lineagek7@gmail.com`), 2026-12-12 소유권 확인 완료.
+  - 소유 확인 파일 `googleec793e85bb1a114a.html`은 저장소 루트에 **계속 두어야** 합니다(지워도 인증이 즉시 풀리진 않지만, 재확인 때 필요).
+  - `sitemap.xml` 제출됨(상태 성공). 색인 생성 요청: `/`, `/fx.html`, 가이드 3편 + `vietnam-trip-budget-3nights.html`.
+- **네이버 서치어드바이저**: 미등록. 원격 브라우저에서 네이버 로그인이 세션으로 남지 않아(QR 승인 후에도 로그인 페이지로 돌아옴) 로그인 단계에서 막힘. → 폰에서 직접 사이트 등록 후 받은 확인 코드(메타태그) 또는 확인 파일을 이 폴더에 넣고 push 하면 인증 가능.
+
 ## 사이트 수정 후 배포
 
 이 폴더에서 파일을 고친 뒤:
