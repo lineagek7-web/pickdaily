@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://open.er-api.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261213c">
+<link rel="stylesheet" href="assets/style.css?v=20261213d">
 <link rel="canonical" href="https://pickdaily.store/fx.html">
 </head>
 <body>
@@ -153,6 +153,7 @@
             </div>
           </div>
 
+          <div id="directWrap">
           <p class="fold-label" style="margin-top:16px">직접 환율 <span class="hint" id="directHint">— 은행 앱에 적힌 100엔당 값</span></p>
           <div class="direct-line">
             <span class="direct-unit">원 /</span>
@@ -161,6 +162,7 @@
             <button type="button" class="btn btn-ghost direct-reset" id="directReset">오늘 환율로</button>
           </div>
           <p class="note" style="margin:8px 0 0">원화를 넣고 바꿀 때만 적용됩니다. 직접 넣은 값은 이 화면에서만 쓰이고, 새로고침하면 오늘 환율로 돌아갑니다.</p>
+          </div>
         </div>
       </div>
 
@@ -319,7 +321,7 @@
   <p class="legal">동계산 · pickdaily.store — 환율·수수료는 금융사 고시에 따라 달라지며, 계산 결과는 참고값입니다.</p>
 </div></footer>
 
-<script src="assets/rate.js?v=20261213c"></script>
+<script src="assets/rate.js?v=20261213d"></script>
 <script>
 (function(){
   'use strict';
@@ -636,6 +638,7 @@
     $('directHint').textContent = '— 은행 앱에 적힌 ' + to.per + to.code + '당 값';
     $('directRate').value = S.direct > 0 ? S.direct : '';
     $('directRate').placeholder = '오늘 ' + krw2(rateOf(S.to) * to.per) + '원';
+    $('directWrap').hidden = S.from !== 'KRW';
     updateCmpLabels();
   }
 
@@ -978,9 +981,9 @@
         (CMP.mode === 'KRW' ? money(got, CMP.cur) + ' ' + c.code : nf0.format(Math.round(got)) + ' 원') + '</b></div>' +
       '<div class="row"><span>차이</span><b>' + (diffKrw > 0 ? '+' : (diffKrw < 0 ? '−' : '')) + nf0.format(Math.round(Math.abs(diffKrw))) + ' 원</b></div>' +
       (CMP.mode === 'KRW'
-        ? '<div class="row"><span>' + esc(c.unit) + '로 환산</span><b>' + (diffLocal > 0 ? '+' : (diffLocal < 0 ? '−' : '')) + money(Math.abs(diffLocal), CMP.cur) + ' ' + c.code + '</b></div>'
+        ? '<div class="row"><span>' + esc(c.unit) + josa(c.unit, '으로', '로') + ' 환산</span><b>' + (diffLocal > 0 ? '+' : (diffLocal < 0 ? '−' : '')) + money(Math.abs(diffLocal), CMP.cur) + ' ' + c.code + '</b></div>'
         : '') +
-      '<div class="row"><span>평가</span><b><span class="delta ' + cls + '">' + word + (kind === 'even' ? '' : ' · ' + pct.toFixed(1) + '%') + '</span></b></div>';
+      '<div class="row"><span>평가</span><b><span class="delta ' + cls + '">' + word + (kind === 'even' ? '' : ' · ' + pct.toFixed(pct < 1 ? 2 : 1) + '%') + '</span></b></div>';
 
     out.innerHTML = rows;
     $('cmpTag').textContent = CMP.mode === 'KRW' ? '적용 환율' : '원화 환산';
