@@ -19,21 +19,22 @@
 | `robots.txt` / `sitemap.xml` | `https://pickdaily.store` 기준 |
 | `ads.txt` | 승인 후 게시자 ID 교체 필요 (`pub-0000000000000000`) |
 
-## 배포 상태 (2026-12-12)
+## 배포 상태 (2026-12-12 라이브)
 
+- **사이트 주소: https://pickdaily.store** (HTTPS 인증서 발급 완료, Let's Encrypt, 만료 2027-03-12)
+- 호스팅: GitHub Pages — 저장소 `lineagek7-web/pickdaily` (공개), 브랜치 `main` / `/ (root)`
 - 도메인: 카페24 등록, 만료 2027-08-27 (자동연장 카드 미등록)
-- DNS(카페24, nhi0408): `pickdaily.store` A → `185.199.108.153`, `www` CNAME → `lineagek7-web.github.io`
+- DNS(카페24, nhi0408): `pickdaily.store` A → `185.199.108.153`, `www` CNAME → `lineagek7-web.github.io`(www는 apex로 301)
   - 카페24 DNS는 루트 A 레코드를 1개만 허용합니다. GitHub 권장 4개 중 1개만 넣은 상태이며 동작에는 문제 없습니다.
-- GitHub: 공개 저장소 `pickdaily` 생성과 Pages 활성화는 Pickle의 GitHub 앱 권한(`createRepository`, `pages=write`)이 없어 사용자가 직접 해야 합니다.
+- `https_enforced`가 꺼져 있어 `http://pickdaily.store`도 열립니다. Settings → Pages에서 **Enforce HTTPS**를 체크하면 http가 https로 넘어갑니다.
 
-## 배포 절차 (남은 단계)
+## 사이트 수정 후 배포
 
-1. GitHub → New repository → 이름 `pickdaily`, **Public**, README 없이 생성
-2. 이 폴더 내용 전체를 `main` 브랜치 루트에 업로드 (Pickle이 대신 push 가능)
-3. Settings → Pages → Source `Deploy from a branch` / `main` / `/ (root)` 저장
-4. 몇 분 뒤 `https://pickdaily.store/` 접속 확인, `https://pickdaily.store/ads.txt`·`sitemap.xml` 확인
-5. Settings → Pages → Custom domain에 `pickdaily.store`가 잡혔는지 확인하고 **Enforce HTTPS** 체크
-6. Google Search Console에 도메인 등록 → sitemap 제출
+이 폴더에서 파일을 고친 뒤:
+
+    git add -A && git commit -m "수정 내용" && git push origin main
+
+1~2분 뒤 `https://pickdaily.store/`에 반영됩니다. 글을 추가하면 `sitemap.xml`과 `guide/index.html`도 같이 갱신하세요.
 
 > github.io 주소로 애드센스를 신청하면 `ads.txt`를 도메인 루트에 둘 수 없어 반려됩니다. **자체 도메인 + GitHub Pages** 조합이면 호스팅비 0원입니다.
 
