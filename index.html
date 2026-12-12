@@ -216,14 +216,15 @@
   <p class="legal">동계산 · pickdaily.store — 환율·수수료는 금융사 고시에 따라 달라지며, 계산 결과는 참고값입니다.</p>
 </div></footer>
 
-<script src="assets/rate.js"></script>
+<script src="assets/rate.js?v=20261213"></script>
 <script>
 (function(){
   'use strict';
   var nf = new Intl.NumberFormat('ko-KR');
   var rows = document.querySelectorAll('#idxRates .fxs-row');
   if (!rows.length || !window.DCRate) return;
-  var C = window.DCRate.CURRENCIES;
+  var C = window.DCRate.CURRENCIES || [];
+  if (!C.length) return;
   function meta(code){
     for (var i = 0; i < C.length; i++) if (C[i].code === code) return C[i];
     return null;

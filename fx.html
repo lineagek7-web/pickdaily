@@ -319,7 +319,7 @@
   <p class="legal">동계산 · pickdaily.store — 환율·수수료는 금융사 고시에 따라 달라지며, 계산 결과는 참고값입니다.</p>
 </div></footer>
 
-<script src="assets/rate.js"></script>
+<script src="assets/rate.js?v=20261213"></script>
 <script>
 (function(){
   'use strict';
@@ -337,9 +337,16 @@
   }
   function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
 
-  var CURR = window.DCRate.CURRENCIES;
+  var LOADER = window.DCRate || {};
+  var CURR = LOADER.CURRENCIES || [];
   var BY = {};
   for (var i = 0; i < CURR.length; i++) BY[CURR[i].code] = CURR[i];
+  if (!CURR.length){
+    /* 환율 로더가 옛 버전으로 캐시된 경우 — 페이지를 살려 두고 안내만 남깁니다 */
+    var only = document.getElementById('ratesNote');
+    if (only) only.textContent = '환율 데이터를 불러오지 못했습니다. 새로고침해 주세요.';
+    return;
+  }
 
   var RATES = {};
   var DATA = null;
