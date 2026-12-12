@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://open.er-api.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261213b">
+<link rel="stylesheet" href="assets/style.css?v=20261213c">
 <link rel="canonical" href="https://pickdaily.store/fx.html">
 </head>
 <body>
@@ -319,7 +319,7 @@
   <p class="legal">동계산 · pickdaily.store — 환율·수수료는 금융사 고시에 따라 달라지며, 계산 결과는 참고값입니다.</p>
 </div></footer>
 
-<script src="assets/rate.js?v=20261213b"></script>
+<script src="assets/rate.js?v=20261213c"></script>
 <script>
 (function(){
   'use strict';
@@ -688,7 +688,8 @@
     S.from = S.to;
     S.to = tmp;
     S.direct = 0; S.directTo = null;
-    S.amount = Math.max(0, Math.round(v));
+    var f = Math.pow(10, BY[S.from].dec);
+    S.amount = Math.max(0, Math.round(v * f) / f);
     syncCalc();
     calc();
   });
@@ -784,7 +785,7 @@
         : '1 ' + to.code + ' = ' + krw2(r.tr) + '원']);
     } else {
       var cross = r.tr > 0 ? r.fr / r.tr : 0;
-      rows.push(['적용 환율', '1 ' + from.code + ' = ' + (cross >= 100 ? nfd(0).format(cross) : nfd(2).format(cross)) + ' ' + to.code]);
+      rows.push(['적용 환율', '1 ' + from.code + ' = ' + (cross >= 1000 ? nfd(0).format(cross) : nfd(2).format(cross)) + ' ' + to.code]);
     }
 
     if (feePct > 0){
@@ -800,7 +801,7 @@
       rows.push(['원화 1만 원당', money(net / amt * 10000, to.code) + ' ' + to.code]);
     } else {
       rows.push(['원화로 환산', nf0.format(Math.round(net * r.tr)) + '원']);
-      rows.push([from.code + ' 1단위', krw2(r.fr) + '원']);
+      rows.push(['원화 1만 원어치', money(r.fr > 0 ? 10000 / r.fr : 0, from.code) + ' ' + from.code]);
     }
 
     var html = '';
