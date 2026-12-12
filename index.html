@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>동계산 | 베트남 환전·여행경비 계산기</title>
-<meta name="description" content="베트남 여행 전에 실제로 낼 돈을 계산합니다. 환전 수수료·DCC·ATM 인출 수수료를 반영한 실수령 동, 3박4일 경비, 더치페이 정산까지 한 화면에서.">
+<title>동계산 | 환전 계산기·오늘의 환율·여행경비</title>
+<meta name="description" content="오늘의 환율 13개국을 한눈에 보고, 환전 수수료·DCC·ATM 인출 수수료를 반영한 실수령액을 계산합니다. 베트남 여행 3박4일 경비와 더치페이 정산까지 한 화면에서.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/style.css">
@@ -42,17 +42,62 @@
     <div class="hero-visual">
       <div class="preview">
         <span class="tag">예시 · 공항 환전소</span>
-        <p class="amount">8,451,957<span class="unit">동</span></p>
-        <p class="sub">500,000원 · 100동당 5.62원 · 수수료 5%</p>
+        <p class="amount">9,332,024<span class="unit">동</span></p>
+        <p class="sub">500,000원 · 100동당 5.09원 · 수수료 5%</p>
         <div class="rows">
-          <div><span>100동당 실효 환율</span><b>5.92원</b></div>
-          <div><span>수수료 없을 때와 차이</span><b class="down">−444,840동</b></div>
+          <div><span>100동당 실효 환율</span><b>5.36원</b></div>
+          <div><span>수수료 없을 때와 차이</span><b class="down">−491,159동</b></div>
         </div>
         <div class="preview-foot">
           <span>같은 50만 원, 은행 창구(1.5%)라면</span>
-          <b>8,763,345동</b>
+          <b>9,675,835동</b>
         </div>
       </div>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="fx-strip">
+      <div class="fxs-head">
+        <div>
+          <p class="eyebrow">Daily exchange rates</p>
+          <h2>오늘의 환율</h2>
+        </div>
+        <a class="fxs-more" href="fx.html#rates">13개국 전체 · 계산기 →</a>
+      </div>
+      <div class="fxs-rows" id="idxRates">
+        <a class="fxs-row" href="fx.html?to=VND#calc" data-cur="VND">
+          <span class="fxs-f" aria-hidden="true">🇻🇳</span>
+          <span class="fxs-n"><b>베트남</b><small>100 VND</small></span>
+          <span class="fxs-v"><b>5.09원</b><small>1만 원 → 196,554동</small></span>
+          <span class="fxs-go" aria-hidden="true">↗</span>
+        </a>
+        <a class="fxs-row" href="fx.html?to=JPY#calc" data-cur="JPY">
+          <span class="fxs-f" aria-hidden="true">🇯🇵</span>
+          <span class="fxs-n"><b>일본</b><small>100 JPY</small></span>
+          <span class="fxs-v"><b>821.88원</b><small>1만 원 → 1,217엔</small></span>
+          <span class="fxs-go" aria-hidden="true">↗</span>
+        </a>
+        <a class="fxs-row" href="fx.html?to=USD#calc" data-cur="USD">
+          <span class="fxs-f" aria-hidden="true">🇺🇸</span>
+          <span class="fxs-n"><b>미국</b><small>1 USD</small></span>
+          <span class="fxs-v"><b>1,324.50원</b><small>1만 원 → 7.55달러</small></span>
+          <span class="fxs-go" aria-hidden="true">↗</span>
+        </a>
+        <a class="fxs-row" href="fx.html?to=CNY#calc" data-cur="CNY">
+          <span class="fxs-f" aria-hidden="true">🇨🇳</span>
+          <span class="fxs-n"><b>중국</b><small>1 CNY</small></span>
+          <span class="fxs-v"><b>198.97원</b><small>1만 원 → 50.26위안</small></span>
+          <span class="fxs-go" aria-hidden="true">↗</span>
+        </a>
+        <a class="fxs-row" href="fx.html?to=THB#calc" data-cur="THB">
+          <span class="fxs-f" aria-hidden="true">🇹🇭</span>
+          <span class="fxs-n"><b>태국</b><small>1 THB</small></span>
+          <span class="fxs-v"><b>39.03원</b><small>1만 원 → 256.21밧</small></span>
+          <span class="fxs-go" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="fxs-note" id="idxRatesNote">시장 기준 환율 · 하루 단위 갱신 · 오늘 발표된 데이터가 아닙니다.</p>
     </div>
   </div></section>
 
@@ -83,6 +128,7 @@
       </a>
     </div>
     <div class="quicklinks">
+      <a href="fx.html#rates">오늘의 환율 13개국 →</a>
       <a href="fx.html#atm">ATM 인출 원화 환산 →</a>
       <a href="guide/vietnam-trip-budget-3nights.html">3박4일 경비 예시 보기 →</a>
       <a href="guide/index.html">전체 가이드 4편 →</a>
@@ -101,7 +147,7 @@
       </div>
       <aside class="statcard">
         <p class="eyebrow">숫자로 보면</p>
-        <div class="stat"><b>444,840동</b><span>50만 원을 공항에서 바꿀 때 수수료 5%로 사라지는 금액</span></div>
+        <div class="stat"><b>491,159동</b><span>50만 원을 공항에서 바꿀 때 수수료 5%로 사라지는 금액</span></div>
         <div class="stat"><b>3~7%</b><span>카드 결제에서 원화(DCC)를 골랐을 때 더 내는 비율</span></div>
         <div class="stat"><b>0~1만 5천 원</b><span>같은 500만동을 ATM에서 뽑아도 은행에 따라 갈리는 수수료</span></div>
       </aside>
@@ -143,7 +189,7 @@
     <div class="quicklinks">
       <a href="guide/index.html">전체 가이드 목록 보기 →</a>
     </div>
-    <p class="note" style="margin-top:28px">환율은 실시간이 아닙니다. 계산기에 숫자를 직접 넣어 쓰는 방식이고, 기준 환율은 은행·환전소 앱에서 확인한 값을 넣으시면 됩니다. 마지막 갱신: 2026-12-12.</p>
+    <p class="note" style="margin-top:28px">환율은 무료 공개 API의 시장 기준 값으로 하루 단위로 갱신됩니다. 은행·환전소 고시 환율과는 수수료·마진만큼 차이가 있습니다. 계산기는 숫자를 직접 넣어 쓰는 방식이라, 은행 앱에서 본 환율을 그대로 넣어도 됩니다.</p>
   </div></section>
 </main>
 
@@ -169,5 +215,38 @@
   </div>
   <p class="legal">동계산 · pickdaily.store — 환율·수수료는 금융사 고시에 따라 달라지며, 계산 결과는 참고값입니다.</p>
 </div></footer>
+
+<script src="assets/rate.js"></script>
+<script>
+(function(){
+  'use strict';
+  var nf = new Intl.NumberFormat('ko-KR');
+  var rows = document.querySelectorAll('#idxRates .fxs-row');
+  if (!rows.length || !window.DCRate) return;
+  var C = window.DCRate.CURRENCIES;
+  function meta(code){
+    for (var i = 0; i < C.length; i++) if (C[i].code === code) return C[i];
+    return null;
+  }
+  window.DCRate.load(function(r){
+    for (var i = 0; i < rows.length; i++){
+      var code = rows[i].dataset.cur;
+      var c = meta(code);
+      if (!c) continue;
+      var v = r.rates[code] > 0 ? r.rates[code] : c.fallback;
+      var per = v * c.per;
+      var per10k = 10000 / v;
+      rows[i].querySelector('.fxs-n small').textContent = c.per + ' ' + code;
+      rows[i].querySelector('.fxs-v b').textContent = (Math.round(per * 100) / 100).toFixed(2) + '원';
+      rows[i].querySelector('.fxs-v small').textContent = '1만 원 → ' +
+        (per10k >= 1000 ? nf.format(Math.round(per10k)) : nf.format(Math.round(per10k * 100) / 100)) + c.unit;
+    }
+    var note = document.getElementById('idxRatesNote');
+    if (note) note.textContent = r.failed
+      ? '환율을 불러오지 못해 기본값으로 표시합니다.'
+      : '시장 기준 환율 · ' + (r.label || '하루 단위 갱신') + ' · 은행·환전소 고시와는 수수료만큼 차이가 있습니다.';
+  });
+})();
+</script>
 </body>
 </html>

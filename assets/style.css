@@ -600,3 +600,229 @@ select.sm{padding-right:34px;background-position:right 12px center}
 @media (min-width:641px){
   #modeSeg{max-width:560px}
 }
+
+/* ══ 다국가 환전 (2026-12-13) ═════════════
+   오늘의 환율 표 · 나라 선택 팝업 · 환전 계산 카드 · 딥그린 결과 패널 */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.fx-block{padding:22px 0 6px;scroll-margin-top:78px}
+.fx-col{max-width:700px;margin:0 auto}
+.fx-col.wide{max-width:920px}
+.fx-card{
+  --card-pad:20px;
+  background:#fff;border:1px solid var(--line);border-radius:24px;
+  padding:22px var(--card-pad) var(--card-pad);box-shadow:var(--shadow-sm);
+}
+.fx-card.pulse{box-shadow:0 0 0 3px rgba(14,156,107,.2),0 1px 2px rgba(21,37,28,.05)}
+
+/* 오늘의 환율 */
+.rates-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
+.rates-head .eyebrow{margin:0 0 8px}
+.rates-head h2{margin:0;font-size:clamp(24px,6.2vw,30px);letter-spacing:-.045em;line-height:1.2}
+.rates-date{flex:0 0 auto;margin:6px 0 0;font-size:12.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+.rates-note{margin:13px 0 16px;font-size:12.5px;line-height:1.65;color:#7A5A2E;letter-spacing:-.01em}
+.rates-note strong{color:#5E4318}
+.rates-tools{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.rates-search{position:relative;display:flex;align-items:center;flex:1 1 auto;min-width:0;margin:0;font-weight:500}
+.rates-search svg{position:absolute;left:14px;width:17px;height:17px;color:var(--faint);pointer-events:none}
+.rates-search input{width:100%;height:50px;padding:0 14px 0 40px;border-radius:13px;background:#FBFCF9;font-size:14.5px}
+.rates-base{flex:0 0 auto;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+
+.rate-table{margin:0}
+.rate-row{
+  display:grid;grid-template-columns:minmax(0,1fr) 78px 64px 52px;
+  gap:6px;align-items:center;padding:11px 8px;border-top:1px solid var(--line-2);
+}
+.rate-headrow{border-top:0;background:var(--bg-soft);border-radius:8px;padding:8px;margin-bottom:1px}
+.rate-headrow span{font-size:10.5px;font-weight:700;color:var(--ink-2);line-height:1.35;letter-spacing:0}
+.rate-headrow span:nth-child(2),.rate-headrow span:nth-child(3){text-align:right}
+.rc{display:flex;align-items:center;gap:9px;min-width:0}
+.rc-flag{font-size:20px;line-height:1;flex:0 0 auto}
+.rc-txt{display:flex;flex-direction:column;min-width:0}
+.rc-txt b{font-size:14.5px;font-weight:700;letter-spacing:-.02em;line-height:1.3;color:var(--ink)}
+.rc-txt small{font-size:10.5px;color:var(--muted);line-height:1.3;letter-spacing:0;margin-top:1px}
+.rr,.ra{text-align:right;min-width:0}
+.rr b,.ra b{display:block;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.rr small,.ra small{display:block;font-size:10px;color:var(--muted);white-space:nowrap;margin-top:1px}
+.rate-go{
+  width:100%;height:38px;border:1px solid var(--line);border-radius:10px;background:#F7FAF4;
+  color:var(--accent-deep);font-family:inherit;font-size:11.5px;font-weight:700;letter-spacing:-.02em;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:2px;white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.rate-go:hover{background:var(--accent-soft);border-color:var(--accent-line)}
+.rate-go span{font-size:10px;opacity:.85}
+.rate-empty{margin:14px 2px;font-size:13px;color:var(--muted);text-align:center;line-height:1.6}
+.rates-foot{margin:16px 0 0;font-size:12px;color:var(--muted);line-height:1.65}
+
+/* 환전 계산 카드 */
+.conv-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.conv-head h2{margin:0;font-size:clamp(22px,5.6vw,26px);letter-spacing:-.045em}
+.conv-step{font-size:11.5px;letter-spacing:.12em;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
+.conv-label{font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--muted);margin:20px 0 8px}
+.conv-label-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin:20px 0 8px}
+.conv-label-row .conv-label{margin:0}
+.conv-hint{font-size:11.5px;color:var(--faint);letter-spacing:-.01em}
+
+.cur-field{position:relative}
+.cur-btn{
+  display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:12px 16px;
+  border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);
+  font-family:inherit;text-align:left;cursor:pointer;
+  transition:border-color .15s,box-shadow .15s;
+}
+.cur-btn:hover{border-color:var(--accent-line);box-shadow:var(--shadow-sm)}
+.cur-btn .cf{font-size:30px;line-height:1;flex:0 0 auto}
+.cur-txt{display:flex;flex-direction:column;min-width:0}
+.cur-txt .cn{font-size:20px;font-weight:800;letter-spacing:-.035em;line-height:1.25;color:var(--ink)}
+.cur-txt .cu{font-size:13px;color:var(--muted);margin-top:1px;letter-spacing:-.01em}
+.cur-btn .chev{width:14px;height:9px;margin-left:auto;color:var(--faint);flex:0 0 auto}
+
+.cur-pop{
+  position:absolute;z-index:70;left:0;right:0;top:calc(100% + 6px);
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 26px 46px -24px rgba(21,37,28,.45);padding:8px;
+  max-height:min(62vh,380px);display:flex;flex-direction:column;
+}
+.cur-pop[hidden]{display:none}
+.cur-search{height:44px;margin-bottom:6px;font-size:14.5px;border-radius:11px;background:#FBFCF9;flex:0 0 auto}
+.cur-list{list-style:none;margin:0;padding:0;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0}
+.cur-list li{margin:0}
+.cur-list button{
+  display:flex;width:100%;align-items:center;gap:10px;padding:9px 10px;
+  border:0;border-radius:11px;background:none;font-family:inherit;text-align:left;
+  cursor:pointer;color:var(--ink);
+}
+.cur-list button:hover,.cur-list button[aria-selected="true"]{background:var(--accent-soft)}
+.cur-list .pf{font-size:20px;line-height:1;flex:0 0 auto}
+.cur-list .pt{display:flex;flex-direction:column;min-width:0}
+.cur-list .pt b{font-size:15px;font-weight:700;letter-spacing:-.02em}
+.cur-list .pt small{font-size:11.5px;color:var(--muted)}
+.cur-list .pk{margin-left:auto;color:var(--accent);font-weight:800;font-size:13px}
+.cur-none{padding:12px 10px;font-size:13.5px;color:var(--muted);list-style:none}
+
+.amount-line{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--pine);padding:4px 2px 10px}
+.amount-line input{
+  flex:1 1 auto;min-width:0;width:auto;height:auto;padding:0;border:0;border-radius:0;
+  background:transparent;font-family:inherit;font-size:clamp(34px,10vw,46px);font-weight:800;
+  letter-spacing:-.045em;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--pine);
+}
+.amount-line input:focus{outline:0;border:0;background:transparent;box-shadow:none}
+.amount-unit{flex:0 0 auto;font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+
+.amt-chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
+.amt-chips button{
+  height:44px;padding:0 4px;border:1px solid transparent;border-radius:12px;background:#F1F4EC;
+  color:var(--ink-2);font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;cursor:pointer;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;transition:background .15s,color .15s,border-color .15s;
+}
+.amt-chips button:hover{background:var(--accent-soft);color:var(--accent-deep)}
+.amt-chips button.on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-deep);font-weight:700}
+
+.swap-line{position:relative;display:flex;align-items:center;justify-content:center;margin:18px 0 2px;min-height:56px}
+.swap-line::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.swap-btn{
+  position:relative;width:54px;height:54px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;
+  box-shadow:var(--shadow-sm);transition:transform .2s ease,border-color .15s,color .15s;
+}
+.swap-btn:hover{border-color:var(--accent-line);color:var(--accent-deep);transform:rotate(180deg)}
+.swap-btn svg{width:22px;height:22px}
+
+.fav-row{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin-top:14px}
+.fav-label{font-size:13px;color:var(--muted);letter-spacing:-.01em}
+.fav{
+  border:0;background:none;padding:2px 0;font-family:inherit;font-size:14.5px;font-weight:600;
+  letter-spacing:-.01em;color:var(--ink-2);cursor:pointer;border-bottom:2px solid transparent;line-height:1.4;
+}
+.fav:hover{color:var(--pine)}
+.fav.on{color:var(--pine);font-weight:800;border-bottom-color:var(--pine)}
+
+.fold{margin-top:18px;border-top:1px solid var(--line-2)}
+.fold-head{
+  display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px 0 12px;border:0;background:none;font-family:inherit;font-size:15px;font-weight:600;
+  letter-spacing:-.02em;color:var(--ink-2);cursor:pointer;text-align:left;
+}
+.fold-head .plus{font-size:22px;font-weight:400;line-height:1;color:var(--faint);transition:transform .2s}
+.fold-head[aria-expanded="true"] .plus{transform:rotate(45deg)}
+.fold-body{padding:2px 0 18px}
+.fold-label{font-size:13px;font-weight:600;color:var(--ink-2);margin:0 0 8px}
+.fold-label .hint{font-weight:500;color:var(--faint);font-size:12px}
+.direct-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.direct-line input{flex:1 1 118px;min-width:0;max-width:190px;height:48px;padding:0 12px;font-size:15px;border-radius:11px}
+.direct-unit{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.direct-reset{height:44px;padding:0 14px;font-size:13px;border-radius:11px;flex:0 0 auto}
+
+.money-panel{
+  margin:20px calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad));
+  background:radial-gradient(120% 90% at 84% 0%,#1C5138 0%,#123B2C 52%,#0E3123 100%);
+  color:#E9F3E4;padding:22px var(--card-pad) 24px;border-radius:0 0 23px 23px;
+}
+.mp-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mp-eyebrow{font-size:10.5px;letter-spacing:.2em;font-weight:700;color:#B7CFAE}
+.mp-star{color:var(--lime);font-size:19px;line-height:1}
+.mp-label{font-size:14px;color:#C3D7BB;margin:16px 0 4px;letter-spacing:-.01em}
+.mp-value{
+  font-size:clamp(30px,9vw,42px);font-weight:800;letter-spacing:-.045em;line-height:1.12;
+  color:#fff;margin:0;font-variant-numeric:tabular-nums;word-break:break-all;
+}
+.mp-value .mp-code{font-size:14px;font-weight:700;color:var(--lime);letter-spacing:.02em;margin-left:7px}
+.mp-rows{margin-top:16px;padding-top:12px;border-top:1px solid rgba(217,245,140,.18)}
+.mp-rows div{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:7px 0;font-size:13px}
+.mp-rows span{color:#A6BF9D;flex:0 1 auto}
+.mp-rows b{color:#fff;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;letter-spacing:-.01em}
+.mp-note{margin:14px 0 0;font-size:11.5px;color:#8FA98A;line-height:1.55}
+
+@media (max-width:640px){
+  .fx-card{--card-pad:16px;padding:18px var(--card-pad) var(--card-pad);border-radius:22px}
+  .money-panel{border-radius:0 0 21px 21px}
+  .fx-block{padding:16px 0 4px}
+  .rate-row{grid-template-columns:minmax(0,1fr) 74px 60px 50px;gap:5px;padding:10px 6px}
+  .rate-headrow{padding:7px 6px}
+  .rc{gap:7px}
+  .rc-flag{font-size:18px}
+  .rc-txt b{font-size:13.5px}
+  .rr b,.ra b{font-size:12.5px}
+  .rate-go{height:36px;font-size:11px}
+  .cur-btn{min-height:72px;padding:11px 14px;gap:12px}
+  .cur-btn .cf{font-size:27px}
+  .cur-txt .cn{font-size:19px}
+  .amt-chips button{height:42px;font-size:13px}
+  .conv-label{margin-top:18px}
+  .mp-rows div{font-size:12.5px}
+}
+@media (max-width:360px){
+  .rate-row{grid-template-columns:minmax(0,1fr) 66px 54px 46px;gap:4px}
+  .rr b,.ra b{font-size:11.5px}
+  .rc-txt b{font-size:13px}
+}
+
+/* ── 홈: 오늘의 환율 스트립 ─────────────── */
+.fx-strip{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow-sm);max-width:700px}
+.fxs-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:6px}
+.fxs-head .eyebrow{margin:0 0 6px}
+.fxs-head h2{margin:0;font-size:22px;letter-spacing:-.04em}
+.fxs-more{font-size:13px;font-weight:700;color:var(--accent-deep);white-space:nowrap;align-self:flex-end;padding-bottom:3px}
+.fxs-rows{display:grid}
+.fxs-row{display:flex;align-items:center;gap:12px;padding:11px 2px;border-top:1px solid var(--line-2);color:var(--ink)}
+.fxs-row:first-child{border-top:0}
+.fxs-row:hover{text-decoration:none}
+.fxs-row:hover .fxs-n b{color:var(--accent-deep)}
+.fxs-f{font-size:20px;line-height:1;flex:0 0 auto}
+.fxs-n{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+.fxs-n b{font-size:15px;font-weight:700;letter-spacing:-.02em;transition:color .15s}
+.fxs-n small{font-size:11px;color:var(--faint);letter-spacing:0}
+.fxs-v{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:1px;min-width:0}
+.fxs-v b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+.fxs-v small{font-size:11px;color:var(--muted);white-space:nowrap}
+.fxs-go{font-size:12px;color:var(--faint);flex:0 0 auto}
+.fxs-note{margin:12px 0 0;font-size:11.5px;color:var(--faint);line-height:1.6}
+@media (max-width:640px){
+  .fx-strip{padding:18px 16px;border-radius:22px}
+  .fxs-v b{font-size:14px}
+  .fxs-v small{font-size:10.5px}
+}
+
+.conv-card{scroll-margin-top:80px}
