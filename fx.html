@@ -5,88 +5,188 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>베트남 환전 계산기 — 수수료 반영 실수령 동 | 동계산</title>
 <meta name="description" content="원화를 베트남동으로 바꿀 때 수수료·우대율을 반영한 실제 수령액과 100동당 실효 환율을 계산합니다. ATM 인출 원화 청구액도 함께.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="canonical" href="https://pickdaily.store/fx.html">
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a class="logo" href="index.html">동계산</a>
+  <a class="logo" href="index.html"><span class="mark">₫</span>동계산</a>
   <nav>
-    <a href="fx.html">환전</a>
+    <a href="fx.html" aria-current="page">환전</a>
     <a href="budget.html">경비</a>
     <a href="split.html">정산</a>
     <a href="guide/index.html">가이드</a>
   </nav>
 </div></header>
 
-<main class="wrap">
-  <h1>환전 계산기 — 수수료까지 넣은 실수령 동</h1>
-  <p class="lead">은행·환전소가 고시한 환율은 보통 수수료를 떼기 전 값입니다. 아래에 고시 환율과 수수료를 넣으면 실제로 손에 쥐는 동과, 100동당 내가 낸 원화를 같이 계산합니다.</p>
+<main>
+  <section class="page-head"><div class="wrap">
+    <p class="eyebrow">Exchange calculator</p>
+    <h1>환전 계산기 — 수수료까지 넣은 실수령 동</h1>
+    <p class="lead">은행·환전소가 고시한 환율은 보통 수수료를 떼기 전 값입니다. 아래에 고시 환율과 수수료를 넣으면 실제로 손에 쥐는 동과, 100동당 내가 낸 원화를 같이 계산합니다.</p>
+  </div></section>
 
-  <div class="card">
-    <h2 style="margin-top:0">1. 현금 환전</h2>
-    <label for="krw">바꿀 원화 (원)</label>
-    <input id="krw" type="number" inputmode="numeric" value="500000" min="0" step="10000">
+  <section class="calc-block"><div class="wrap">
+    <div class="calc-layout">
+      <div class="panel">
+        <div class="panel-head"><span class="step">01</span><h2>현금 환전</h2></div>
 
-    <label for="rate">고시 환율 (원 / 100동) — 은행 앱의 '베트남동 100동당' 값</label>
-    <input id="rate" type="number" inputmode="decimal" value="5.62" min="0" step="0.01">
+        <div class="field">
+          <label for="krw">바꿀 원화 (원)</label>
+          <div class="field-unit">
+            <input id="krw" type="number" inputmode="numeric" value="500000" min="0" step="10000">
+            <span class="unit">원</span>
+          </div>
+          <div class="quick">
+            <button type="button" class="chip" data-fill="#krw" data-value="100000" data-go="#go">10만</button>
+            <button type="button" class="chip" data-fill="#krw" data-value="500000" data-go="#go">50만</button>
+            <button type="button" class="chip" data-fill="#krw" data-value="1000000" data-go="#go">100만</button>
+            <button type="button" class="chip" data-fill="#krw" data-value="2000000" data-go="#go">200만</button>
+          </div>
+        </div>
 
-    <label for="preset">수수료 프리셋</label>
-    <select id="preset">
-      <option value="5,0">공항 환전소 (수수료 5%, 우대 없음)</option>
-      <option value="1.5,0">은행 창구 (수수료 1.5%)</option>
-      <option value="1.5,1.5">은행 + 우대율 1.5% (환전 통장)</option>
-      <option value="0,0">시내 금은방 (수수료 없음, 환율에 포함)</option>
-      <option value="custom">직접 입력</option>
-    </select>
+        <div class="field">
+          <label for="rate">고시 환율 (원 / 100동) <span class="hint">— 은행 앱의 '베트남동 100동당' 값</span></label>
+          <div class="field-unit">
+            <input id="rate" type="number" inputmode="decimal" value="5.62" min="0" step="0.01">
+            <span class="unit">원</span>
+          </div>
+        </div>
 
-    <label for="fee">수수료율 (%)</label>
-    <input id="fee" type="number" inputmode="decimal" value="5" min="0" step="0.1">
+        <div class="field">
+          <label for="preset">수수료 프리셋</label>
+          <select id="preset">
+            <option value="5,0">공항 환전소 (수수료 5%, 우대 없음)</option>
+            <option value="1.5,0">은행 창구 (수수료 1.5%)</option>
+            <option value="1.5,1.5">은행 + 우대율 1.5% (환전 통장)</option>
+            <option value="0,0">시내 금은방 (수수료 없음, 환율에 포함)</option>
+            <option value="custom">직접 입력</option>
+          </select>
+        </div>
 
-    <label for="disc">우대율 (%)</label>
-    <input id="disc" type="number" inputmode="decimal" value="0" min="0" step="0.1">
+        <div class="field">
+          <label for="fee">수수료율 (%)</label>
+          <div class="field-unit">
+            <input id="fee" type="number" inputmode="decimal" value="5" min="0" step="0.1">
+            <span class="unit">%</span>
+          </div>
+        </div>
 
-    <button id="go">계산하기</button>
+        <div class="field">
+          <label for="disc">우대율 (%)</label>
+          <div class="field-unit">
+            <input id="disc" type="number" inputmode="decimal" value="0" min="0" step="0.1">
+            <span class="unit">%</span>
+          </div>
+        </div>
 
-    <div class="out" id="out" aria-live="polite"></div>
-  </div>
+        <button id="go" class="btn btn-primary btn-block">계산하기</button>
+      </div>
 
-  <div class="ad">광고 영역 (애드센스 승인 후 코드 삽입)</div>
+      <aside class="result">
+        <div class="result-top"><p class="eyebrow">Result</p><span class="tag">현금 환전</span></div>
+        <div class="out" id="out" aria-live="polite"></div>
+      </aside>
+    </div>
+  </div></section>
 
-  <h2 id="atm">2. ATM 인출 — 내 통장에서 빠지는 원화</h2>
-  <p>현지 ATM에서 동을 뽑으면 세 가지 비용이 겹칩니다. 인출 수수료(현지 ATM), 해외 이용 수수료(내 카드사), 그리고 인출 시점의 환율입니다. 1회 한도가 있어 여러 번 뽑으면 인출 수수료가 그만큼 반복됩니다.</p>
+  <div class="wrap"><div class="ad">광고 영역 (애드센스 승인 후 코드 삽입)</div></div>
 
-  <div class="card">
-    <label for="vnd">인출할 금액단위 (동) — ATM 화면에서 고른 금액</label>
-    <input id="vnd" type="number" inputmode="numeric" value="2000000" min="0" step="100000">
+  <section class="calc-block" id="atm"><div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">ATM withdrawal</p>
+      <h2>ATM 인출 — 내 통장에서 빠지는 원화</h2>
+      <p>현지 ATM에서 동을 뽑으면 세 가지 비용이 겹칩니다. 인출 수수료(현지 ATM), 해외 이용 수수료(내 카드사), 그리고 인출 시점의 환율입니다. 1회 한도가 있어 여러 번 뽑으면 인출 수수료가 그만큼 반복됩니다.</p>
+    </div>
 
-    <label for="rate2">적용 환율 (원 / 100동)</label>
-    <input id="rate2" type="number" inputmode="decimal" value="5.62" min="0" step="0.01">
+    <div class="calc-layout">
+      <div class="panel">
+        <div class="panel-head"><span class="step">02</span><h2>출금 금액과 수수료</h2></div>
 
-    <label for="atmFee">ATM 인출 수수료 (동) — 1회당</label>
-    <input id="atmFee" type="number" inputmode="numeric" value="50000" min="0" step="1000">
+        <div class="field">
+          <label for="vnd">인출할 금액 (동) <span class="hint">— ATM 화면에서 고른 금액</span></label>
+          <div class="field-unit">
+            <input id="vnd" type="number" inputmode="numeric" value="2000000" min="0" step="100000">
+            <span class="unit">동</span>
+          </div>
+          <div class="quick">
+            <button type="button" class="chip" data-fill="#vnd" data-value="1000000" data-go="#go2">100만</button>
+            <button type="button" class="chip" data-fill="#vnd" data-value="2000000" data-go="#go2">200만</button>
+            <button type="button" class="chip" data-fill="#vnd" data-value="3000000" data-go="#go2">300만</button>
+            <button type="button" class="chip" data-fill="#vnd" data-value="5000000" data-go="#go2">500만</button>
+          </div>
+        </div>
 
-    <label for="cardFee">카드사 해외 이용 수수료 (%)</label>
-    <input id="cardFee" type="number" inputmode="decimal" value="0.3" min="0" step="0.05">
+        <div class="field">
+          <label for="rate2">적용 환율 (원 / 100동)</label>
+          <div class="field-unit">
+            <input id="rate2" type="number" inputmode="decimal" value="5.62" min="0" step="0.01">
+            <span class="unit">원</span>
+          </div>
+        </div>
 
-    <button id="go2">계산하기</button>
-    <div class="out" id="out2" aria-live="polite"></div>
-  </div>
+        <div class="field">
+          <label for="atmFee">ATM 인출 수수료 (동) <span class="hint">— 1회당</span></label>
+          <div class="field-unit">
+            <input id="atmFee" type="number" inputmode="numeric" value="50000" min="0" step="1000">
+            <span class="unit">동</span>
+          </div>
+        </div>
 
-  <div class="warn">카드 결제 화면에 <strong>원화(KRW)로 결제할지 동(VND)으로 결제할지</strong> 물으면 반드시 <strong>동(VND)</strong>을 고르세요. 원화를 고르는 순간 가맹점 환율이 붙어 같은 금액이 몇 % 비싸집니다.</div>
+        <div class="field">
+          <label for="cardFee">카드사 해외 이용 수수료 (%)</label>
+          <div class="field-unit">
+            <input id="cardFee" type="number" inputmode="decimal" value="0.3" min="0" step="0.05">
+            <span class="unit">%</span>
+          </div>
+        </div>
 
-  <h2>계산 결과를 읽는 법</h2>
-  <ul>
-    <li><strong>실수령 동</strong> — 수수료를 뗀 뒤 실제로 받는 금액입니다.</li>
-    <li><strong>100동당 실효 환율</strong> — 내가 실제로 낸 원화를 기준으로 다시 계산한 값입니다. 이 숫자가 작을수록 유리합니다.</li>
-    <li><strong>수수료 없을 때와 차이</strong> — 같은 돈으로 몇 동을 더 받을 수 있었는지 보여줍니다.</li>
-  </ul>
-  <p class="note">기준 환율은 고정값이 아닙니다. 계산 전에 쓰실 은행·환전소 앱에서 '베트남동 100동당' 값을 확인해 넣으세요. 이 페이지의 기본값은 예시입니다.</p>
+        <button id="go2" class="btn btn-primary btn-block">계산하기</button>
+      </div>
+
+      <aside class="result">
+        <div class="result-top"><p class="eyebrow">Result</p><span class="tag">ATM 인출</span></div>
+        <div class="out" id="out2" aria-live="polite"></div>
+      </aside>
+    </div>
+
+    <div class="warn" style="margin-top:22px"><p style="margin:0">카드 결제 화면에 <strong>원화(KRW)로 결제할지 동(VND)으로 결제할지</strong> 물으면 반드시 <strong>동(VND)</strong>을 고르세요. 원화를 고르는 순간 가맹점 환율이 붙어 같은 금액이 몇 % 비싸집니다.</p></div>
+  </div></section>
+
+  <section class="section"><div class="wrap narrow">
+    <h2>계산 결과를 읽는 법</h2>
+    <ul>
+      <li><strong>실수령 동</strong> — 수수료를 뗀 뒤 실제로 받는 금액입니다.</li>
+      <li><strong>100동당 실효 환율</strong> — 내가 실제로 낸 원화를 기준으로 다시 계산한 값입니다. 이 숫자가 작을수록 유리합니다.</li>
+      <li><strong>수수료 없을 때와 차이</strong> — 같은 돈으로 몇 동을 더 받을 수 있었는지 보여줍니다.</li>
+    </ul>
+    <p class="note">기준 환율은 고정값이 아닙니다. 계산 전에 쓰실 은행·환전소 앱에서 '베트남동 100동당' 값을 확인해 넣으세요. 이 페이지의 기본값은 예시입니다.</p>
+  </div></section>
 </main>
 
 <footer class="site"><div class="wrap">
-  <a href="about.html">소개</a><a href="contact.html">문의</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a>
-  <p>계산 결과는 참고값이며 금융사의 실제 청구와 다를 수 있습니다.</p>
+  <div class="f-brand">
+    <a class="logo" href="index.html"><span class="mark">₫</span>동계산</a>
+    <p>계산 결과는 참고값이며 금융사의 실제 청구와 다를 수 있습니다. 계산은 브라우저 안에서만 이루어집니다.</p>
+  </div>
+  <div class="f-col">
+    <h4>계산기</h4>
+    <a href="fx.html">환전 실수령액</a>
+    <a href="fx.html#atm">ATM 인출</a>
+    <a href="budget.html">여행 경비</a>
+    <a href="split.html">더치페이</a>
+  </div>
+  <div class="f-col">
+    <h4>사이트</h4>
+    <a href="guide/index.html">가이드</a>
+    <a href="about.html">소개</a>
+    <a href="contact.html">문의</a>
+    <a href="privacy.html">개인정보처리방침</a>
+    <a href="terms.html">이용약관</a>
+  </div>
+  <p class="legal">동계산 · pickdaily.store — 환율·수수료는 금융사 고시에 따라 달라지며, 계산 결과는 참고값입니다.</p>
 </div></footer>
 
 <script>
@@ -145,6 +245,19 @@ function calcAtm(){
 $('go').addEventListener('click', calcCash);
 $('go2').addEventListener('click', calcAtm);
 calcCash(); calcAtm();
+</script>
+<script>
+/* 빠른 금액 버튼 — 입력값을 넣고 기존 계산 버튼을 그대로 누릅니다. (계산 로직은 위와 동일) */
+document.querySelectorAll('.chip[data-fill]').forEach(function(chip){
+  chip.addEventListener('click', function(){
+    var target = document.querySelector(chip.dataset.fill);
+    if (!target) return;
+    target.value = chip.dataset.value;
+    target.dispatchEvent(new Event('input', { bubbles: true }));
+    var go = document.querySelector(chip.dataset.go);
+    if (go) go.click();
+  });
+});
 </script>
 </body>
 </html>

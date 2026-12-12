@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>동계산 | 베트남 환전·여행경비 계산기</title>
 <meta name="description" content="베트남 여행 전에 실제로 낼 돈을 계산합니다. 환전 수수료·DCC·ATM 인출 수수료를 반영한 실수령 동, 3박4일 경비, 더치페이 정산까지 한 화면에서.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="canonical" href="https://pickdaily.store/">
+<meta name="naver-site-verification" content="305963555db6f849e15162611a90f0224991f196" />
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a class="logo" href="index.html">동계산</a>
+  <a class="logo" href="index.html"><span class="mark">₫</span>동계산</a>
   <nav>
     <a href="fx.html">환전</a>
     <a href="budget.html">경비</a>
@@ -19,38 +22,152 @@
   </nav>
 </div></header>
 
-<main class="wrap">
-  <h1>베트남에서 실제로 낼 돈만 계산합니다</h1>
-  <p class="lead">공항 환전소의 수수료, 카드 결제의 DCC, ATM 인출 수수료까지 넣어서 "내 통장에서 빠지는 원화"와 "손에 쥐는 동"을 같이 보여줍니다. 여행 경비와 더치페이도 같은 기준으로 계산합니다.</p>
+<main>
+  <section class="hero"><div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">Vietnam travel calculator</p>
+      <h1>베트남에서 <em>실제로 낼 돈</em>만 계산합니다</h1>
+      <p class="lead">공항 환전소의 수수료, 카드 결제의 DCC, ATM 인출 수수료까지 넣어서 &ldquo;내 통장에서 빠지는 원화&rdquo;와 &ldquo;손에 쥐는 동&rdquo;을 같이 보여줍니다. 여행 경비와 더치페이도 같은 기준으로 계산합니다.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="fx.html">환전 계산 시작하기</a>
+        <a class="btn btn-ghost" href="guide/index.html">가이드 읽기</a>
+      </div>
+      <ul class="chips">
+        <li>수수료 반영 실수령</li>
+        <li>DCC 3~7%</li>
+        <li>ATM 인출 수수료</li>
+      </ul>
+    </div>
 
-  <div class="grid">
-    <a class="tile" href="fx.html"><b>환전 실수령액 계산</b><span>수수료·우대율 반영. 공항 vs 시내 비교용.</span></a>
-    <a class="tile" href="fx.html#atm"><b>ATM 인출 원화 환산</b><span>출금 수수료와 해외이용 수수료까지 포함한 실제 청구액.</span></a>
-    <a class="tile" href="budget.html"><b>여행 경비 계산</b><span>인원·일수·스타일로 항목별 예산을 나눠 계산.</span></a>
-    <a class="tile" href="split.html"><b>더치페이 정산</b><span>공금과 개인 지출을 구분해 1인당 정산액 계산.</span></a>
-  </div>
+    <div class="hero-visual">
+      <div class="preview">
+        <span class="tag">예시 · 공항 환전소</span>
+        <p class="amount">8,451,957<span class="unit">동</span></p>
+        <p class="sub">500,000원 · 100동당 5.62원 · 수수료 5%</p>
+        <div class="rows">
+          <div><span>100동당 실효 환율</span><b>5.92원</b></div>
+          <div><span>수수료 없을 때와 차이</span><b class="down">−444,840동</b></div>
+        </div>
+        <div class="preview-foot">
+          <span>같은 50만 원, 은행 창구(1.5%)라면</span>
+          <b>8,763,345동</b>
+        </div>
+      </div>
+    </div>
+  </div></section>
 
-  <div class="ad">광고 영역 (애드센스 승인 후 코드 삽입)</div>
+  <section class="section"><div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Calculators</p>
+      <h2>계산기 3종</h2>
+      <p>환율을 몰라도 됩니다. 은행 앱에서 본 숫자와 수수료만 넣으면 됩니다.</p>
+    </div>
+    <div class="cards">
+      <a class="tool" href="fx.html">
+        <span class="ico">₫</span>
+        <h3>환전 실수령액</h3>
+        <p>수수료·우대율을 반영해 실제로 손에 쥐는 동과 100동당 실효 환율을 계산합니다.</p>
+        <span class="go">계산하기 <span>→</span></span>
+      </a>
+      <a class="tool" href="budget.html">
+        <span class="ico">✈</span>
+        <h3>여행 경비</h3>
+        <p>인원·일수·스타일로 항공·숙소·식비·이동·예비비를 항목별로 나눠 계산합니다.</p>
+        <span class="go">계산하기 <span>→</span></span>
+      </a>
+      <a class="tool" href="split.html">
+        <span class="ico">÷</span>
+        <h3>더치페이 정산</h3>
+        <p>공금과 개인 지출을 구분해 1인당 부담액과 주고받을 금액을 계산합니다.</p>
+        <span class="go">계산하기 <span>→</span></span>
+      </a>
+    </div>
+    <div class="quicklinks">
+      <a href="fx.html#atm">ATM 인출 원화 환산 →</a>
+      <a href="guide/vietnam-trip-budget-3nights.html">3박4일 경비 예시 보기 →</a>
+      <a href="guide/index.html">전체 가이드 4편 →</a>
+    </div>
+  </div></section>
 
-  <h2>왜 수수료를 넣어 계산해야 하나</h2>
-  <p>환전소가 내거는 환율은 대부분 <strong>수수료를 떼기 전 숫자</strong>입니다. 100동당 5.60원이라고 적혀 있어도 실제로는 5.77원을 낸 셈이 되는 경우가 흔합니다. 카드 결제도 같습니다. 원화로 결제(DCC)하면 가맹점이 붙인 환율이 적용돼 같은 물건이 3~7% 비싸집니다.</p>
-  <p>그래서 이 사이트의 계산기는 세 가지를 한 번에 보여줍니다 — 기준 환율, 수수료 반영 후 실수령 동, 그리고 <strong>100동당 실제로 내가 낸 원화</strong>입니다. 마지막 숫자만 비교하면 어디가 싼지 바로 보입니다.</p>
+  <div class="wrap"><div class="ad">광고 영역 (애드센스 승인 후 코드 삽입)</div></div>
 
-  <h2>최근 가이드</h2>
-  <ul>
-    <li><a href="guide/vietnam-grab-card-vs-cash-dcc.html">베트남 그랩·식당 카드 결제 vs 현금, DCC 3~8% 피하는 법</a></li>
-    <li><a href="guide/hochiminh-airport-exchange-vs-ben-thanh.html">호치민 공항 환전 vs 벤탄시장, 어디서 바꿔야 하나</a></li>
-    <li><a href="guide/vietnam-atm-withdrawal-fee.html">베트남 ATM 인출 수수료, 은행별로 얼마나 다른가</a></li>
-    <li><a href="guide/vietnam-trip-budget-3nights.html">베트남 3박4일, 실제로 얼마 나올까 — 항목별 계산</a></li>
-    <li><a href="guide/index.html">전체 가이드 목록 보기</a></li>
-  </ul>
+  <section class="section"><div class="wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>왜 수수료를 넣어 계산해야 하나</h2>
+        <p>환전소가 내거는 환율은 대부분 <strong>수수료를 떼기 전 숫자</strong>입니다. 100동당 5.60원이라고 적혀 있어도 실제로는 5.77원을 낸 셈이 되는 경우가 흔합니다. 카드 결제도 같습니다. 원화로 결제(DCC)하면 가맹점이 붙인 환율이 적용돼 같은 물건이 3~7% 비싸집니다.</p>
+        <p>그래서 이 사이트의 계산기는 세 가지를 한 번에 보여줍니다 — 기준 환율, 수수료 반영 후 실수령 동, 그리고 <strong>100동당 실제로 내가 낸 원화</strong>입니다. 마지막 숫자만 비교하면 어디가 싼지 바로 보입니다.</p>
+      </div>
+      <aside class="statcard">
+        <p class="eyebrow">숫자로 보면</p>
+        <div class="stat"><b>444,840동</b><span>50만 원을 공항에서 바꿀 때 수수료 5%로 사라지는 금액</span></div>
+        <div class="stat"><b>3~7%</b><span>카드 결제에서 원화(DCC)를 골랐을 때 더 내는 비율</span></div>
+        <div class="stat"><b>0~1만 5천 원</b><span>같은 500만동을 ATM에서 뽑아도 은행에 따라 갈리는 수수료</span></div>
+      </aside>
+    </div>
+  </div></section>
 
-  <div class="note">환율은 실시간이 아닙니다. 계산기에 숫자를 직접 넣어 쓰는 방식이고, 기준 환율은 은행·환전소 앱에서 확인한 값을 넣으시면 됩니다. 마지막 갱신: 2026-12-12.</div>
+  <section class="section"><div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Guides</p>
+      <h2>최근 가이드</h2>
+      <p>계산기와 함께 읽으면 실제로 쓰는 금액이 나옵니다.</p>
+    </div>
+    <div class="posts">
+      <a class="post" href="guide/vietnam-grab-card-vs-cash-dcc.html">
+        <span class="cat">환전·결제</span>
+        <h3>그랩·식당 카드 결제 vs 현금, DCC 3~8% 피하는 법</h3>
+        <p>원화결제를 고르면 얼마가 더 나가는지, 그랩 4%는 얼마인지 금액별로 계산했습니다.</p>
+        <time datetime="2026-12-12">2026-12-12</time>
+      </a>
+      <a class="post" href="guide/hochiminh-airport-exchange-vs-ben-thanh.html">
+        <span class="cat">환전·결제</span>
+        <h3>호치민 공항 환전 vs 벤탄시장, 어디서 바꿔야 하나</h3>
+        <p>공항과 시내의 환율 차이 1~5%를 원화 금액으로 바꿔 비교했습니다.</p>
+        <time datetime="2026-12-12">2026-12-12</time>
+      </a>
+      <a class="post" href="guide/vietnam-atm-withdrawal-fee.html">
+        <span class="cat">환전·결제</span>
+        <h3>베트남 ATM 인출 수수료, 은행별로 얼마나 다른가</h3>
+        <p>정액 은행과 비율 은행의 차이, 트래블월렛·트래블로그 비교, DCC 거절법.</p>
+        <time datetime="2026-12-12">2026-12-12</time>
+      </a>
+      <a class="post" href="guide/vietnam-trip-budget-3nights.html">
+        <span class="cat">경비·예산</span>
+        <h3>베트남 3박4일, 실제로 얼마 나올까 — 항목별 계산</h3>
+        <p>항공·숙소·식비·이동·환전 손실까지 넣은 2인·4인 시나리오.</p>
+        <time datetime="2026-12-12">2026-12-12</time>
+      </a>
+    </div>
+    <div class="quicklinks">
+      <a href="guide/index.html">전체 가이드 목록 보기 →</a>
+    </div>
+    <p class="note" style="margin-top:28px">환율은 실시간이 아닙니다. 계산기에 숫자를 직접 넣어 쓰는 방식이고, 기준 환율은 은행·환전소 앱에서 확인한 값을 넣으시면 됩니다. 마지막 갱신: 2026-12-12.</p>
+  </div></section>
 </main>
 
 <footer class="site"><div class="wrap">
-  <a href="about.html">소개</a><a href="contact.html">문의</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a>
-  <p>동계산은 여행자가 직접 계산하도록 돕는 정보 제공 사이트입니다. 환율·수수료는 금융사 고시에 따라 달라지며, 계산 결과는 참고값입니다.</p>
+  <div class="f-brand">
+    <a class="logo" href="index.html"><span class="mark">₫</span>동계산</a>
+    <p>베트남 여행 전에 실제로 낼 돈을 계산하는 정보 사이트입니다. 계산은 브라우저 안에서만 이루어지고, 어떤 값도 서버로 보내지 않습니다.</p>
+  </div>
+  <div class="f-col">
+    <h4>계산기</h4>
+    <a href="fx.html">환전 실수령액</a>
+    <a href="fx.html#atm">ATM 인출</a>
+    <a href="budget.html">여행 경비</a>
+    <a href="split.html">더치페이</a>
+  </div>
+  <div class="f-col">
+    <h4>사이트</h4>
+    <a href="guide/index.html">가이드</a>
+    <a href="about.html">소개</a>
+    <a href="contact.html">문의</a>
+    <a href="privacy.html">개인정보처리방침</a>
+    <a href="terms.html">이용약관</a>
+  </div>
+  <p class="legal">동계산 · pickdaily.store — 환율·수수료는 금융사 고시에 따라 달라지며, 계산 결과는 참고값입니다.</p>
 </div></footer>
 </body>
 </html>

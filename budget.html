@@ -5,71 +5,143 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>베트남 여행 경비 계산기 — 3박4일 항목별 예산 | 동계산</title>
 <meta name="description" content="인원과 일수, 여행 스타일을 넣으면 베트남 여행 경비를 항목별로 나눠 계산합니다. 항공·숙소·식비·이동·입장료·예비비까지.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="canonical" href="https://pickdaily.store/budget.html">
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a class="logo" href="index.html">동계산</a>
-  <nav><a href="fx.html">환전</a><a href="budget.html">경비</a><a href="split.html">정산</a><a href="guide/index.html">가이드</a></nav>
+  <a class="logo" href="index.html"><span class="mark">₫</span>동계산</a>
+  <nav>
+    <a href="fx.html">환전</a>
+    <a href="budget.html" aria-current="page">경비</a>
+    <a href="split.html">정산</a>
+    <a href="guide/index.html">가이드</a>
+  </nav>
 </div></header>
 
-<main class="wrap">
-  <h1>여행 경비 계산기</h1>
-  <p class="lead">총액만 보면 어디서 새는지 모릅니다. 항목별로 먼저 나눠 놓으면 현지에서 "여기까지는 써도 된다"는 선이 생깁니다. 1인 기준으로 계산한 뒤 인원수를 곱합니다.</p>
+<main>
+  <section class="page-head"><div class="wrap">
+    <p class="eyebrow">Travel budget</p>
+    <h1>여행 경비 계산기</h1>
+    <p class="lead">총액만 보면 어디서 새는지 모릅니다. 항목별로 먼저 나눠 놓으면 현지에서 &ldquo;여기까지는 써도 된다&rdquo;는 선이 생깁니다. 1인 기준으로 계산한 뒤 인원수를 곱합니다.</p>
+  </div></section>
 
-  <div class="card">
-    <label for="people">인원 (명)</label>
-    <input id="people" type="number" inputmode="numeric" value="2" min="1" step="1">
+  <section class="calc-block"><div class="wrap">
+    <div class="calc-layout">
+      <div class="panel">
+        <div class="panel-head"><span class="step">01</span><h2>조건 입력</h2></div>
 
-    <label for="nights">숙박 (박)</label>
-    <input id="nights" type="number" inputmode="numeric" value="3" min="0" step="1">
+        <div class="field">
+          <label for="people">인원 (명)</label>
+          <input id="people" type="number" inputmode="numeric" value="2" min="1" step="1">
+          <div class="quick">
+            <button type="button" class="chip" data-fill="#people" data-value="2" data-go="#go">2명</button>
+            <button type="button" class="chip" data-fill="#people" data-value="3" data-go="#go">3명</button>
+            <button type="button" class="chip" data-fill="#people" data-value="4" data-go="#go">4명</button>
+          </div>
+        </div>
 
-    <label for="style">여행 스타일</label>
-    <select id="style">
-      <option value="save">알뜰 — 게스트하우스·로컬 식당·버스</option>
-      <option value="mid" selected>보통 — 3성 호텔·한 끼는 밖에서·그랩</option>
-      <option value="comfort">편안 — 4성 이상·레스토랑·전용 차량</option>
-    </select>
+        <div class="field">
+          <label for="nights">숙박 (박)</label>
+          <input id="nights" type="number" inputmode="numeric" value="3" min="0" step="1">
+          <div class="quick">
+            <button type="button" class="chip" data-fill="#nights" data-value="2" data-go="#go">2박</button>
+            <button type="button" class="chip" data-fill="#nights" data-value="3" data-go="#go">3박</button>
+            <button type="button" class="chip" data-fill="#nights" data-value="4" data-go="#go">4박</button>
+            <button type="button" class="chip" data-fill="#nights" data-value="5" data-go="#go">5박</button>
+          </div>
+        </div>
 
-    <label for="air">왕복 항공권 1인 (원)</label>
-    <input id="air" type="number" inputmode="numeric" value="420000" min="0" step="10000">
+        <div class="field">
+          <label for="style">여행 스타일</label>
+          <select id="style">
+            <option value="save">알뜰 — 게스트하우스·로컬 식당·버스</option>
+            <option value="mid" selected>보통 — 3성 호텔·한 끼는 밖에서·그랩</option>
+            <option value="comfort">편안 — 4성 이상·레스토랑·전용 차량</option>
+          </select>
+        </div>
 
-    <label for="hotel">숙소 1박 1실 (원)</label>
-    <input id="hotel" type="number" inputmode="numeric" value="90000" min="0" step="5000">
+        <div class="field">
+          <label for="air">왕복 항공권 1인 (원)</label>
+          <div class="field-unit">
+            <input id="air" type="number" inputmode="numeric" value="420000" min="0" step="10000">
+            <span class="unit">원</span>
+          </div>
+        </div>
 
-    <label for="rooms">객실 수</label>
-    <input id="rooms" type="number" inputmode="numeric" value="1" min="1" step="1">
+        <div class="field">
+          <label for="hotel">숙소 1박 1실 (원)</label>
+          <div class="field-unit">
+            <input id="hotel" type="number" inputmode="numeric" value="90000" min="0" step="5000">
+            <span class="unit">원</span>
+          </div>
+        </div>
 
-    <button id="go">계산하기</button>
-    <div class="out" id="out" aria-live="polite"></div>
-  </div>
+        <div class="field">
+          <label for="rooms">객실 수</label>
+          <input id="rooms" type="number" inputmode="numeric" value="1" min="1" step="1">
+        </div>
 
-  <h2>기본값을 잡아 둔 방식</h2>
-  <p>스타일별 1인 1일 식비·이동·입장료 기준값은 아래와 같습니다. 실제 금액은 도시(호치민·하노이·다낭)와 계절에 따라 달라지므로, 현지 물가를 아시면 직접 고쳐 쓰세요.</p>
-  <table>
-    <thead><tr><th>항목</th><th class="num">알뜰</th><th class="num">보통</th><th class="num">편안</th></tr></thead>
-    <tbody>
-      <tr><td>식비 (1인 1일)</td><td class="num">25,000원</td><td class="num">45,000원</td><td class="num">80,000원</td></tr>
-      <tr><td>시내 이동 (1인 1일)</td><td class="num">7,000원</td><td class="num">15,000원</td><td class="num">30,000원</td></tr>
-      <tr><td>입장료·체험 (1인 1일)</td><td class="num">8,000원</td><td class="num">20,000원</td><td class="num">45,000원</td></tr>
-    </tbody>
-  </table>
-  <p class="note">예비비는 위 항목 합계의 10%로 자동 계산됩니다. 환전 손실·수수료를 여기에 넣어 두면 현지에서 계산이 어긋나지 않습니다.</p>
+        <button id="go" class="btn btn-primary btn-block">계산하기</button>
+      </div>
 
-  <div class="ad">광고 영역 (애드센스 승인 후 코드 삽입)</div>
+      <aside class="result">
+        <div class="result-top"><p class="eyebrow">Result</p><span class="tag">항목별 합계</span></div>
+        <div class="out" id="out" aria-live="polite"></div>
+      </aside>
+    </div>
+  </div></section>
 
-  <h2>경비를 나눌 때 순서</h2>
-  <ol>
-    <li><strong>항공·숙소</strong>는 미리 결제되므로 총액에서 먼저 빼 둡니다.</li>
-    <li><strong>공금</strong>과 <strong>개인 지출</strong>을 나눕니다. 식비·이동·입장료는 공금, 쇼핑·마사지는 개인.</li>
-    <li>공금은 인원수로 나누고, 개인 지출은 각자 부담으로 남깁니다. → <a href="split.html">더치페이 정산 계산기</a></li>
-  </ol>
+  <div class="wrap"><div class="ad">광고 영역 (애드센스 승인 후 코드 삽입)</div></div>
+
+  <section class="section"><div class="wrap narrow">
+    <h2>기본값을 잡아 둔 방식</h2>
+    <p>스타일별 1인 1일 식비·이동·입장료 기준값은 아래와 같습니다. 실제 금액은 도시(호치민·하노이·다낭)와 계절에 따라 달라지므로, 현지 물가를 아시면 직접 고쳐 쓰세요.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>항목</th><th class="num">알뜰</th><th class="num">보통</th><th class="num">편안</th></tr></thead>
+        <tbody>
+          <tr><td>식비 (1인 1일)</td><td class="num">25,000원</td><td class="num">45,000원</td><td class="num">80,000원</td></tr>
+          <tr><td>시내 이동 (1인 1일)</td><td class="num">7,000원</td><td class="num">15,000원</td><td class="num">30,000원</td></tr>
+          <tr><td>입장료·체험 (1인 1일)</td><td class="num">8,000원</td><td class="num">20,000원</td><td class="num">45,000원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">예비비는 위 항목 합계의 10%로 자동 계산됩니다. 환전 손실·수수료를 여기에 넣어 두면 현지에서 계산이 어긋나지 않습니다.</p>
+
+    <h2>경비를 나눌 때 순서</h2>
+    <ol>
+      <li><strong>항공·숙소</strong>는 미리 결제되므로 총액에서 먼저 빼 둡니다.</li>
+      <li><strong>공금</strong>과 <strong>개인 지출</strong>을 나눕니다. 식비·이동·입장료는 공금, 쇼핑·마사지는 개인.</li>
+      <li>공금은 인원수로 나누고, 개인 지출은 각자 부담으로 남깁니다. → <a href="split.html">더치페이 정산 계산기</a></li>
+    </ol>
+    <p class="note">기본값은 2026년 12월 기준 일반적인 범위에서 잡은 예시입니다.</p>
+  </div></section>
 </main>
 
 <footer class="site"><div class="wrap">
-  <a href="about.html">소개</a><a href="contact.html">문의</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a>
-  <p>기본값은 2026년 12월 기준 일반적인 범위에서 잡은 예시입니다.</p>
+  <div class="f-brand">
+    <a class="logo" href="index.html"><span class="mark">₫</span>동계산</a>
+    <p>기본값은 2026년 12월 기준 일반적인 범위에서 잡은 예시입니다. 계산은 브라우저 안에서만 이루어집니다.</p>
+  </div>
+  <div class="f-col">
+    <h4>계산기</h4>
+    <a href="fx.html">환전 실수령액</a>
+    <a href="fx.html#atm">ATM 인출</a>
+    <a href="budget.html">여행 경비</a>
+    <a href="split.html">더치페이</a>
+  </div>
+  <div class="f-col">
+    <h4>사이트</h4>
+    <a href="guide/index.html">가이드</a>
+    <a href="about.html">소개</a>
+    <a href="contact.html">문의</a>
+    <a href="privacy.html">개인정보처리방침</a>
+    <a href="terms.html">이용약관</a>
+  </div>
+  <p class="legal">동계산 · pickdaily.store — 환율·수수료는 금융사 고시에 따라 달라지며, 계산 결과는 참고값입니다.</p>
 </div></footer>
 
 <script>
@@ -107,6 +179,19 @@ $('go').addEventListener('click', () => {
     <div class="row"><span>1일 현지 지출 (1인)</span><b>${nf.format(Math.round((foodTotal + moveTotal + ticketTotal) / people / days))} 원</b></div>`;
 });
 $('go').click();
+</script>
+<script>
+/* 빠른 입력 버튼 — 값을 넣고 기존 계산 버튼을 그대로 누릅니다. (계산 로직은 위와 동일) */
+document.querySelectorAll('.chip[data-fill]').forEach(function(chip){
+  chip.addEventListener('click', function(){
+    var target = document.querySelector(chip.dataset.fill);
+    if (!target) return;
+    target.value = chip.dataset.value;
+    target.dispatchEvent(new Event('input', { bubbles: true }));
+    var go = document.querySelector(chip.dataset.go);
+    if (go) go.click();
+  });
+});
 </script>
 </body>
 </html>
