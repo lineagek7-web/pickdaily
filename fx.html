@@ -336,6 +336,13 @@
       .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
   function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  /* 받침 유무에 따라 을/를, 은/는 */
+  function josa(word, withBatchim, without){
+    var w = String(word || '');
+    var code = w.charCodeAt(w.length - 1);
+    if (!(code >= 0xAC00 && code <= 0xD7A3)) return without;
+    return (code - 0xAC00) % 28 !== 0 ? withBatchim : without;
+  }
 
   var LOADER = window.DCRate || {};
   var CURR = LOADER.CURRENCIES || [];
@@ -798,7 +805,17 @@
     $('mpRows').innerHTML = html;
 
     var src = (DATA && DATA.failed) ? '기본값 환율' : '오늘 환율';
-    $('mpNote').textContent = src + ' · 시장 기준 · ' + (DATA && DATA.label ? DATA.label.split(' · ')[0] : '자동');
+    var when = '';
+    if (DATA && DATA.updatedAt){
+      var ts = Date.parse(DATA.updatedAt);
+      if (isFinite(ts)){
+        var kd = new Date(ts + 9 * 3600 * 1000);
+        var kh = kd.getUTCHours();
+        when = ' · ' + (kd.getUTCMonth() + 1) + '월 ' + kd.getUTCDate() + '일 ' +
+          (kh < 12 ? '오전 ' : '오후 ') + (kh % 12 === 0 ? 12 : kh % 12) + ':' + p2(kd.getUTCMinutes()) + ' 갱신';
+      }
+    }
+    $('mpNote').textContent = src + ' · 시장 기준' + (when || ' · 자동 갱신');
   }
 
   /* ══ 비교 · ATM 통화 ══════════════════════ */
@@ -840,7 +857,7 @@
   function updateCmpLabels(){
     var c = BY[CMP.cur];
     var krwMode = CMP.mode === 'KRW';
-    $('cmpAltBtn').textContent = c.unit + '를 원화로';
+    $('cmpAltBtn').textContent = c.unit + josa(c.unit, '을', '를') + ' 원화로';
     $('cmpGivenLabel').textContent = krwMode ? '준 돈 (원)' : '준 돈 (' + c.unit + ')';
     $('cmpGivenUnit').textContent = krwMode ? '원' : c.code;
     $('cmpGotLabel').innerHTML = (krwMode ? '실제로 받은 금액' : '실제로 받은 원화') +
