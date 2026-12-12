@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://open.er-api.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261213">
+<link rel="stylesheet" href="assets/style.css?v=20261213b">
 <link rel="canonical" href="https://pickdaily.store/fx.html">
 </head>
 <body>
@@ -45,7 +45,7 @@
       <div class="rates-tools">
         <label class="rates-search" for="rateSearch">
           <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.9 12.9 17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-          <input id="rateSearch" type="search" placeholder="나라 또는 통화 검색 · 예: 베트남, USD" autocomplete="off" enterkeyhint="search">
+          <input id="rateSearch" type="search" placeholder="나라 또는 통화 검색 · 베트남, USD" autocomplete="off" enterkeyhint="search">
         </label>
         <span class="rates-base">원화 기준</span>
       </div>
@@ -75,7 +75,7 @@
       <p class="conv-label">보내는 나라 · 통화</p>
       <div class="cur-field">
         <button type="button" class="cur-btn" id="fromBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="fromPop">
-          <span class="cf" id="fromFlag" aria-hidden="true">🇰🇷</span>
+          <span class="cf" id="fromFlag" aria-hidden="true"><img src="assets/flags/kr.png" alt="" width="32" height="21" decoding="async"></span>
           <span class="cur-txt"><span class="cn" id="fromName">대한민국</span><span class="cu" id="fromSub">KRW · 원</span></span>
           <svg class="chev" viewBox="0 0 14 9" aria-hidden="true" focusable="false"><path d="M1 1.5 7 7.5l6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
@@ -104,7 +104,7 @@
       </div>
       <div class="cur-field">
         <button type="button" class="cur-btn" id="toBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="toPop">
-          <span class="cf" id="toFlag" aria-hidden="true">🇯🇵</span>
+          <span class="cf" id="toFlag" aria-hidden="true"><img src="assets/flags/jp.png" alt="" width="32" height="21" decoding="async"></span>
           <span class="cur-txt"><span class="cn" id="toName">일본</span><span class="cu" id="toSub">JPY · 엔</span></span>
           <svg class="chev" viewBox="0 0 14 9" aria-hidden="true" focusable="false"><path d="M1 1.5 7 7.5l6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
@@ -164,7 +164,7 @@
         </div>
       </div>
 
-      <div class="money-panel">
+      <div class="money-panel" id="result">
         <div class="mp-top">
           <span class="mp-eyebrow">YOUR TRAVEL MONEY</span>
           <span class="mp-star" aria-hidden="true">✳</span>
@@ -319,7 +319,7 @@
   <p class="legal">동계산 · pickdaily.store — 환율·수수료는 금융사 고시에 따라 달라지며, 계산 결과는 참고값입니다.</p>
 </div></footer>
 
-<script src="assets/rate.js?v=20261213"></script>
+<script src="assets/rate.js?v=20261213b"></script>
 <script>
 (function(){
   'use strict';
@@ -376,6 +376,11 @@
     if (v >= 10000) return (Math.round(v / 1000) / 10) + '만';
     if (v >= 1000) return nf0.format(v);
     return nf0.format(v);
+  }
+
+  function flagImg(c, cls){
+    return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="assets/flags/' + c.cc + '.png" alt="" ' +
+      'width="24" height="16" loading="lazy" decoding="async">';
   }
 
   function rateOf(code){
@@ -441,7 +446,7 @@
     var per10k = r1 > 0 ? 10000 / r1 : 0;
     return '<div class="rate-row" role="row">' +
       '<div class="rc" role="cell">' +
-        '<span class="rc-flag" aria-hidden="true">' + c.flag + '</span>' +
+        '<span class="rc-flag" aria-hidden="true">' + flagImg(c) + '</span>' +
         '<span class="rc-txt"><b>' + esc(c.name) + '</b><small>' + c.code + ' · ' + esc(c.unit) + '</small></span>' +
       '</div>' +
       '<div class="rr" role="cell"><b>' + krw2(perRate) + '원</b><small>' + c.per + ' ' + c.code + ' 기준</small></div>' +
@@ -497,7 +502,7 @@
     for (var i = 0; i < CURR.length; i++){
       var c = CURR[i];
       html += '<li role="presentation"><button type="button" role="option" aria-selected="' + (S[which] === c.code) +
-        '" data-code="' + c.code + '"><span class="pf" aria-hidden="true">' + c.flag + '</span>' +
+        '" data-code="' + c.code + '"><span class="pf" aria-hidden="true">' + flagImg(c) + '</span>' +
         '<span class="pt"><b>' + esc(c.name) + '</b><small>' + c.code + ' · ' + esc(c.unit) + '</small></span>' +
         (S[which] === c.code ? '<span class="pk" aria-hidden="true">✓</span>' : '') +
         '</button></li>';
@@ -577,7 +582,7 @@
   /* ══ 계산기 화면 맞추기 ═══════════════════ */
   function paintCur(which){
     var c = BY[S[which]];
-    $(which + 'Flag').textContent = c.flag;
+    $(which + 'Flag').innerHTML = flagImg(c, 'big');
     $(which + 'Name').textContent = c.name;
     $(which + 'Sub').textContent = c.code + ' · ' + c.unit;
   }
