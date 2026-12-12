@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>베트남 환전 계산기 — 수수료 반영 실수령 동 | 동계산</title>
-<meta name="description" content="원화를 베트남동으로 바꿀 때 수수료·우대율을 반영한 실제 수령액과 100동당 실효 환율을 계산합니다. ATM 인출 원화 청구액도 함께.">
+<meta name="description" content="오늘 기준 환율을 자동으로 불러와 원화를 넣는 즉시 베트남동 실수령액을 계산합니다. 수수료 프리셋, 사설 환전소 손익 비교, ATM 인출 원화 청구액까지 한 화면에서.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://open.er-api.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="canonical" href="https://pickdaily.store/fx.html">
@@ -24,70 +25,132 @@
 <main>
   <section class="page-head"><div class="wrap">
     <p class="eyebrow">Exchange calculator</p>
-    <h1>환전 계산기 — 수수료까지 넣은 실수령 동</h1>
-    <p class="lead">은행·환전소가 고시한 환율은 보통 수수료를 떼기 전 값입니다. 아래에 고시 환율과 수수료를 넣으면 실제로 손에 쥐는 동과, 100동당 내가 낸 원화를 같이 계산합니다.</p>
+    <h1>환전 계산기 — 환율은 자동, 금액만 넣으세요</h1>
+    <p class="lead">오늘 기준 환율을 열자마자 불러옵니다. 바꿀 원화를 넣고 쓰실 곳(트래블월렛·은행 창구·공항 환전소)만 고르면, 실제로 손에 쥐는 동과 100동당 실효 환율이 바로 나옵니다. 버튼은 없습니다.</p>
   </div></section>
 
   <section class="calc-block"><div class="wrap">
-    <div class="calc-layout">
-      <div class="panel">
-        <div class="panel-head"><span class="step">01</span><h2>현금 환전</h2></div>
 
+    <div class="rate-banner" id="rateBanner">
+      <div class="rb-main">
+        <span class="rb-kicker">오늘 기준 환율</span>
+        <b class="rb-rate" id="rbRate">불러오는 중…</b>
+        <span class="rb-sub" id="rbSub"></span>
+        <span class="rb-badge loading" id="rbBadge">불러오는 중</span>
+      </div>
+      <div class="rb-actions">
+        <button type="button" class="btn btn-ghost rb-btn" id="rbToggle" aria-expanded="false" aria-controls="rbEdit">환율 직접 수정</button>
+      </div>
+      <p class="rb-src" id="rbSrc">오늘 기준 환율을 불러오고 있어요.</p>
+      <div class="rb-edit" id="rbEdit" hidden>
         <div class="field">
-          <label for="krw">바꿀 원화 (원)</label>
-          <div class="field-unit">
-            <input id="krw" type="number" inputmode="numeric" value="500000" min="0" step="10000">
-            <span class="unit">원</span>
-          </div>
-          <div class="quick">
-            <button type="button" class="chip" data-fill="#krw" data-value="100000" data-go="#go">10만</button>
-            <button type="button" class="chip" data-fill="#krw" data-value="500000" data-go="#go">50만</button>
-            <button type="button" class="chip" data-fill="#krw" data-value="1000000" data-go="#go">100만</button>
-            <button type="button" class="chip" data-fill="#krw" data-value="2000000" data-go="#go">200만</button>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="rate">고시 환율 (원 / 100동) <span class="hint">— 은행 앱의 '베트남동 100동당' 값</span></label>
+          <label for="rate">원 / 100동 <span class="hint">— 은행 앱의 '베트남동 100동당' 값</span></label>
           <div class="field-unit">
             <input id="rate" type="number" inputmode="decimal" value="5.62" min="0" step="0.01">
             <span class="unit">원</span>
           </div>
         </div>
+        <button type="button" class="btn btn-ghost" id="rbReset">오늘 환율로</button>
+        <p class="rb-note">직접 넣은 값은 이 화면에서만 쓰입니다. 새로고침하면 오늘 환율로 돌아갑니다.</p>
+      </div>
+    </div>
+
+    <div class="calc-layout">
+      <div class="panel">
+        <div class="panel-head"><span class="step">01</span><h2>현금 환전</h2></div>
 
         <div class="field">
-          <label for="preset">수수료 프리셋</label>
-          <select id="preset">
-            <option value="5,0">공항 환전소 (수수료 5%, 우대 없음)</option>
-            <option value="1.5,0">은행 창구 (수수료 1.5%)</option>
-            <option value="1.5,1.5">은행 + 우대율 1.5% (환전 통장)</option>
-            <option value="0,0">시내 금은방 (수수료 없음, 환율에 포함)</option>
-            <option value="custom">직접 입력</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="fee">수수료율 (%)</label>
+          <label for="krw">바꿀 원화 <span class="hint">— 넣는 즉시 계산</span></label>
           <div class="field-unit">
-            <input id="fee" type="number" inputmode="decimal" value="5" min="0" step="0.1">
-            <span class="unit">%</span>
+            <input id="krw" type="number" inputmode="numeric" value="500000" min="0" step="10000">
+            <span class="unit">원</span>
+          </div>
+          <div class="quick">
+            <button type="button" class="chip" data-fill="#krw" data-value="100000">10만</button>
+            <button type="button" class="chip" data-fill="#krw" data-value="500000">50만</button>
+            <button type="button" class="chip" data-fill="#krw" data-value="1000000">100만</button>
+            <button type="button" class="chip" data-fill="#krw" data-value="2000000">200만</button>
           </div>
         </div>
 
         <div class="field">
-          <label for="disc">우대율 (%)</label>
-          <div class="field-unit">
-            <input id="disc" type="number" inputmode="decimal" value="0" min="0" step="0.1">
-            <span class="unit">%</span>
+          <label>수수료 <span class="hint">— 쓰실 곳을 고르면 끝</span></label>
+          <div class="quick" id="feePresets">
+            <button type="button" class="chip" data-fee="0" data-disc="0">트래블월렛 0%</button>
+            <button type="button" class="chip on" data-fee="1.5" data-disc="0">은행 창구 1.5%</button>
+            <button type="button" class="chip" data-fee="5" data-disc="0">공항 환전소 5%</button>
+            <button type="button" class="chip" data-fee="custom">직접 입력</button>
           </div>
         </div>
 
-        <button id="go" class="btn btn-primary btn-block">계산하기</button>
+        <div id="feeEdit" hidden>
+          <div class="dline-grid">
+            <div class="field">
+              <label for="fee">수수료율 (%)</label>
+              <div class="field-unit">
+                <input id="fee" type="number" inputmode="decimal" value="1.5" min="0" step="0.1">
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="disc">우대율 (%)</label>
+              <div class="field-unit">
+                <input id="disc" type="number" inputmode="decimal" value="0" min="0" step="0.1">
+                <span class="unit">%</span>
+              </div>
+            </div>
+          </div>
+          <p class="note" style="margin:6px 0 0">우대율은 환전 통장·카드사 프로모션으로 깎아 주는 비율입니다.</p>
+        </div>
       </div>
 
       <aside class="result">
-        <div class="result-top"><p class="eyebrow">Result</p><span class="tag">현금 환전</span></div>
+        <div class="result-top"><p class="eyebrow">Result</p><span class="tag" id="cashTag">수수료 1.5%</span></div>
         <div class="out" id="out" aria-live="polite"></div>
+      </aside>
+    </div>
+  </div></section>
+
+  <section class="calc-block" id="compare"><div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Was my rate fair?</p>
+      <h2>사설 환전소에서 바꾼 금액, 손해였을까?</h2>
+      <p>준 돈과 실제로 받은 동을 그대로 적어 보세요. 내가 적용받은 환율과 오늘 기준 환율의 차이를 이득·손해 금액으로 보여줍니다. 두 숫자는 서로 바뀌지 않습니다.</p>
+    </div>
+
+    <div class="calc-layout">
+      <div class="panel">
+        <div class="panel-head"><span class="step">02</span><h2>내가 바꾼 금액</h2></div>
+
+        <div class="seg" id="cmpSeg" role="group" aria-label="준 돈 통화">
+          <button type="button" class="seg-btn on" data-cur="KRW">₩ 원화로 줬어요</button>
+          <button type="button" class="seg-btn" data-cur="USD">$ 달러로 줬어요</button>
+        </div>
+
+        <div class="field">
+          <label for="cmpGiven" id="cmpGivenLabel">준 돈 (원)</label>
+          <div class="field-unit">
+            <input id="cmpGiven" type="number" inputmode="numeric" value="1000000" min="0" step="10000">
+            <span class="unit" id="cmpGivenUnit">원</span>
+          </div>
+          <div class="quick" id="cmpGivenChips"></div>
+        </div>
+
+        <div class="field">
+          <label for="cmpGot">실제 받은 동 <span class="hint">— 환전소에서 받은 금액</span></label>
+          <div class="field-unit">
+            <input id="cmpGot" type="number" inputmode="numeric" value="" min="0" step="100000" placeholder="예: 19000000">
+            <span class="unit">동</span>
+          </div>
+        </div>
+
+        <p class="note" style="margin:0">환전 영수증이 있으면 그대로 옮겨 적으세요. 계산은 브라우저 안에서만 이루어집니다.</p>
+      </div>
+
+      <aside class="result">
+        <div class="result-top"><p class="eyebrow">Applied rate</p><span class="tag" id="cmpTag">적용 환율</span></div>
+        <div class="out" id="cmpOut" aria-live="polite"></div>
+        <button type="button" class="btn btn-ghost btn-block" id="cmpApply" hidden>이 환율을 위 계산기에 넣기</button>
       </aside>
     </div>
   </div></section>
@@ -103,7 +166,7 @@
 
     <div class="calc-layout">
       <div class="panel">
-        <div class="panel-head"><span class="step">02</span><h2>출금 금액과 수수료</h2></div>
+        <div class="panel-head"><span class="step">03</span><h2>출금 금액과 수수료</h2></div>
 
         <div class="field">
           <label for="vnd">인출할 금액 (동) <span class="hint">— ATM 화면에서 고른 금액</span></label>
@@ -112,26 +175,24 @@
             <span class="unit">동</span>
           </div>
           <div class="quick">
-            <button type="button" class="chip" data-fill="#vnd" data-value="1000000" data-go="#go2">100만</button>
-            <button type="button" class="chip" data-fill="#vnd" data-value="2000000" data-go="#go2">200만</button>
-            <button type="button" class="chip" data-fill="#vnd" data-value="3000000" data-go="#go2">300만</button>
-            <button type="button" class="chip" data-fill="#vnd" data-value="5000000" data-go="#go2">500만</button>
+            <button type="button" class="chip" data-fill="#vnd" data-value="1000000">100만</button>
+            <button type="button" class="chip" data-fill="#vnd" data-value="2000000">200만</button>
+            <button type="button" class="chip" data-fill="#vnd" data-value="3000000">300만</button>
+            <button type="button" class="chip" data-fill="#vnd" data-value="5000000">500만</button>
           </div>
         </div>
 
         <div class="field">
-          <label for="rate2">적용 환율 (원 / 100동)</label>
-          <div class="field-unit">
-            <input id="rate2" type="number" inputmode="decimal" value="5.62" min="0" step="0.01">
-            <span class="unit">원</span>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="atmFee">ATM 인출 수수료 (동) <span class="hint">— 1회당</span></label>
+          <label for="atmFee">ATM 인출 수수료 (동) <span class="hint">— 1회당, 은행마다 다릅니다</span></label>
           <div class="field-unit">
             <input id="atmFee" type="number" inputmode="numeric" value="50000" min="0" step="1000">
             <span class="unit">동</span>
+          </div>
+          <div class="quick">
+            <button type="button" class="chip" data-fill="#atmFee" data-value="0">없음</button>
+            <button type="button" class="chip" data-fill="#atmFee" data-value="22000">22,000동</button>
+            <button type="button" class="chip" data-fill="#atmFee" data-value="50000">50,000동</button>
+            <button type="button" class="chip" data-fill="#atmFee" data-value="100000">100,000동</button>
           </div>
         </div>
 
@@ -142,8 +203,6 @@
             <span class="unit">%</span>
           </div>
         </div>
-
-        <button id="go2" class="btn btn-primary btn-block">계산하기</button>
       </div>
 
       <aside class="result">
@@ -160,9 +219,10 @@
     <ul>
       <li><strong>실수령 동</strong> — 수수료를 뗀 뒤 실제로 받는 금액입니다.</li>
       <li><strong>100동당 실효 환율</strong> — 내가 실제로 낸 원화를 기준으로 다시 계산한 값입니다. 이 숫자가 작을수록 유리합니다.</li>
-      <li><strong>수수료 없을 때와 차이</strong> — 같은 돈으로 몇 동을 더 받을 수 있었는지 보여줍니다.</li>
+      <li><strong>수수료로 사라진 동</strong> — 같은 돈으로 수수료 없이 바꿨다면 더 받았을 금액입니다.</li>
+      <li><strong>적용 환율 vs 오늘 기준</strong> — 사설 환전소에서 바꾼 뒤 두 값을 비교하면 그 집이 유리했는지 바로 보입니다.</li>
     </ul>
-    <p class="note">기준 환율은 고정값이 아닙니다. 계산 전에 쓰실 은행·환전소 앱에서 '베트남동 100동당' 값을 확인해 넣으세요. 이 페이지의 기본값은 예시입니다.</p>
+    <p class="note">오늘 기준 환율은 무료 공개 API의 <strong>시장 기준</strong> 값입니다. 은행·환전소가 고시하는 현찰 환율은 여기에 수수료와 마진이 붙어 조금 더 불리합니다. 그래서 위 계산기에서는 시장 환율에 수수료를 직접 얹어 계산합니다. 값이 마음에 들지 않으면 [환율 직접 수정]으로 은행 앱에서 본 숫자를 넣으세요.</p>
   </div></section>
 </main>
 
@@ -174,6 +234,7 @@
   <div class="f-col">
     <h4>계산기</h4>
     <a href="fx.html">환전 실수령액</a>
+    <a href="fx.html#compare">환전 손익 비교</a>
     <a href="fx.html#atm">ATM 인출</a>
     <a href="budget.html">여행 경비</a>
     <a href="split.html">더치페이</a>
@@ -189,75 +250,278 @@
   <p class="legal">동계산 · pickdaily.store — 환율·수수료는 금융사 고시에 따라 달라지며, 계산 결과는 참고값입니다.</p>
 </div></footer>
 
+<script src="assets/rate.js"></script>
 <script>
-const nf = new Intl.NumberFormat('ko-KR');
-const $ = id => document.getElementById(id);
+(function(){
+  'use strict';
+  var nf = new Intl.NumberFormat('ko-KR');
+  function $(id){ return document.getElementById(id); }
+  function num(v){ var n = parseFloat(String(v === null || v === undefined ? '' : v).replace(/,/g,'')); return isFinite(n) ? n : 0; }
+  function r0(n){ return Math.round(n); }
+  function fmtRate(v){ return (Math.round(v * 100) / 100).toFixed(2); }
+  function signed(n){ return (n > 0 ? '+' : (n < 0 ? '−' : '')) + nf.format(Math.abs(r0(n))); }
 
-$('preset').addEventListener('change', e => {
-  if (e.target.value === 'custom') return;
-  const [f, d] = e.target.value.split(',');
-  $('fee').value = f; $('disc').value = d;
-});
+  /* 화면에서 쓰는 환율 — 자동으로 채우고, 사용자가 고치면 그 값을 씁니다 */
+  var R = { krwPer100Vnd: 5.62, vndPerUsd: 26500 };
+  var loaded = null;
+  var custom = false;
 
-function calcCash(){
-  const krw = +$('krw').value || 0;
-  const rate = +$('rate').value || 0;      // 원 per 100동
-  const fee = +$('fee').value || 0;
-  const disc = +$('disc').value || 0;
-  const out = $('out');
-  if (krw <= 0 || rate <= 0){ out.innerHTML = '<p class="note">금액과 환율을 입력하세요.</p>'; return; }
+  /* ── 배지 · 환율 표시 ─────────────────────── */
+  function setBadge(kind, text){
+    var b = $('rbBadge');
+    b.className = 'rb-badge ' + kind;
+    b.textContent = text;
+  }
+  function paintRate(){
+    $('rbRate').textContent = '100동 ≈ ' + fmtRate(R.krwPer100Vnd) + '원';
+    $('rbSub').textContent = '$1 ≈ ' + nf.format(r0(R.vndPerUsd)) + '동';
+  }
+  function applyLoaded(){
+    if (!loaded) return;
+    if (!custom){
+      R.krwPer100Vnd = loaded.krwPer100Vnd;
+      R.vndPerUsd = loaded.vndPerUsd;
+      $('rate').value = loaded.krwPer100Vnd.toFixed(2);
+    }
+    paintRate();
+    if (custom){
+      setBadge('custom', '직접 입력');
+    } else if (loaded.failed){
+      setBadge('warn', '기본값');
+      $('rbSrc').textContent = '환율을 불러오지 못해 기본값(100동 ' + fmtRate(loaded.krwPer100Vnd) + '원)으로 계산합니다. [환율 직접 수정]에서 직접 넣을 수 있어요.';
+    } else {
+      setBadge('auto', '자동 적용');
+      $('rbSrc').textContent = '출처 ' + loaded.label + ' · 시장 기준 환율이라 은행·환전소 고시보다 조금 유리하게 나옵니다.';
+    }
+    calcAll();
+  }
 
-  const raw = krw * 100 / rate;                 // 수수료 전 동
-  const net = Math.floor(raw * (1 - (fee - disc) / 100));
-  const effRate = net > 0 ? krw * 100 / net : 0; // 원 per 100동 (실효)
-  const per10k = net / krw * 10000;
+  DCRate.load(function(r){ loaded = r; applyLoaded(); });
 
-  out.innerHTML = `
-    <div class="row"><span>수수료 전 환산액</span><b>${nf.format(Math.floor(raw))} 동</b></div>
-    <div class="row"><span>실수령 동</span><b class="big">${nf.format(net)} 동</b></div>
-    <div class="row"><span>100동당 실효 환율</span><b>${effRate.toFixed(2)} 원</b></div>
-    <div class="row"><span>원화 1만 원당</span><b>${Math.floor(per10k)} 동</b></div>
-    <div class="row"><span>수수료 없을 때와 차이</span><b>${nf.format(Math.max(0, Math.floor(raw) - net))} 동</b></div>`;
-}
+  $('rbToggle').addEventListener('click', function(){
+    var open = $('rbEdit').hidden;
+    $('rbEdit').hidden = !open;
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    this.textContent = open ? '환율 수정 닫기' : '환율 직접 수정';
+    if (open) { try { $('rate').focus(); } catch (e) {} }
+  });
 
-function calcAtm(){
-  const vnd = +$('vnd').value || 0;
-  const rate = +$('rate2').value || 0;
-  const atm = +$('atmFee').value || 0;
-  const card = +$('cardFee').value || 0;
-  const out = $('out2');
-  if (vnd <= 0 || rate <= 0){ out.innerHTML = '<p class="note">금액과 환율을 입력하세요.</p>'; return; }
+  $('rate').addEventListener('input', function(){
+    var v = num(this.value);
+    if (!(v > 0)) return;
+    custom = true;
+    R.krwPer100Vnd = v;
+    setBadge('custom', '직접 입력');
+    $('rbRate').textContent = '100동 ≈ ' + fmtRate(v) + '원';
+    $('rbSrc').textContent = '직접 넣은 환율로 계산하고 있어요. [오늘 환율로]를 누르면 자동 환율로 돌아갑니다.';
+    calcAll();
+  });
 
-  const base = vnd * rate / 100;
-  const cardFee = base * card / 100;
-  const atmKrw = atm * rate / 100;
-  const total = base + cardFee + atmKrw;
-  const netRate = vnd > 0 ? total * 100 / vnd : 0;
+  $('rbReset').addEventListener('click', function(){
+    custom = false;
+    if (loaded) applyLoaded();
+  });
 
-  out.innerHTML = `
-    <div class="row"><span>인출 금액 환산</span><b>${nf.format(Math.round(base))} 원</b></div>
-    <div class="row"><span>카드사 해외 이용 수수료</span><b>${nf.format(Math.round(cardFee))} 원</b></div>
-    <div class="row"><span>ATM 인출 수수료</span><b>${nf.format(Math.round(atmKrw))} 원</b></div>
-    <div class="row"><span>통장에서 빠지는 원화</span><b class="big">${nf.format(Math.round(total))} 원</b></div>
-    <div class="row"><span>100동당 실효 환율</span><b>${netRate.toFixed(2)} 원</b></div>`;
-}
+  /* ── 현금 환전 ───────────────────────────── */
+  function calcCash(){
+    var krw = num($('krw').value);
+    var rate = R.krwPer100Vnd;
+    var fee = num($('fee').value);
+    var disc = num($('disc').value);
+    var out = $('out');
+    var netPct = Math.max(0, Math.min(100, 100 - (fee - disc)));
+    $('cashTag').textContent = '수수료 ' + (Math.round((fee - disc) * 10) / 10) + '%';
 
-$('go').addEventListener('click', calcCash);
-$('go2').addEventListener('click', calcAtm);
-calcCash(); calcAtm();
-</script>
-<script>
-/* 빠른 금액 버튼 — 입력값을 넣고 기존 계산 버튼을 그대로 누릅니다. (계산 로직은 위와 동일) */
-document.querySelectorAll('.chip[data-fill]').forEach(function(chip){
-  chip.addEventListener('click', function(){
+    if (!(krw > 0)) { out.innerHTML = '<p class="empty">바꿀 원화를 넣으면 바로 계산돼요.</p>'; return; }
+    if (!(rate > 0)) { out.innerHTML = '<p class="empty">환율을 확인해 주세요.</p>'; return; }
+
+    var raw = krw * 100 / rate;
+    var net = Math.floor(raw * netPct / 100);
+    var eff = net > 0 ? krw * 100 / net : 0;
+    var lost = Math.max(0, Math.floor(raw) - net);
+
+    out.innerHTML =
+      '<div class="row"><span>실수령 동</span><b class="big">' + nf.format(net) + ' 동</b></div>' +
+      '<div class="row"><span>수수료 전 환산액</span><b>' + nf.format(Math.floor(raw)) + ' 동</b></div>' +
+      '<div class="row"><span>100동당 실효 환율</span><b>' + fmtRate(eff) + ' 원</b></div>' +
+      '<div class="row"><span>원화 1만 원당</span><b>' + nf.format(Math.floor(net / krw * 10000)) + ' 동</b></div>' +
+      '<div class="row"><span>수수료로 사라진 동</span><b>' + nf.format(lost) + ' 동</b></div>';
+  }
+
+  /* ── ATM 인출 ────────────────────────────── */
+  function calcAtm(){
+    var vnd = num($('vnd').value);
+    var rate = R.krwPer100Vnd;
+    var atm = num($('atmFee').value);
+    var card = num($('cardFee').value);
+    var out = $('out2');
+
+    if (!(vnd > 0) || !(rate > 0)) { out.innerHTML = '<p class="empty">인출할 금액을 넣으면 바로 계산돼요.</p>'; return; }
+
+    var base = vnd * rate / 100;
+    var cardKrw = base * card / 100;
+    var atmKrw = atm * rate / 100;
+    var total = base + cardKrw + atmKrw;
+    var netRate = total * 100 / vnd;
+
+    out.innerHTML =
+      '<div class="row"><span>통장에서 빠지는 원화</span><b class="big">' + nf.format(r0(total)) + ' 원</b></div>' +
+      '<div class="row"><span>인출 금액 환산</span><b>' + nf.format(r0(base)) + ' 원</b></div>' +
+      '<div class="row"><span>카드사 해외 이용 수수료</span><b>' + nf.format(r0(cardKrw)) + ' 원</b></div>' +
+      '<div class="row"><span>ATM 인출 수수료</span><b>' + nf.format(r0(atmKrw)) + ' 원</b></div>' +
+      '<div class="row"><span>100동당 실효 환율</span><b>' + fmtRate(netRate) + ' 원</b></div>' +
+      '<div class="row"><span>수수료 몫 (100동당)</span><b>+' + fmtRate(Math.max(0, netRate - rate)) + ' 원</b></div>';
+  }
+
+  /* ── 사설 환전소 손익 비교 ───────────────── */
+  var cmpCur = 'KRW';
+  var GIVEN_CHIPS = {
+    KRW: [['50만', 500000], ['100만', 1000000], ['200만', 2000000]],
+    USD: [['$100', 100], ['$300', 300], ['$500', 500], ['$1,000', 1000]]
+  };
+
+  function paintGivenChips(){
+    var box = $('cmpGivenChips');
+    var list = GIVEN_CHIPS[cmpCur];
+    var html = '';
+    for (var i = 0; i < list.length; i++){
+      html += '<button type="button" class="chip" data-fill="#cmpGiven" data-value="' + list[i][1] + '">' + list[i][0] + '</button>';
+    }
+    box.innerHTML = html;
+  }
+
+  function setCmpCur(cur){
+    cmpCur = cur;
+    var btns = $('cmpSeg').querySelectorAll('.seg-btn');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', btns[i].dataset.cur === cur);
+    $('cmpGivenLabel').textContent = cur === 'KRW' ? '준 돈 (원)' : '준 돈 (달러)';
+    $('cmpGivenUnit').textContent = cur === 'KRW' ? '원' : '$';
+    $('cmpGiven').value = cur === 'KRW' ? 1000000 : 500;
+    paintGivenChips();
+    calcCompare();
+  }
+
+  function calcCompare(){
+    var given = num($('cmpGiven').value);
+    var got = num($('cmpGot').value);
+    var out = $('cmpOut');
+    var applyBtn = $('cmpApply');
+
+    if (!(given > 0) || !(got > 0)){
+      out.innerHTML = '<p class="empty">준 돈과 실제로 받은 동을 넣으면 적용 환율과 손익이 바로 나와요.</p>';
+      applyBtn.hidden = true;
+      return;
+    }
+
+    var pairBig, todayText, todayVnd, appliedKrwPer100 = 0;
+    if (cmpCur === 'KRW'){
+      appliedKrwPer100 = given * 100 / got;
+      todayVnd = given * 100 / R.krwPer100Vnd;
+      pairBig = '100동 = ' + fmtRate(appliedKrwPer100) + '원';
+      todayText = '100동 = ' + fmtRate(R.krwPer100Vnd) + '원';
+    } else {
+      var appliedVndPerUsd = got / given;
+      todayVnd = given * R.vndPerUsd;
+      pairBig = '$1 = ' + nf.format(r0(appliedVndPerUsd)) + '동';
+      todayText = '$1 = ' + nf.format(r0(R.vndPerUsd)) + '동';
+    }
+
+    var dVnd = got - todayVnd;
+    var dKrw = dVnd * R.krwPer100Vnd / 100;
+    var pct = todayVnd > 0 ? Math.abs(dVnd) / todayVnd * 100 : 0;
+    var kind = Math.abs(dKrw) < 1 ? 'even' : (dVnd > 0 ? 'good' : 'bad');
+    var labelWord = kind === 'even' ? '오늘 환율과 같아요' : (kind === 'good' ? '이득' : '손해');
+    var deltaCls = kind === 'even' ? 'even' : (kind === 'good' ? 'good' : 'bad');
+
+    out.innerHTML =
+      '<div class="row"><span>적용 환율</span><b class="big">' + pairBig + '</b></div>' +
+      '<div class="row"><span>오늘 기준</span><b>' + todayText + '</b></div>' +
+      '<div class="row"><span>같은 돈이면 오늘 환율로</span><b>' + nf.format(r0(todayVnd)) + ' 동</b></div>' +
+      '<div class="row"><span>실제로 받은 동</span><b>' + nf.format(r0(got)) + ' 동</b></div>' +
+      '<div class="row"><span>차이</span><b>' + signed(dVnd) + ' 동</b></div>' +
+      '<div class="row"><span>원화로 환산</span><b>' + signed(dKrw) + ' 원</b></div>' +
+      '<div class="row"><span>평가</span><b><span class="delta ' + deltaCls + '">' + labelWord +
+      (kind === 'even' ? '' : ' · ' + pct.toFixed(1) + '%') + '</span></b></div>';
+
+    applyBtn.hidden = !(cmpCur === 'KRW' && appliedKrwPer100 > 0);
+  }
+
+  $('cmpSeg').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.seg-btn') : null;
+    if (!b || b.dataset.cur === cmpCur) return;
+    setCmpCur(b.dataset.cur);
+  });
+
+  $('cmpApply').addEventListener('click', function(){
+    var given = num($('cmpGiven').value);
+    var got = num($('cmpGot').value);
+    if (!(given > 0) || !(got > 0)) return;
+    var applied = given * 100 / got;
+    custom = true;
+    R.krwPer100Vnd = applied;
+    $('rate').value = applied.toFixed(2);
+    $('rbEdit').hidden = false;
+    $('rbToggle').setAttribute('aria-expanded', 'true');
+    $('rbToggle').textContent = '환율 수정 닫기';
+    setBadge('custom', '직접 입력');
+    $('rbRate').textContent = '100동 ≈ ' + fmtRate(applied) + '원';
+    $('rbSrc').textContent = '사설 환전소에서 실제로 바꾼 환율을 계산기에 넣었어요. [오늘 환율로]를 누르면 자동 환율로 돌아갑니다.';
+    calcAll();
+    try { $('krw').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { $('krw').focus(); }
+  });
+
+  /* ── 공통: 칩 · 입력 연결 ─────────────────── */
+  function markChips(){
+    var chips = document.querySelectorAll('.chip[data-fill]');
+    for (var i = 0; i < chips.length; i++){
+      var t = document.querySelector(chips[i].dataset.fill);
+      chips[i].classList.toggle('on', !!t && num(t.value) === num(chips[i].dataset.value));
+    }
+  }
+
+  function calcAll(){
+    calcCash();
+    calcAtm();
+    calcCompare();
+    markChips();
+  }
+
+  document.addEventListener('click', function(ev){
+    if (!ev.target.closest) return;
+    var chip = ev.target.closest('.chip[data-fill]');
+    if (!chip) return;
     var target = document.querySelector(chip.dataset.fill);
     if (!target) return;
     target.value = chip.dataset.value;
     target.dispatchEvent(new Event('input', { bubbles: true }));
-    var go = document.querySelector(chip.dataset.go);
-    if (go) go.click();
   });
-});
+
+  $('feePresets').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.chip') : null;
+    if (!b) return;
+    var chips = this.querySelectorAll('.chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.remove('on');
+    b.classList.add('on');
+    if (b.dataset.fee === 'custom'){
+      $('feeEdit').hidden = false;
+      try { $('fee').focus(); } catch (e) {}
+      return;
+    }
+    $('feeEdit').hidden = true;
+    $('fee').value = b.dataset.fee;
+    $('disc').value = b.dataset.disc || '0';
+    calcAll();
+  });
+
+  ['krw', 'fee', 'disc', 'vnd', 'atmFee', 'cardFee', 'cmpGiven', 'cmpGot'].forEach(function(id){
+    var el = $(id);
+    if (el) el.addEventListener('input', calcAll);
+  });
+
+  paintGivenChips();
+  paintRate();
+  calcAll();
+})();
 </script>
 </body>
 </html>

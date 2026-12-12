@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>베트남 여행 경비 계산기 — 3박4일 항목별 예산 | 동계산</title>
-<meta name="description" content="인원과 일수, 여행 스타일을 넣으면 베트남 여행 경비를 항목별로 나눠 계산합니다. 항공·숙소·식비·이동·입장료·예비비까지.">
+<meta name="description" content="인원과 일수, 여행 스타일을 고르면 베트남 여행 경비를 항목별로 즉시 계산합니다. 항공·숙소·식비·이동·입장료·예비비를 원화와 동(오늘 환율)으로 함께.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://open.er-api.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="canonical" href="https://pickdaily.store/budget.html">
@@ -25,32 +26,58 @@
   <section class="page-head"><div class="wrap">
     <p class="eyebrow">Travel budget</p>
     <h1>여행 경비 계산기</h1>
-    <p class="lead">총액만 보면 어디서 새는지 모릅니다. 항목별로 먼저 나눠 놓으면 현지에서 &ldquo;여기까지는 써도 된다&rdquo;는 선이 생깁니다. 1인 기준으로 계산한 뒤 인원수를 곱합니다.</p>
+    <p class="lead">총액만 보면 어디서 새는지 모릅니다. 항목별로 먼저 나눠 놓으면 현지에서 &ldquo;여기까지는 써도 된다&rdquo;는 선이 생깁니다. 인원·박수·스타일을 고르면 즉시 원화와 동으로 함께 보여줍니다.</p>
   </div></section>
 
   <section class="calc-block"><div class="wrap">
+
+    <div class="rate-banner" id="rateBanner">
+      <div class="rb-main">
+        <span class="rb-kicker">오늘 기준 환율</span>
+        <b class="rb-rate" id="rbRate">불러오는 중…</b>
+        <span class="rb-sub" id="rbSub"></span>
+        <span class="rb-badge loading" id="rbBadge">불러오는 중</span>
+      </div>
+      <div class="rb-actions">
+        <button type="button" class="btn btn-ghost rb-btn" id="rbToggle" aria-expanded="false" aria-controls="rbEdit">환율 직접 수정</button>
+      </div>
+      <p class="rb-src" id="rbSrc">오늘 기준 환율을 불러오고 있어요.</p>
+      <div class="rb-edit" id="rbEdit" hidden>
+        <div class="field">
+          <label for="rate">원 / 100동 <span class="hint">— 동 환산에 씁니다</span></label>
+          <div class="field-unit">
+            <input id="rate" type="number" inputmode="decimal" value="5.62" min="0" step="0.01">
+            <span class="unit">원</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost" id="rbReset">오늘 환율로</button>
+        <p class="rb-note">경비는 원화로 계산하고, 같은 금액을 동으로 환산해 함께 보여줍니다.</p>
+      </div>
+    </div>
+
     <div class="calc-layout">
       <div class="panel">
         <div class="panel-head"><span class="step">01</span><h2>조건 입력</h2></div>
 
         <div class="field">
           <label for="people">인원 (명)</label>
-          <input id="people" type="number" inputmode="numeric" value="2" min="1" step="1">
+          <input id="people" type="number" inputmode="numeric" value="2" min="1" max="20" step="1">
           <div class="quick">
-            <button type="button" class="chip" data-fill="#people" data-value="2" data-go="#go">2명</button>
-            <button type="button" class="chip" data-fill="#people" data-value="3" data-go="#go">3명</button>
-            <button type="button" class="chip" data-fill="#people" data-value="4" data-go="#go">4명</button>
+            <button type="button" class="chip" data-fill="#people" data-value="1">1명</button>
+            <button type="button" class="chip" data-fill="#people" data-value="2">2명</button>
+            <button type="button" class="chip" data-fill="#people" data-value="3">3명</button>
+            <button type="button" class="chip" data-fill="#people" data-value="4">4명</button>
           </div>
         </div>
 
         <div class="field">
           <label for="nights">숙박 (박)</label>
-          <input id="nights" type="number" inputmode="numeric" value="3" min="0" step="1">
+          <input id="nights" type="number" inputmode="numeric" value="3" min="0" max="30" step="1">
           <div class="quick">
-            <button type="button" class="chip" data-fill="#nights" data-value="2" data-go="#go">2박</button>
-            <button type="button" class="chip" data-fill="#nights" data-value="3" data-go="#go">3박</button>
-            <button type="button" class="chip" data-fill="#nights" data-value="4" data-go="#go">4박</button>
-            <button type="button" class="chip" data-fill="#nights" data-value="5" data-go="#go">5박</button>
+            <button type="button" class="chip" data-fill="#nights" data-value="2">2박</button>
+            <button type="button" class="chip" data-fill="#nights" data-value="3">3박</button>
+            <button type="button" class="chip" data-fill="#nights" data-value="4">4박</button>
+            <button type="button" class="chip" data-fill="#nights" data-value="5">5박</button>
           </div>
         </div>
 
@@ -69,6 +96,12 @@
             <input id="air" type="number" inputmode="numeric" value="420000" min="0" step="10000">
             <span class="unit">원</span>
           </div>
+          <div class="quick">
+            <button type="button" class="chip" data-fill="#air" data-value="300000">30만</button>
+            <button type="button" class="chip" data-fill="#air" data-value="420000">42만</button>
+            <button type="button" class="chip" data-fill="#air" data-value="600000">60만</button>
+            <button type="button" class="chip" data-fill="#air" data-value="900000">90만</button>
+          </div>
         </div>
 
         <div class="field">
@@ -77,18 +110,22 @@
             <input id="hotel" type="number" inputmode="numeric" value="90000" min="0" step="5000">
             <span class="unit">원</span>
           </div>
+          <div class="quick">
+            <button type="button" class="chip" data-fill="#hotel" data-value="40000">4만</button>
+            <button type="button" class="chip" data-fill="#hotel" data-value="90000">9만</button>
+            <button type="button" class="chip" data-fill="#hotel" data-value="150000">15만</button>
+            <button type="button" class="chip" data-fill="#hotel" data-value="250000">25만</button>
+          </div>
         </div>
 
         <div class="field">
           <label for="rooms">객실 수</label>
-          <input id="rooms" type="number" inputmode="numeric" value="1" min="1" step="1">
+          <input id="rooms" type="number" inputmode="numeric" value="1" min="1" max="10" step="1">
         </div>
-
-        <button id="go" class="btn btn-primary btn-block">계산하기</button>
       </div>
 
       <aside class="result">
-        <div class="result-top"><p class="eyebrow">Result</p><span class="tag">항목별 합계</span></div>
+        <div class="result-top"><p class="eyebrow">Result</p><span class="tag" id="budgetTag">항목별 합계</span></div>
         <div class="out" id="out" aria-live="polite"></div>
       </aside>
     </div>
@@ -117,7 +154,7 @@
       <li><strong>공금</strong>과 <strong>개인 지출</strong>을 나눕니다. 식비·이동·입장료는 공금, 쇼핑·마사지는 개인.</li>
       <li>공금은 인원수로 나누고, 개인 지출은 각자 부담으로 남깁니다. → <a href="split.html">더치페이 정산 계산기</a></li>
     </ol>
-    <p class="note">기본값은 2026년 12월 기준 일반적인 범위에서 잡은 예시입니다.</p>
+    <p class="note">기본값은 2026년 12월 기준 일반적인 범위에서 잡은 예시입니다. 동 환산은 오늘 기준 환율로 계산하며, 현금 환전 수수료까지 넣은 값은 <a href="fx.html">환전 계산기</a>에서 확인하세요.</p>
   </div></section>
 </main>
 
@@ -129,6 +166,7 @@
   <div class="f-col">
     <h4>계산기</h4>
     <a href="fx.html">환전 실수령액</a>
+    <a href="fx.html#compare">환전 손익 비교</a>
     <a href="fx.html#atm">ATM 인출</a>
     <a href="budget.html">여행 경비</a>
     <a href="split.html">더치페이</a>
@@ -144,54 +182,140 @@
   <p class="legal">동계산 · pickdaily.store — 환율·수수료는 금융사 고시에 따라 달라지며, 계산 결과는 참고값입니다.</p>
 </div></footer>
 
+<script src="assets/rate.js"></script>
 <script>
-const nf = new Intl.NumberFormat('ko-KR');
-const $ = id => document.getElementById(id);
-const DAY = { save:[25000,7000,8000], mid:[45000,15000,20000], comfort:[80000,30000,45000] };
+(function(){
+  'use strict';
+  var nf = new Intl.NumberFormat('ko-KR');
+  function $(id){ return document.getElementById(id); }
+  function num(v){ var n = parseFloat(String(v === null || v === undefined ? '' : v).replace(/,/g,'')); return isFinite(n) ? n : 0; }
+  function r0(n){ return Math.round(n); }
+  function fmtRate(v){ return (Math.round(v * 100) / 100).toFixed(2); }
 
-$('go').addEventListener('click', () => {
-  const people = +$('people').value || 1;
-  const nights = +$('nights').value || 0;
-  const days = nights + 1;
-  const [food, move, ticket] = DAY[$('style').value];
-  const air = +$('air').value || 0;
-  const hotel = +$('hotel').value || 0;
-  const rooms = +$('rooms').value || 1;
+  var DAY = { save: [25000, 7000, 8000], mid: [45000, 15000, 20000], comfort: [80000, 30000, 45000] };
+  var R = { krwPer100Vnd: 5.62, vndPerUsd: 26500 };
+  var loaded = null, custom = false;
 
-  const airTotal = air * people;
-  const hotelTotal = hotel * rooms * nights;
-  const foodTotal = food * people * days;
-  const moveTotal = move * people * days;
-  const ticketTotal = ticket * people * days;
-  const sub = airTotal + hotelTotal + foodTotal + moveTotal + ticketTotal;
-  const reserve = Math.round(sub * 0.1);
-  const total = sub + reserve;
+  function setBadge(kind, text){
+    var b = $('rbBadge');
+    b.className = 'rb-badge ' + kind;
+    b.textContent = text;
+  }
+  function paintRate(){
+    $('rbRate').textContent = '100동 ≈ ' + fmtRate(R.krwPer100Vnd) + '원';
+    $('rbSub').textContent = '$1 ≈ ' + nf.format(r0(R.vndPerUsd)) + '동';
+  }
+  function applyLoaded(){
+    if (!loaded) return;
+    if (!custom){
+      R.krwPer100Vnd = loaded.krwPer100Vnd;
+      R.vndPerUsd = loaded.vndPerUsd;
+      $('rate').value = loaded.krwPer100Vnd.toFixed(2);
+    }
+    paintRate();
+    if (custom){
+      setBadge('custom', '직접 입력');
+    } else if (loaded.failed){
+      setBadge('warn', '기본값');
+      $('rbSrc').textContent = '환율을 불러오지 못해 기본값(100동 ' + fmtRate(loaded.krwPer100Vnd) + '원)으로 동 환산을 합니다.';
+    } else {
+      setBadge('auto', '자동 적용');
+      $('rbSrc').textContent = '출처 ' + loaded.label + ' · 같은 경비를 동으로 환산해 함께 보여줍니다.';
+    }
+    calc();
+  }
+  DCRate.load(function(r){ loaded = r; applyLoaded(); });
 
-  $('out').innerHTML = `
-    <div class="row"><span>항공 (${people}인)</span><b>${nf.format(airTotal)} 원</b></div>
-    <div class="row"><span>숙소 (${rooms}실 × ${nights}박)</span><b>${nf.format(hotelTotal)} 원</b></div>
-    <div class="row"><span>식비 (${days}일)</span><b>${nf.format(foodTotal)} 원</b></div>
-    <div class="row"><span>이동</span><b>${nf.format(moveTotal)} 원</b></div>
-    <div class="row"><span>입장료·체험</span><b>${nf.format(ticketTotal)} 원</b></div>
-    <div class="row"><span>예비비 (10%)</span><b>${nf.format(reserve)} 원</b></div>
-    <div class="row"><span>총액</span><b class="big">${nf.format(total)} 원</b></div>
-    <div class="row"><span>1인 부담</span><b>${nf.format(Math.round(total / people))} 원</b></div>
-    <div class="row"><span>1일 현지 지출 (1인)</span><b>${nf.format(Math.round((foodTotal + moveTotal + ticketTotal) / people / days))} 원</b></div>`;
-});
-$('go').click();
-</script>
-<script>
-/* 빠른 입력 버튼 — 값을 넣고 기존 계산 버튼을 그대로 누릅니다. (계산 로직은 위와 동일) */
-document.querySelectorAll('.chip[data-fill]').forEach(function(chip){
-  chip.addEventListener('click', function(){
+  $('rbToggle').addEventListener('click', function(){
+    var open = $('rbEdit').hidden;
+    $('rbEdit').hidden = !open;
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    this.textContent = open ? '환율 수정 닫기' : '환율 직접 수정';
+    if (open){ try { $('rate').focus(); } catch (e) {} }
+  });
+  $('rate').addEventListener('input', function(){
+    var v = num(this.value);
+    if (!(v > 0)) return;
+    custom = true;
+    R.krwPer100Vnd = v;
+    setBadge('custom', '직접 입력');
+    $('rbRate').textContent = '100동 ≈ ' + fmtRate(v) + '원';
+    $('rbSrc').textContent = '직접 넣은 환율로 동 환산을 하고 있어요.';
+    calc();
+  });
+  $('rbReset').addEventListener('click', function(){
+    custom = false;
+    if (loaded) applyLoaded();
+  });
+
+  function toVnd(krw){ return R.krwPer100Vnd > 0 ? krw * 100 / R.krwPer100Vnd : 0; }
+  function vndText(krw){
+    return '≈ ' + nf.format(Math.round(toVnd(krw) / 1000) * 1000) + '동';
+  }
+
+  function calc(){
+    var people = Math.max(1, Math.min(20, Math.round(num($('people').value)) || 1));
+    var nights = Math.max(0, Math.min(30, Math.round(num($('nights').value)) || 0));
+    var days = nights + 1;
+    var st = DAY[$('style').value] || DAY.mid;
+    var food = st[0], move = st[1], ticket = st[2];
+    var air = Math.max(0, num($('air').value));
+    var hotel = Math.max(0, num($('hotel').value));
+    var rooms = Math.max(1, Math.min(10, Math.round(num($('rooms').value)) || 1));
+
+    var airTotal = air * people;
+    var hotelTotal = hotel * rooms * nights;
+    var foodTotal = food * people * days;
+    var moveTotal = move * people * days;
+    var ticketTotal = ticket * people * days;
+    var sub = airTotal + hotelTotal + foodTotal + moveTotal + ticketTotal;
+    var reserve = Math.round(sub * 0.1);
+    var total = sub + reserve;
+    var perPerson = total / people;
+    var dailyLocal = (foodTotal + moveTotal + ticketTotal) / people / days;
+
+    $('budgetTag').textContent = nights + '박 ' + days + '일 · ' + people + '명';
+
+    $('out').innerHTML =
+      '<div class="row"><span>총액</span><b class="big">' + nf.format(total) + ' 원<span class="sm">' + vndText(total) + '</span></b></div>' +
+      '<div class="row"><span>1인 부담</span><b>' + nf.format(r0(perPerson)) + ' 원<span class="sm">' + vndText(perPerson) + '</span></b></div>' +
+      '<div class="row"><span>항공 (' + people + '인)</span><b>' + nf.format(airTotal) + ' 원</b></div>' +
+      '<div class="row"><span>숙소 (' + rooms + '실 × ' + nights + '박)</span><b>' + nf.format(hotelTotal) + ' 원</b></div>' +
+      '<div class="row"><span>식비 (' + days + '일)</span><b>' + nf.format(foodTotal) + ' 원</b></div>' +
+      '<div class="row"><span>이동</span><b>' + nf.format(moveTotal) + ' 원</b></div>' +
+      '<div class="row"><span>입장료·체험</span><b>' + nf.format(ticketTotal) + ' 원</b></div>' +
+      '<div class="row"><span>예비비 (10%)</span><b>' + nf.format(reserve) + ' 원</b></div>' +
+      '<div class="row"><span>1일 현지 지출 (1인)</span><b>' + nf.format(r0(dailyLocal)) + ' 원<span class="sm">' + vndText(dailyLocal) + '</span></b></div>';
+
+    markChips();
+  }
+
+  function markChips(){
+    var chips = document.querySelectorAll('.chip[data-fill]');
+    for (var i = 0; i < chips.length; i++){
+      var t = document.querySelector(chips[i].dataset.fill);
+      chips[i].classList.toggle('on', !!t && num(t.value) === num(chips[i].dataset.value));
+    }
+  }
+
+  document.addEventListener('click', function(ev){
+    if (!ev.target.closest) return;
+    var chip = ev.target.closest('.chip[data-fill]');
+    if (!chip) return;
     var target = document.querySelector(chip.dataset.fill);
     if (!target) return;
     target.value = chip.dataset.value;
     target.dispatchEvent(new Event('input', { bubbles: true }));
-    var go = document.querySelector(chip.dataset.go);
-    if (go) go.click();
   });
-});
+
+  ['people', 'nights', 'air', 'hotel', 'rooms'].forEach(function(id){
+    $(id).addEventListener('input', calc);
+  });
+  $('style').addEventListener('change', calc);
+
+  paintRate();
+  calc();
+})();
 </script>
 </body>
 </html>

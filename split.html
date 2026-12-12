@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>여행 더치페이 정산 계산기 — 공금·개인지출 분리 | 동계산</title>
-<meta name="description" content="여행 공금과 개인 지출을 구분해 1인당 정산액을 계산합니다. 총무가 낸 돈과 각자 낸 돈을 넣으면 누가 얼마를 보내야 하는지 나옵니다.">
+<title>여행 더치페이 정산 계산기 — 1/N·여러 건 지출 | 동계산</title>
+<meta name="description" content="여행 공금과 여러 건 지출을 1/N로 나눠 누가 누구에게 얼마 보낼지 바로 계산합니다. 원·동 선택과 오늘 환율 적용, 카톡 정산 문구 복사까지 버튼 없이 즉시.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://open.er-api.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="canonical" href="https://pickdaily.store/split.html">
@@ -25,58 +26,119 @@
   <section class="page-head"><div class="wrap">
     <p class="eyebrow">Split the bill</p>
     <h1>여행 더치페이 정산 계산기</h1>
-    <p class="lead">여행에서 제일 자주 틀리는 계산은 &ldquo;총무가 낸 돈&rdquo;과 &ldquo;각자 낸 돈&rdquo;을 섞는 것입니다. 아래에 사람 수와 공금 총액, 각자 낸 금액을 넣으면 1인당 부담액과 주고받을 금액이 나옵니다.</p>
+    <p class="lead">여행에서 제일 자주 틀리는 계산은 &ldquo;총무가 낸 돈&rdquo;과 &ldquo;각자 낸 돈&rdquo;을 섞는 것입니다. 금액을 넣으면 버튼 없이 1인당 부담액이 바로 나오고, 여러 건을 담으면 누가 누구에게 얼마 보낼지까지 계산합니다.</p>
   </div></section>
 
   <section class="calc-block"><div class="wrap">
-    <div class="calc-layout">
-      <div class="panel">
-        <div class="panel-head"><span class="step">01</span><h2>공금 조건</h2></div>
 
+    <div class="rate-banner" id="rateBanner">
+      <div class="rb-main">
+        <span class="rb-kicker">오늘 기준 환율</span>
+        <b class="rb-rate" id="rbRate">불러오는 중…</b>
+        <span class="rb-sub" id="rbSub"></span>
+        <span class="rb-badge loading" id="rbBadge">불러오는 중</span>
+      </div>
+      <div class="rb-actions">
+        <button type="button" class="btn btn-ghost rb-btn" id="rbToggle" aria-expanded="false" aria-controls="rbEdit">환율 직접 수정</button>
+      </div>
+      <p class="rb-src" id="rbSrc">오늘 기준 환율을 불러오고 있어요.</p>
+      <div class="rb-edit" id="rbEdit" hidden>
         <div class="field">
-          <label for="people">인원 (명)</label>
-          <input id="people" type="number" inputmode="numeric" value="4" min="1" step="1">
-          <div class="quick">
-            <button type="button" class="chip" data-fill="#people" data-value="2" data-go="#go">2명</button>
-            <button type="button" class="chip" data-fill="#people" data-value="3" data-go="#go">3명</button>
-            <button type="button" class="chip" data-fill="#people" data-value="4" data-go="#go">4명</button>
-            <button type="button" class="chip" data-fill="#people" data-value="5" data-go="#go">5명</button>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="pool">공금으로 쓴 총액 (원) <span class="hint">— 식비·이동·입장료 등 함께 쓴 돈</span></label>
+          <label for="rate">원 / 100동 <span class="hint">— 동으로 적을 때 원화 환산에 씁니다</span></label>
           <div class="field-unit">
-            <input id="pool" type="number" inputmode="numeric" value="800000" min="0" step="10000">
+            <input id="rate" type="number" inputmode="decimal" value="5.62" min="0" step="0.01">
             <span class="unit">원</span>
           </div>
-          <div class="quick">
-            <button type="button" class="chip" data-fill="#pool" data-value="500000" data-go="#go">50만</button>
-            <button type="button" class="chip" data-fill="#pool" data-value="800000" data-go="#go">80만</button>
-            <button type="button" class="chip" data-fill="#pool" data-value="1000000" data-go="#go">100만</button>
-          </div>
         </div>
-
-        <div class="field">
-          <label for="paidBy">그 공금을 실제로 낸 사람 수 <span class="hint">— 보통 1명, 총무</span></label>
-          <input id="paidBy" type="number" inputmode="numeric" value="1" min="1" step="1">
-        </div>
-
-        <div class="field">
-          <label for="curve">정산 방식</label>
-          <select id="curve">
-            <option value="even" selected>똑같이 나누기 (1/N)</option>
-            <option value="two">한 명이 2인분 부담 (커플·가족)</option>
-          </select>
-        </div>
-
-        <button id="go" class="btn btn-primary btn-block">계산하기</button>
+        <button type="button" class="btn btn-ghost" id="rbReset">오늘 환율로</button>
+        <p class="rb-note">동으로 적은 금액은 이 환율로 원화를 함께 보여줍니다.</p>
       </div>
+    </div>
 
-      <aside class="result">
-        <div class="result-top"><p class="eyebrow">Result</p><span class="tag">1인당 정산</span></div>
-        <div class="out" id="out" aria-live="polite"></div>
-      </aside>
+    <div class="unit-bar">
+      <span class="ub-label">금액 단위</span>
+      <div class="seg mini" id="curSeg" role="group" aria-label="금액 단위">
+        <button type="button" class="seg-btn on" data-cur="KRW">₩ 원</button>
+        <button type="button" class="seg-btn" data-cur="VND">₫ 동</button>
+      </div>
+      <span class="ub-hint">동으로 적으면 오늘 기준 환율로 원화 1인당 부담액까지 같이 보여줘요.</span>
+    </div>
+
+    <div class="seg" id="modeSeg" role="group" aria-label="정산 방식">
+      <button type="button" class="seg-btn on" data-mode="even">1/N · 공금 정산</button>
+      <button type="button" class="seg-btn" data-mode="multi">여러 건 지출</button>
+    </div>
+
+    <!-- ── 1/N · 공금 정산 ───────────────────── -->
+    <div id="viewEven">
+      <div class="calc-layout">
+        <div class="panel">
+          <div class="panel-head"><span class="step">01</span><h2>금액과 인원</h2></div>
+
+          <div class="field">
+            <label for="people">나눌 인원</label>
+            <input id="people" type="number" inputmode="numeric" value="4" min="2" max="30" step="1">
+            <div class="quick">
+              <button type="button" class="chip" data-fill="#people" data-value="2">2명</button>
+              <button type="button" class="chip" data-fill="#people" data-value="3">3명</button>
+              <button type="button" class="chip" data-fill="#people" data-value="4">4명</button>
+              <button type="button" class="chip" data-fill="#people" data-value="5">5명</button>
+              <button type="button" class="chip" data-fill="#people" data-value="6">6명</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pool" id="poolLabel">함께 쓴 돈 (원) <span class="hint">— 식비·이동·입장료</span></label>
+            <div class="field-unit">
+              <input id="pool" type="number" inputmode="numeric" value="800000" min="0" step="10000">
+              <span class="unit" id="poolUnit">원</span>
+            </div>
+            <div class="quick" id="poolChips"></div>
+          </div>
+
+          <div class="field">
+            <label for="curve">정산 방식</label>
+            <select id="curve">
+              <option value="even" selected>똑같이 나누기 (1/N)</option>
+              <option value="two">한 명이 2인분 부담 (커플·가족)</option>
+            </select>
+          </div>
+
+          <p class="note" style="margin:0">여러 건을 각자 다르게 냈다면 위 [여러 건 지출] 탭으로 넘어가세요. 누가 냈는지까지 계산해 드립니다.</p>
+        </div>
+
+        <aside class="result">
+          <div class="result-top"><p class="eyebrow">Result</p><span class="tag" id="evenTag">1인당</span></div>
+          <div class="out" id="out" aria-live="polite"></div>
+          <button type="button" class="btn btn-primary btn-block" id="btnCopyEven">카톡 정산 문구 복사</button>
+          <pre class="copybox" id="copyBoxEven" hidden></pre>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ── 여러 건 지출 ──────────────────────── -->
+    <div id="viewMulti" hidden>
+      <div class="calc-layout">
+        <div class="panel">
+          <div class="panel-head"><span class="step">01</span><h2>일행과 지출</h2></div>
+
+          <div class="sec-label"><h3>일행</h3><span class="hint">이름을 고치면 정산 문구에 그대로 나가요</span></div>
+          <div class="stack-gap" id="memberList"></div>
+          <button type="button" class="add-line" id="btnAddMember" style="margin-top:9px">＋ 일행 추가</button>
+
+          <div class="sec-label" style="margin-top:22px"><h3>지출 내역</h3><span class="hint">낸 사람과 함께 쓴 사람으로 계산</span></div>
+          <div class="stack-gap" id="expList"></div>
+          <button type="button" class="add-line" id="btnAddExpense" style="margin-top:10px">＋ 지출 추가</button>
+        </div>
+
+        <aside class="result">
+          <div class="result-top"><p class="eyebrow">Result</p><span class="tag" id="multiTag">누가 누구에게</span></div>
+          <div class="out" id="multiOut" aria-live="polite"></div>
+          <p class="settle-foot" id="multiFoot"></p>
+          <button type="button" class="btn btn-primary btn-block" id="btnCopyMulti">카톡 정산 문구 복사</button>
+          <pre class="copybox" id="copyBoxMulti" hidden></pre>
+        </aside>
+      </div>
     </div>
   </div></section>
 
@@ -96,9 +158,13 @@
       </table>
     </div>
 
+    <h2>여러 건 지출은 이렇게 나눕니다</h2>
+    <p>1차 밥값은 A가, 2차 카페는 B가 냈다면 두 사람이 낸 돈이 다릅니다. [여러 건 지출] 탭에 항목마다 <strong>이름·금액·낸 사람</strong>을 담으면, 각자 낸 돈과 각자 쓴 몫의 차이를 계산해 <strong>누가 누구에게 얼마 보낼지</strong> 가장 적은 횟수로 정리해 줍니다. 함께 쓰지 않은 사람은 그 항목의 [함께 쓴 사람]에서 빼면 됩니다.</p>
+    <p>정산이 끝나면 [카톡 정산 문구 복사]를 눌러 단체방에 그대로 붙여넣으세요. 이름과 금액이 정리된 문구가 클립보드에 담깁니다.</p>
+
     <h2>현지에서 바로 쓰고 싶다면</h2>
     <p>동(VND)으로 입력하고, 여행이 끝나면 지난 여행을 보관해 두는 앱을 함께 쓰면 환율이 바뀌어도 기록이 남습니다. 여행 공금 지갑은 공금·더치페이·여행 보관함을 한 화면에 둔 웹앱입니다. → <a href="https://lineagek7-web.github.io/travel-pool/" rel="noopener">여행 공금 지갑 열기</a></p>
-    <p class="note">계산은 브라우저 안에서만 이루어지며 어떤 값도 서버로 보내지 않습니다.</p>
+    <p class="note">계산은 브라우저 안에서만 이루어지며 어떤 값도 서버로 보내지 않습니다. 적은 내용은 이 화면을 닫으면 사라집니다.</p>
   </div></section>
 </main>
 
@@ -110,6 +176,7 @@
   <div class="f-col">
     <h4>계산기</h4>
     <a href="fx.html">환전 실수령액</a>
+    <a href="fx.html#compare">환전 손익 비교</a>
     <a href="fx.html#atm">ATM 인출</a>
     <a href="budget.html">여행 경비</a>
     <a href="split.html">더치페이</a>
@@ -125,46 +192,555 @@
   <p class="legal">동계산 · pickdaily.store — 환율·수수료는 금융사 고시에 따라 달라지며, 계산 결과는 참고값입니다.</p>
 </div></footer>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/rate.js"></script>
 <script>
-const nf = new Intl.NumberFormat('ko-KR');
-const $ = id => document.getElementById(id);
+(function(){
+  'use strict';
+  var nf = new Intl.NumberFormat('ko-KR');
+  function $(id){ return document.getElementById(id); }
+  function num(v){ var n = parseFloat(String(v === null || v === undefined ? '' : v).replace(/,/g,'')); return isFinite(n) ? n : 0; }
+  function r0(n){ return Math.round(n); }
+  function fmtRate(v){ return (Math.round(v * 100) / 100).toFixed(2); }
+  function esc(s){
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
 
-$('go').addEventListener('click', () => {
-  const people = Math.max(1, +$('people').value || 1);
-  const pool = +$('pool').value || 0;
-  const paidBy = Math.min(people, Math.max(1, +$('paidBy').value || 1));
-  const mode = $('curve').value;
+  var R = { krwPer100Vnd: 5.62, vndPerUsd: 26500 };
+  var loaded = null, custom = false;
 
-  let weights = Array.from({length: people}, () => 1);
-  if (mode === 'two' && people >= 3) weights[0] = 2;
-  const wsum = weights.reduce((a, b) => a + b, 0);
-  const unit = pool / wsum;
+  var state = {
+    cur: 'KRW',
+    members: [
+      { id: 'm1', name: '나' },
+      { id: 'm2', name: '친구 1' },
+      { id: 'm3', name: '친구 2' },
+      { id: 'm4', name: '친구 3' }
+    ],
+    expenses: [
+      { title: '식비 (1/N)', amount: 240000, payerId: 'm1', parts: [] },
+      { title: '택시', amount: 60000, payerId: 'm2', parts: [] }
+    ]
+  };
+  var seq = 10;
+  function newId(){ seq += 1; return 'm' + seq; }
 
-  const rows = weights.map((w, i) =>
-    `<div class="row"><span>${i + 1}번 부담</span><b>${nf.format(Math.round(unit * w))} 원</b></div>`).join('');
-  const payerShare = Math.round(unit * paidBy);
-  const receive = pool - payerShare;
+  /* ── 환율 배지 ───────────────────────────── */
+  function setBadge(kind, text){
+    var b = $('rbBadge');
+    b.className = 'rb-badge ' + kind;
+    b.textContent = text;
+  }
+  function paintRate(){
+    $('rbRate').textContent = '100동 ≈ ' + fmtRate(R.krwPer100Vnd) + '원';
+    $('rbSub').textContent = '$1 ≈ ' + nf.format(r0(R.vndPerUsd)) + '동';
+  }
+  function applyLoaded(){
+    if (!loaded) return;
+    if (!custom){
+      R.krwPer100Vnd = loaded.krwPer100Vnd;
+      R.vndPerUsd = loaded.vndPerUsd;
+      $('rate').value = loaded.krwPer100Vnd.toFixed(2);
+    }
+    paintRate();
+    if (custom){
+      setBadge('custom', '직접 입력');
+    } else if (loaded.failed){
+      setBadge('warn', '기본값');
+      $('rbSrc').textContent = '환율을 불러오지 못해 기본값(100동 ' + fmtRate(loaded.krwPer100Vnd) + '원)으로 계산합니다. [환율 직접 수정]에서 직접 넣으세요.';
+    } else {
+      setBadge('auto', '자동 적용');
+      $('rbSrc').textContent = '출처 ' + loaded.label + ' · 동으로 적은 금액의 원화 환산에 쓰입니다.';
+    }
+    calcAll();
+  }
+  DCRate.load(function(r){ loaded = r; applyLoaded(); });
 
-  $('out').innerHTML = rows + `
-    <div class="row"><span>총무가 낸 돈</span><b>${nf.format(pool)} 원</b></div>
-    <div class="row"><span>총무 본인 부담</span><b>${nf.format(payerShare)} 원</b></div>
-    <div class="row"><span>나머지에게 받을 돈</span><b class="big">${nf.format(receive)} 원</b></div>
-    <div class="row"><span>1인당(총무 제외) 보낼 돈</span><b>${people > paidBy ? nf.format(Math.round(receive / (people - paidBy))) : '0'} 원</b></div>`;
-});
-$('go').click();
-</script>
-<script>
-/* 빠른 입력 버튼 — 값을 넣고 기존 계산 버튼을 그대로 누릅니다. (계산 로직은 위와 동일) */
-document.querySelectorAll('.chip[data-fill]').forEach(function(chip){
-  chip.addEventListener('click', function(){
+  $('rbToggle').addEventListener('click', function(){
+    var open = $('rbEdit').hidden;
+    $('rbEdit').hidden = !open;
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    this.textContent = open ? '환율 수정 닫기' : '환율 직접 수정';
+    if (open){ try { $('rate').focus(); } catch (e) {} }
+  });
+  $('rate').addEventListener('input', function(){
+    var v = num(this.value);
+    if (!(v > 0)) return;
+    custom = true;
+    R.krwPer100Vnd = v;
+    setBadge('custom', '직접 입력');
+    $('rbRate').textContent = '100동 ≈ ' + fmtRate(v) + '원';
+    $('rbSrc').textContent = '직접 넣은 환율로 원화를 환산하고 있어요. [오늘 환율로]를 누르면 자동 환율로 돌아갑니다.';
+    calcAll();
+  });
+  $('rbReset').addEventListener('click', function(){
+    custom = false;
+    if (loaded) applyLoaded();
+  });
+
+  /* ── 통화 · 표기 도우미 ──────────────────── */
+  function money(v){
+    return nf.format(r0(v)) + (state.cur === 'VND' ? '동' : '원');
+  }
+  function krwApprox(v){
+    if (state.cur !== 'VND') return '';
+    return '≈ ' + nf.format(r0(DCRate.toKrw(v))) + '원';
+  }
+  function toCur(v, from, to){
+    if (from === to) return v;
+    if (to === 'VND') return v * 100 / R.krwPer100Vnd;
+    return v * R.krwPer100Vnd / 100;
+  }
+  function roundCur(v){
+    if (!isFinite(v)) return 0;
+    return Math.max(0, Math.round(v / 1000) * 1000);
+  }
+
+  var POOL_CHIPS = {
+    KRW: [['50만', 500000], ['80만', 800000], ['100만', 1000000]],
+    VND: [['100만', 1000000], ['200만', 2000000], ['500만', 5000000]]
+  };
+
+  function paintCur(){
+    var unit = state.cur === 'VND' ? '동' : '원';
+    var btns = $('curSeg').querySelectorAll('.seg-btn');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', btns[i].dataset.cur === state.cur);
+    $('poolLabel').innerHTML = '함께 쓴 돈 (' + unit + ') <span class="hint">— 식비·이동·입장료</span>';
+    $('poolUnit').textContent = unit;
+    var chips = POOL_CHIPS[state.cur], html = '';
+    for (var k = 0; k < chips.length; k++){
+      html += '<button type="button" class="chip" data-fill="#pool" data-value="' + chips[k][1] + '">' + chips[k][0] + '</button>';
+    }
+    $('poolChips').innerHTML = html;
+  }
+
+  function setCur(cur){
+    if (cur === state.cur) return;
+    var from = state.cur;
+    state.expenses.forEach(function(e){ e.amount = roundCur(toCur(num(e.amount), from, cur)); });
+    $('pool').value = roundCur(toCur(num($('pool').value), from, cur));
+    state.cur = cur;
+    paintCur();
+    renderExpenses();
+    calcAll();
+  }
+
+  /* ── 모드 전환 ───────────────────────────── */
+  function setMode(mode){
+    var btns = $('modeSeg').querySelectorAll('.seg-btn');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', btns[i].dataset.mode === mode);
+    $('viewEven').hidden = mode !== 'even';
+    $('viewMulti').hidden = mode !== 'multi';
+  }
+
+  /* ── 1/N · 공금 정산 ─────────────────────── */
+  var lastEven = null;
+  function hideBox(id){ var b = $(id); if (b) b.hidden = true; }
+
+  function calcEven(){
+    hideBox('copyBoxEven');
+    var people = Math.round(num($('people').value));
+    if (!(people >= 2)) people = 2;
+    if (people > 30) people = 30;
+    var amount = num($('pool').value);
+    var mode = $('curve').value;
+    var out = $('out');
+
+    if (!(amount > 0)){
+      out.innerHTML = '<p class="empty">함께 쓴 돈을 넣으면 바로 계산돼요.</p>';
+      $('evenTag').textContent = '1인당';
+      lastEven = null;
+      return;
+    }
+
+    var weights = [];
+    for (var i = 0; i < people; i++) weights.push(1);
+    if (mode === 'two' && people >= 3) weights[0] = 2;
+    var wsum = 0;
+    for (var j = 0; j < weights.length; j++) wsum += weights[j];
+
+    var per = amount / wsum;                 // 1인분
+    var head = weights[0] * per;             // 1번(총무) 부담
+    var receive = amount - head;
+
+    $('evenTag').textContent = mode === 'two' ? '2인분 기준' : '1인당';
+
+    var html = '<div class="row"><span>' + (mode === 'two' ? '1인분 부담' : '1인당 부담') +
+      '</span><b class="big">' + money(per) + (state.cur === 'VND' ? '<span class="sm">' + krwApprox(per) + '</span>' : '') + '</b></div>';
+
+    if (mode === 'two'){
+      html += '<div class="row"><span>1번 (2인분)</span><b>' + money(head) + '</b></div>' +
+        '<div class="row"><span>2~' + people + '번 (각 1인분)</span><b>' + money(per) + '씩</b></div>';
+    }
+    html += '<div class="row"><span>함께 쓴 돈</span><b>' + money(amount) + (state.cur === 'VND' ? '<span class="sm">' + krwApprox(amount) + '</span>' : '') + '</b></div>' +
+      '<div class="row"><span>정산 인원</span><b>' + people + '명</b></div>' +
+      '<div class="row"><span>한 명이 전부 냈다면 받을 돈</span><b>' + money(receive) + '</b></div>';
+
+    if (people > 1){
+      var others = [];
+      for (var k = 1; k < people; k++) others.push(weights[k] * per);
+      var same = others.every(function(v){ return Math.abs(v - others[0]) < 0.5; });
+      html += '<div class="row"><span>나머지 ' + (people - 1) + '명이 보낼 돈</span><b>' +
+        (same ? money(others[0]) + '씩' : '각자 부담액 확인') + '</b></div>';
+    }
+
+    out.innerHTML = html;
+    lastEven = {
+      people: people, amount: amount, per: per, receive: receive,
+      mode: mode, head: head, twoMode: mode === 'two'
+    };
+  }
+
+  function evenCopyText(){
+    if (!lastEven) return '';
+    var c = lastEven;
+    var lines = [];
+    lines.push('💸 여행 공금 정산');
+    lines.push('함께 쓴 돈 ' + money(c.amount) + ' ÷ ' + c.people + '명');
+    lines.push((c.twoMode ? '1인분 ' : '1인당 ') + money(c.per) + (state.cur === 'VND' ? ' (' + krwApprox(c.per) + ')' : ''));
+    if (c.twoMode) lines.push('1번은 2인분 ' + money(c.head) + ' 부담');
+    lines.push('한 명이 전부 냈다면 ' + money(c.receive) + ' 받으면 끝');
+    return lines.join('\n');
+  }
+
+  /* ── 여러 건 지출 ────────────────────────── */
+  var lastMulti = null;
+
+  function renderMembers(){
+    var box = $('memberList');
+    var html = '';
+    state.members.forEach(function(m, i){
+      html += '<div class="dline-top">' +
+        '<span class="no">' + (i + 1) + '</span>' +
+        '<input class="sm" type="text" data-mi="' + i + '" value="' + esc(m.name) + '" aria-label="일행 ' + (i + 1) + ' 이름" maxlength="12">' +
+        (state.members.length > 2 ? '<button type="button" class="x-btn" data-md="' + i + '" aria-label="이 사람 삭제">✕</button>' : '') +
+        '</div>';
+    });
+    box.innerHTML = html;
+  }
+
+  function renderExpenses(){
+    var box = $('expList');
+    var unit = state.cur === 'VND' ? '동' : '원';
+    if (!state.expenses.length){
+      box.innerHTML = '<p class="empty" style="padding:10px 2px">아직 담은 지출이 없어요. 아래 [＋ 지출 추가]로 하나씩 담아 보세요.</p>';
+      return;
+    }
+    var html = '';
+    state.expenses.forEach(function(e, i){
+      var opts = state.members.map(function(m){
+        return '<option value="' + m.id + '" data-mid="' + m.id + '"' + (m.id === e.payerId ? ' selected' : '') + '>' + esc(m.name) + '</option>';
+      }).join('');
+      var chips = state.members.map(function(m){
+        var on = !e.parts.length || e.parts.indexOf(m.id) !== -1;
+        return '<button type="button" class="pchip' + (on ? ' on' : '') + '" data-part="' + m.id + '" data-ei="' + i + '">' + esc(m.name) + '</button>';
+      }).join('');
+      html += '<div class="dline">' +
+        '<div class="dline-top">' +
+          '<span class="no">' + (i + 1) + '</span>' +
+          '<input class="sm" type="text" data-idx="' + i + '" data-field="title" value="' + esc(e.title) + '" placeholder="무엇에 썼나요" aria-label="지출 이름" maxlength="24">' +
+          '<button type="button" class="x-btn" data-del="' + i + '" aria-label="이 지출 삭제">✕</button>' +
+        '</div>' +
+        '<div class="dline-grid">' +
+          '<div class="field" style="margin:0">' +
+            '<label for="amt' + i + '">금액 (' + unit + ')</label>' +
+            '<div class="field-unit">' +
+              '<input id="amt' + i + '" class="sm" type="number" inputmode="numeric" min="0" step="1000" data-idx="' + i + '" data-field="amount" value="' + (num(e.amount) > 0 ? r0(num(e.amount)) : '') + '">' +
+              '<span class="unit">' + unit + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="field" style="margin:0">' +
+            '<label for="payer' + i + '">낸 사람</label>' +
+            '<select id="payer' + i + '" class="sm" data-idx="' + i + '" data-field="payerId">' + opts + '</select>' +
+          '</div>' +
+        '</div>' +
+        '<div class="dline-foot"><span class="fl">함께 쓴 사람</span><div class="pchips">' + chips + '</div></div>' +
+        '</div>';
+    });
+    box.innerHTML = html;
+  }
+
+  function settle(){
+    var members = state.members;
+    var paid = {}, owes = {};
+    members.forEach(function(m){ paid[m.id] = 0; owes[m.id] = 0; });
+    var total = 0, count = 0;
+
+    state.expenses.forEach(function(e){
+      var amt = num(e.amount);
+      if (!(amt > 0)) return;
+      if (!e.payerId || !paid.hasOwnProperty(e.payerId)) return;
+      var parts = (e.parts || []).filter(function(id){
+        return members.some(function(m){ return m.id === id; });
+      });
+      if (!parts.length) parts = members.map(function(m){ return m.id; });
+      total += amt;
+      count += 1;
+      paid[e.payerId] += amt;
+      var per = amt / parts.length;
+      parts.forEach(function(id){ owes[id] += per; });
+    });
+
+    var creds = [], debts = [];
+    members.forEach(function(m){
+      var net = paid[m.id] - owes[m.id];
+      if (net > 0.5) creds.push({ name: m.name, v: net });
+      else if (net < -0.5) debts.push({ name: m.name, v: -net });
+    });
+    creds.sort(function(a, b){ return b.v - a.v; });
+    debts.sort(function(a, b){ return b.v - a.v; });
+
+    var transfers = [], ci = 0, di = 0;
+    while (ci < creds.length && di < debts.length){
+      var amt = Math.min(creds[ci].v, debts[di].v);
+      if (amt > 0.5) transfers.push({ from: debts[di].name, to: creds[ci].name, amount: amt });
+      creds[ci].v -= amt;
+      debts[di].v -= amt;
+      if (creds[ci].v <= 0.5) ci += 1;
+      if (debts[di].v <= 0.5) di += 1;
+    }
+    return { total: total, count: count, transfers: transfers };
+  }
+
+  function calcMulti(){
+    hideBox('copyBoxMulti');
+    var st = settle();
+    var out = $('multiOut');
+    var foot = $('multiFoot');
+
+    if (!st.count){
+      out.innerHTML = '<p class="empty">지출을 하나 담으면 누가 누구에게 얼마 보낼지 바로 나와요.</p>';
+      foot.textContent = '';
+      lastMulti = null;
+      return;
+    }
+
+    var html = '<div class="row"><span>함께 쓴 돈</span><b class="big">' + money(st.total) +
+      (state.cur === 'VND' ? '<span class="sm">' + krwApprox(st.total) + '</span>' : '') + '</b></div>';
+
+    if (st.transfers.length){
+      st.transfers.forEach(function(tf){
+        html += '<div class="xfer"><span class="who">' + esc(tf.from) + '<span class="arrow">→</span>' + esc(tf.to) + '</span>' +
+          '<b>' + money(tf.amount) + (state.cur === 'VND' ? '<span class="sm">' + krwApprox(tf.amount) + '</span>' : '') + '</b></div>';
+      });
+    } else {
+      html += '<div class="xfer"><span class="who">서로 보낼 돈이 없어요</span><b>' + money(0) + '</b></div>';
+    }
+    out.innerHTML = html;
+
+    foot.textContent = st.count + '건 · ' + state.members.length + '명 · 1인 평균 ' +
+      money(st.total / Math.max(1, state.members.length));
+    lastMulti = st;
+  }
+
+  function multiCopyText(){
+    if (!lastMulti) return '';
+    var st = lastMulti;
+    var lines = ['💸 여행 더치페이 정산'];
+    lines.push('총 ' + money(st.total) + ' · ' + st.count + '건 · ' + state.members.length + '명');
+    if (!st.transfers.length){
+      lines.push('서로 보낼 돈이 없어요');
+    } else {
+      st.transfers.forEach(function(tf){
+        lines.push(tf.from + ' → ' + tf.to + ' ' + money(tf.amount) +
+          (state.cur === 'VND' ? ' (' + krwApprox(tf.amount) + ')' : ''));
+      });
+    }
+    return lines.join('\n');
+  }
+
+  /* ── 복사 · 토스트 ───────────────────────── */
+  var toastTimer = null;
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2400);
+  }
+
+  function copyText(text, boxId){
+    if (!text) return;
+    var box = $(boxId);
+    if (box){ box.textContent = text; box.hidden = false; }
+
+    function done(ok){
+      toast(ok ? '정산 문구를 복사했어요. 카톡에 붙여넣으세요.' : '복사가 안 되면 아래 문구를 길게 눌러 복사해 주세요.');
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;left:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ── 이벤트 연결 ─────────────────────────── */
+  document.addEventListener('click', function(ev){
+    if (!ev.target.closest) return;
+    var chip = ev.target.closest('.chip[data-fill]');
+    if (!chip) return;
     var target = document.querySelector(chip.dataset.fill);
     if (!target) return;
     target.value = chip.dataset.value;
     target.dispatchEvent(new Event('input', { bubbles: true }));
-    var go = document.querySelector(chip.dataset.go);
-    if (go) go.click();
   });
-});
+
+  $('modeSeg').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.seg-btn') : null;
+    if (b) setMode(b.dataset.mode);
+  });
+
+  $('curSeg').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.seg-btn') : null;
+    if (b) setCur(b.dataset.cur);
+  });
+
+  ['people', 'pool'].forEach(function(id){
+    $(id).addEventListener('input', function(){
+      calcEven();
+      markChips();
+    });
+  });
+  $('curve').addEventListener('change', calcEven);
+
+  $('btnCopyEven').addEventListener('click', function(){
+    copyText(evenCopyText(), 'copyBoxEven');
+  });
+  $('btnCopyMulti').addEventListener('click', function(){
+    copyText(multiCopyText(), 'copyBoxMulti');
+  });
+
+  /* 일행 */
+  $('memberList').addEventListener('input', function(ev){
+    var t = ev.target;
+    if (t.dataset.mi === undefined) return;
+    var i = +t.dataset.mi;
+    if (!state.members[i]) return;
+    state.members[i].name = t.value;
+    /* 낸 사람 select 와 참여 칩의 이름만 즉시 갱신 (포커스 유지) */
+    var sel = document.querySelectorAll('select[data-field="payerId"] option[data-mid]');
+    for (var k = 0; k < sel.length; k++){
+      if (sel[k].dataset.mid === state.members[i].id) sel[k].textContent = t.value || '이름 없음';
+    }
+    var chips = $('expList').querySelectorAll('.pchip');
+    for (var c = 0; c < chips.length; c++){
+      if (chips[c].dataset.part === state.members[i].id) chips[c].textContent = t.value || '이름 없음';
+    }
+    calcMulti();
+  });
+  $('memberList').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('button[data-md]') : null;
+    if (!b) return;
+    var i = +b.dataset.md;
+    var gone = state.members[i];
+    if (!gone) return;
+    state.members.splice(i, 1);
+    state.expenses.forEach(function(e){
+      if (e.payerId === gone.id) e.payerId = state.members[0] ? state.members[0].id : '';
+      e.parts = (e.parts || []).filter(function(id){ return id !== gone.id; });
+    });
+    renderMembers();
+    renderExpenses();
+    calcMulti();
+  });
+  $('btnAddMember').addEventListener('click', function(){
+    if (state.members.length >= 10){ toast('일행은 10명까지 넣을 수 있어요.'); return; }
+    state.members.push({ id: newId(), name: '친구 ' + state.members.length });
+    renderMembers();
+    renderExpenses();
+    calcMulti();
+  });
+
+  /* 지출 */
+  $('expList').addEventListener('input', function(ev){
+    var t = ev.target;
+    if (t.dataset.idx === undefined || !t.dataset.field) return;
+    var e = state.expenses[+t.dataset.idx];
+    if (!e) return;
+    if (t.dataset.field === 'amount') e.amount = num(t.value);
+    else if (t.dataset.field === 'title') e.title = t.value;
+    calcMulti();
+  });
+  $('expList').addEventListener('change', function(ev){
+    var t = ev.target;
+    if (t.dataset.field !== 'payerId') return;
+    var e = state.expenses[+t.dataset.idx];
+    if (!e) return;
+    e.payerId = t.value;
+    calcMulti();
+  });
+  $('expList').addEventListener('click', function(ev){
+    if (!ev.target.closest) return;
+    var del = ev.target.closest('button[data-del]');
+    if (del){
+      state.expenses.splice(+del.dataset.del, 1);
+      renderExpenses();
+      calcMulti();
+      return;
+    }
+    var pc = ev.target.closest('.pchip[data-part]');
+    if (pc){
+      var e = state.expenses[+pc.dataset.ei];
+      if (!e) return;
+      var all = state.members.map(function(m){ return m.id; });
+      if (!e.parts.length) e.parts = all.slice();
+      var k = e.parts.indexOf(pc.dataset.part);
+      if (k === -1){ e.parts.push(pc.dataset.part); }
+      else if (e.parts.length > 1){ e.parts.splice(k, 1); }
+      if (e.parts.length === all.length) e.parts = [];
+      var on = !e.parts.length || e.parts.indexOf(pc.dataset.part) !== -1;
+      pc.classList.toggle('on', on);
+      calcMulti();
+    }
+  });
+  $('btnAddExpense').addEventListener('click', function(){
+    if (state.expenses.length >= 20){ toast('지출은 20건까지 담을 수 있어요.'); return; }
+    state.expenses.push({
+      title: '',
+      amount: 0,
+      payerId: state.members[0] ? state.members[0].id : '',
+      parts: []
+    });
+    renderExpenses();
+    calcMulti();
+  });
+
+  /* ── 칩 선택 표시 ────────────────────────── */
+  function markChips(){
+    var chips = document.querySelectorAll('.chip[data-fill]');
+    for (var i = 0; i < chips.length; i++){
+      var t = document.querySelector(chips[i].dataset.fill);
+      chips[i].classList.toggle('on', !!t && num(t.value) === num(chips[i].dataset.value));
+    }
+  }
+
+  function calcAll(){
+    calcEven();
+    calcMulti();
+    markChips();
+  }
+
+  /* ── 시작 ───────────────────────────────── */
+  paintCur();
+  paintRate();
+  renderMembers();
+  renderExpenses();
+  calcAll();
+})();
 </script>
 </body>
 </html>

@@ -28,6 +28,7 @@
 }
 
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
   margin:0;background:var(--bg);color:var(--ink);
@@ -446,4 +447,156 @@ footer.site .legal{
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+
+/* ══ 계산기 v2 (2026-12-12) ═══════════════
+   자동 환율 배지 · 세그먼트 · 실시간 결과 · 지출 줄 */
+
+/* 오늘 기준 환율 배지 */
+.rate-banner{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;
+  background:linear-gradient(140deg,#F0FAF2 0%,#E9F5EE 58%,#F7FBF1 100%);
+  border:1px solid var(--accent-line);border-radius:20px;padding:16px 18px;
+  box-shadow:var(--shadow-sm);margin:0 0 18px;
+}
+.rb-main{display:flex;align-items:baseline;gap:9px 11px;flex-wrap:wrap;flex:1 1 260px;min-width:0}
+.rb-kicker{
+  font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--accent-deep);background:#fff;border-radius:999px;padding:4px 9px;line-height:1.15;
+  white-space:nowrap;border:1px solid #E4F0E4;
+}
+.rb-rate{
+  font-size:clamp(19px,4.4vw,24px);font-weight:800;letter-spacing:-.045em;
+  color:var(--pine);font-variant-numeric:tabular-nums;line-height:1.2;
+}
+.rb-sub{font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rb-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11px;font-weight:700;letter-spacing:-.01em;border-radius:999px;
+  padding:4px 9px;background:var(--accent-soft);color:var(--accent-deep);
+  border:1px solid var(--accent-line);white-space:nowrap;
+}
+.rb-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.rb-badge.loading{background:#fff;border-color:var(--line);color:var(--muted)}
+.rb-badge.custom,.rb-badge.warn{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn-ink)}
+.rb-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto;margin-left:auto}
+.rb-btn{height:40px;padding:0 14px;font-size:13.5px;border-radius:12px}
+.rb-src{margin:0;flex:1 1 100%;font-size:12px;color:var(--muted);line-height:1.55}
+.rb-edit{
+  flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;
+  padding-top:13px;border-top:1px dashed var(--accent-line);
+}
+.rb-edit .field{margin:0;flex:1 1 170px}
+.rb-edit input{height:48px}
+.rb-edit .btn{height:48px;padding:0 16px;font-size:14px}
+.rb-note{flex:1 1 100%;margin:0;font-size:12px;color:var(--faint);line-height:1.5}
+
+/* 세그먼트 컨트롤 */
+.seg{display:flex;gap:4px;background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;padding:4px;margin:0 0 16px}
+.seg-btn{
+  flex:1;min-width:0;font:inherit;font-size:14px;font-weight:700;letter-spacing:-.02em;
+  color:var(--muted);background:transparent;border:0;border-radius:11px;
+  padding:9px 6px;min-height:38px;cursor:pointer;white-space:nowrap;
+  transition:background .16s ease,color .16s ease,box-shadow .16s ease;
+}
+.seg-btn.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(21,37,28,.08),0 6px 12px -10px rgba(21,37,28,.5)}
+.seg-btn:active{transform:scale(.99)}
+.seg.mini{margin:0;border-radius:12px;padding:3px;width:auto;flex:0 0 auto}
+.seg.mini .seg-btn{font-size:13px;min-height:34px;padding:6px 12px;border-radius:9px}
+
+/* 금액 단위 바 */
+.unit-bar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px;
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;
+  box-shadow:var(--shadow-sm);margin:0 0 18px;
+}
+.unit-bar .ub-label{font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.unit-bar .ub-hint{font-size:12px;color:var(--faint);flex:1 1 190px;line-height:1.5}
+
+/* 빠른 칩 선택 상태 */
+.chip.on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-deep);font-weight:700}
+
+/* 결과 안의 보조 줄 */
+.out .row b .sm{display:block;font-size:12px;font-weight:600;color:var(--faint);letter-spacing:0}
+.out .row b.big .sm{font-size:13px;color:var(--accent-deep);opacity:.8;margin-top:2px}
+.out .empty{padding:6px 0;font-size:13.5px;color:var(--muted);line-height:1.6}
+
+/* 손익 배지 */
+.delta{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;letter-spacing:-.01em}
+.delta.good{background:var(--accent-soft);color:var(--accent-deep)}
+.delta.bad{background:#FDECE4;color:#B4573A}
+.delta.even{background:var(--bg-soft);color:var(--muted)}
+
+/* 정산 송금 줄 */
+.xfer{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.xfer:last-of-type{border-bottom:0}
+.xfer .who{font-weight:600;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.xfer .who .arrow{color:var(--accent);font-weight:800;margin:0 5px}
+.xfer b{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.xfer b .sm{display:block;font-size:11.5px;color:var(--faint);font-weight:600;text-align:right}
+.settle-foot{margin-top:10px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* 지출 · 일행 편집 줄 */
+.dline{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:9px}
+.dline-top{display:flex;align-items:center;gap:8px}
+.dline-top .no{font-size:11px;font-weight:800;color:var(--accent-deep);background:var(--accent-soft);border-radius:7px;padding:3px 7px;line-height:1;flex:0 0 auto}
+.dline-top input{min-width:0}
+.dline-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.dline-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.dline-foot .fl{font-size:11.5px;color:var(--faint);white-space:nowrap;flex:0 0 auto}
+input.sm,select.sm{height:44px;font-size:15px;border-radius:11px;padding:0 12px}
+select.sm{padding-right:34px;background-position:right 12px center}
+.x-btn{
+  flex:0 0 auto;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);
+  background:#fff;color:var(--faint);font-size:15px;line-height:1;cursor:pointer;
+  display:grid;place-items:center;margin-left:auto;transition:color .15s,border-color .15s,background .15s;
+}
+.x-btn:hover{color:#B4573A;border-color:#F1D3C6;background:#FDF6F2}
+.pchips{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+.pchip{
+  font:inherit;font-size:12px;font-weight:600;letter-spacing:-.01em;
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:5px 10px;line-height:1.2;cursor:pointer;white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.pchip.on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-deep);font-weight:700}
+.pchip:active{transform:scale(.98)}
+.add-line{
+  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
+  height:48px;border-radius:13px;border:1px dashed var(--accent-line);background:#F8FBF6;
+  color:var(--accent-deep);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;
+  transition:background .15s,border-color .15s;
+}
+.add-line:hover{background:var(--accent-soft)}
+.stack-gap{display:flex;flex-direction:column;gap:10px}
+.sec-label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 2px 8px}
+.sec-label h3{margin:0;font-size:15px;letter-spacing:-.03em}
+.sec-label .hint{font-size:12px;color:var(--faint)}
+
+/* 복사 결과 · 토스트 */
+.copybox{
+  margin-top:12px;border:1px dashed var(--accent-line);background:#F8FCF7;border-radius:13px;
+  padding:11px 13px;font-size:13px;line-height:1.65;color:var(--ink-2);white-space:pre-wrap;
+  word-break:break-word;
+}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:200;
+  background:var(--pine);color:#EAF7EC;font-size:14px;font-weight:600;letter-spacing:-.01em;
+  padding:12px 20px;border-radius:999px;max-width:calc(100% - 32px);text-align:center;
+  box-shadow:0 18px 34px -18px rgba(18,59,44,.7);opacity:0;pointer-events:none;
+  transition:opacity .18s ease,transform .18s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:640px){
+  .rate-banner{padding:14px;border-radius:18px}
+  .rb-actions{width:100%;margin-left:0}
+  .rb-btn{flex:1;height:42px}
+  .unit-bar{padding:10px 12px}
+  .dline-grid{grid-template-columns:1fr}
+  .xfer{font-size:14px}
+  .toast{bottom:18px;font-size:13.5px;padding:11px 16px}
+}
+@media (min-width:641px){
+  #modeSeg{max-width:560px}
 }
