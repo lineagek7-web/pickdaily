@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>베트남 환전 계산기 — 수수료 반영 실수령 동 | 동계산</title>
+<meta name="description" content="원화를 베트남동으로 바꿀 때 수수료·우대율을 반영한 실제 수령액과 100동당 실효 환율을 계산합니다. ATM 인출 원화 청구액도 함께.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="canonical" href="https://pickdaily.store/fx.html">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html">동계산</a>
+  <nav>
+    <a href="fx.html">환전</a>
+    <a href="budget.html">경비</a>
+    <a href="split.html">정산</a>
+    <a href="guide/index.html">가이드</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1>환전 계산기 — 수수료까지 넣은 실수령 동</h1>
+  <p class="lead">은행·환전소가 고시한 환율은 보통 수수료를 떼기 전 값입니다. 아래에 고시 환율과 수수료를 넣으면 실제로 손에 쥐는 동과, 100동당 내가 낸 원화를 같이 계산합니다.</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">1. 현금 환전</h2>
+    <label for="krw">바꿀 원화 (원)</label>
+    <input id="krw" type="number" inputmode="numeric" value="500000" min="0" step="10000">
+
+    <label for="rate">고시 환율 (원 / 100동) — 은행 앱의 '베트남동 100동당' 값</label>
+    <input id="rate" type="number" inputmode="decimal" value="5.62" min="0" step="0.01">
+
+    <label for="preset">수수료 프리셋</label>
+    <select id="preset">
+      <option value="5,0">공항 환전소 (수수료 5%, 우대 없음)</option>
+      <option value="1.5,0">은행 창구 (수수료 1.5%)</option>
+      <option value="1.5,1.5">은행 + 우대율 1.5% (환전 통장)</option>
+      <option value="0,0">시내 금은방 (수수료 없음, 환율에 포함)</option>
+      <option value="custom">직접 입력</option>
+    </select>
+
+    <label for="fee">수수료율 (%)</label>
+    <input id="fee" type="number" inputmode="decimal" value="5" min="0" step="0.1">
+
+    <label for="disc">우대율 (%)</label>
+    <input id="disc" type="number" inputmode="decimal" value="0" min="0" step="0.1">
+
+    <button id="go">계산하기</button>
+
+    <div class="out" id="out" aria-live="polite"></div>
+  </div>
+
+  <div class="ad">광고 영역 (애드센스 승인 후 코드 삽입)</div>
+
+  <h2 id="atm">2. ATM 인출 — 내 통장에서 빠지는 원화</h2>
+  <p>현지 ATM에서 동을 뽑으면 세 가지 비용이 겹칩니다. 인출 수수료(현지 ATM), 해외 이용 수수료(내 카드사), 그리고 인출 시점의 환율입니다. 1회 한도가 있어 여러 번 뽑으면 인출 수수료가 그만큼 반복됩니다.</p>
+
+  <div class="card">
+    <label for="vnd">인출할 금액단위 (동) — ATM 화면에서 고른 금액</label>
+    <input id="vnd" type="number" inputmode="numeric" value="2000000" min="0" step="100000">
+
+    <label for="rate2">적용 환율 (원 / 100동)</label>
+    <input id="rate2" type="number" inputmode="decimal" value="5.62" min="0" step="0.01">
+
+    <label for="atmFee">ATM 인출 수수료 (동) — 1회당</label>
+    <input id="atmFee" type="number" inputmode="numeric" value="50000" min="0" step="1000">
+
+    <label for="cardFee">카드사 해외 이용 수수료 (%)</label>
+    <input id="cardFee" type="number" inputmode="decimal" value="0.3" min="0" step="0.05">
+
+    <button id="go2">계산하기</button>
+    <div class="out" id="out2" aria-live="polite"></div>
+  </div>
+
+  <div class="warn">카드 결제 화면에 <strong>원화(KRW)로 결제할지 동(VND)으로 결제할지</strong> 물으면 반드시 <strong>동(VND)</strong>을 고르세요. 원화를 고르는 순간 가맹점 환율이 붙어 같은 금액이 몇 % 비싸집니다.</div>
+
+  <h2>계산 결과를 읽는 법</h2>
+  <ul>
+    <li><strong>실수령 동</strong> — 수수료를 뗀 뒤 실제로 받는 금액입니다.</li>
+    <li><strong>100동당 실효 환율</strong> — 내가 실제로 낸 원화를 기준으로 다시 계산한 값입니다. 이 숫자가 작을수록 유리합니다.</li>
+    <li><strong>수수료 없을 때와 차이</strong> — 같은 돈으로 몇 동을 더 받을 수 있었는지 보여줍니다.</li>
+  </ul>
+  <p class="note">기준 환율은 고정값이 아닙니다. 계산 전에 쓰실 은행·환전소 앱에서 '베트남동 100동당' 값을 확인해 넣으세요. 이 페이지의 기본값은 예시입니다.</p>
+</main>
+
+<footer class="site"><div class="wrap">
+  <a href="about.html">소개</a><a href="contact.html">문의</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a>
+  <p>계산 결과는 참고값이며 금융사의 실제 청구와 다를 수 있습니다.</p>
+</div></footer>
+
+<script>
+const nf = new Intl.NumberFormat('ko-KR');
+const $ = id => document.getElementById(id);
+
+$('preset').addEventListener('change', e => {
+  if (e.target.value === 'custom') return;
+  const [f, d] = e.target.value.split(',');
+  $('fee').value = f; $('disc').value = d;
+});
+
+function calcCash(){
+  const krw = +$('krw').value || 0;
+  const rate = +$('rate').value || 0;      // 원 per 100동
+  const fee = +$('fee').value || 0;
+  const disc = +$('disc').value || 0;
+  const out = $('out');
+  if (krw <= 0 || rate <= 0){ out.innerHTML = '<p class="note">금액과 환율을 입력하세요.</p>'; return; }
+
+  const raw = krw * 100 / rate;                 // 수수료 전 동
+  const net = Math.floor(raw * (1 - (fee - disc) / 100));
+  const effRate = net > 0 ? krw * 100 / net : 0; // 원 per 100동 (실효)
+  const per10k = net / krw * 10000;
+
+  out.innerHTML = `
+    <div class="row"><span>수수료 전 환산액</span><b>${nf.format(Math.floor(raw))} 동</b></div>
+    <div class="row"><span>실수령 동</span><b class="big">${nf.format(net)} 동</b></div>
+    <div class="row"><span>100동당 실효 환율</span><b>${effRate.toFixed(2)} 원</b></div>
+    <div class="row"><span>원화 1만 원당</span><b>${Math.floor(per10k)} 동</b></div>
+    <div class="row"><span>수수료 없을 때와 차이</span><b>${nf.format(Math.max(0, Math.floor(raw) - net))} 동</b></div>`;
+}
+
+function calcAtm(){
+  const vnd = +$('vnd').value || 0;
+  const rate = +$('rate2').value || 0;
+  const atm = +$('atmFee').value || 0;
+  const card = +$('cardFee').value || 0;
+  const out = $('out2');
+  if (vnd <= 0 || rate <= 0){ out.innerHTML = '<p class="note">금액과 환율을 입력하세요.</p>'; return; }
+
+  const base = vnd * rate / 100;
+  const cardFee = base * card / 100;
+  const atmKrw = atm * rate / 100;
+  const total = base + cardFee + atmKrw;
+  const netRate = vnd > 0 ? total * 100 / vnd : 0;
+
+  out.innerHTML = `
+    <div class="row"><span>인출 금액 환산</span><b>${nf.format(Math.round(base))} 원</b></div>
+    <div class="row"><span>카드사 해외 이용 수수료</span><b>${nf.format(Math.round(cardFee))} 원</b></div>
+    <div class="row"><span>ATM 인출 수수료</span><b>${nf.format(Math.round(atmKrw))} 원</b></div>
+    <div class="row"><span>통장에서 빠지는 원화</span><b class="big">${nf.format(Math.round(total))} 원</b></div>
+    <div class="row"><span>100동당 실효 환율</span><b>${netRate.toFixed(2)} 원</b></div>`;
+}
+
+$('go').addEventListener('click', calcCash);
+$('go2').addEventListener('click', calcAtm);
+calcCash(); calcAtm();
+</script>
+</body>
+</html>

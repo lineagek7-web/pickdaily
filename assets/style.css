@@ -1,0 +1,61 @@
+/* 동계산 — 베트남 여행·환전 계산기 (2026-12-12 제작) */
+:root{
+  --bg:#0f1216; --card:#171c22; --line:#252d36; --fg:#e8edf2; --mut:#9aa7b4;
+  --acc:#2fbf8f; --acc2:#f0b429; --warn:#ff6b6b;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.75;font-size:17px;word-break:keep-all;
+}
+a{color:var(--acc)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.site{border-bottom:1px solid var(--line);background:#0c0f12;position:sticky;top:0;z-index:10}
+header.site .wrap{display:flex;align-items:center;gap:16px;height:56px}
+header.site .logo{font-weight:800;font-size:18px;color:var(--fg);text-decoration:none;letter-spacing:-.02em}
+header.site nav{margin-left:auto;display:flex;gap:14px;font-size:15px}
+header.site nav a{color:var(--mut);text-decoration:none}
+header.site nav a:hover{color:var(--fg)}
+main{padding:26px 0 60px}
+h1{font-size:27px;line-height:1.35;letter-spacing:-.02em;margin:6px 0 10px}
+h2{font-size:21px;margin:38px 0 10px;letter-spacing:-.01em;border-left:4px solid var(--acc);padding-left:11px}
+h3{font-size:18px;margin:24px 0 6px}
+p{margin:10px 0}
+ul,ol{padding-left:22px}
+li{margin:5px 0}
+.lead{color:var(--mut);font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+a.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--fg)}
+a.tile b{display:block;font-size:17px;margin-bottom:4px}
+a.tile span{color:var(--mut);font-size:14px;line-height:1.5}
+a.tile:hover{border-color:var(--acc)}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+input,select{
+  width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);
+  background:#0e1318;color:var(--fg);font-size:16px
+}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+button{
+  width:100%;margin-top:16px;padding:13px;border:0;border-radius:11px;
+  background:var(--acc);color:#062018;font-weight:700;font-size:16px;cursor:pointer
+}
+button:hover{filter:brightness(1.06)}
+.out{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
+.out .row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:16px}
+.out .row b{font-variant-numeric:tabular-nums}
+.out .big{font-size:23px;color:var(--acc);font-weight:800}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:14px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mut)}
+.warn{border-left:3px solid var(--warn);padding:8px 12px;background:#1b1416;border-radius:0 10px 10px 0;font-size:15px}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:15px}
+.meta{color:var(--mut);font-size:13.5px;margin-bottom:18px}
+.ad{display:block;margin:22px 0;padding:14px;border:1px dashed var(--line);border-radius:10px;color:#5c6875;font-size:13px;text-align:center}
+footer.site{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:22px 0 40px}
+footer.site a{color:var(--mut);margin-right:12px}
