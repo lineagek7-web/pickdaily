@@ -10,6 +10,137 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/style.css?v=20261213f">
 <link rel="canonical" href="https://pickdaily.store/fx.html">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="동계산">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="환전 계산기 — 오늘 환율로 13개국 환전·수수료 계산 | 동계산">
+<meta property="og:description" content="오늘 기준 환율을 자동으로 불러와 일본·중국·미국·베트남·태국·대만·유럽·영국 등 13개국 화폐로 바꿀 때 실제로 받는 금액을 계산합니다. 수수료 프리셋, 사설 환전소 손익 비교, ATM 인출 원화 청구액까지 한 화면에서.">
+<meta property="og:url" content="https://pickdaily.store/fx.html">
+<meta property="og:image" content="https://pickdaily.store/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="동계산 — 13개국 환전·여행경비·더치페이 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="환전 계산기 — 오늘 환율로 13개국 환전·수수료 계산 | 동계산">
+<meta name="twitter:description" content="오늘 기준 환율을 자동으로 불러와 일본·중국·미국·베트남·태국·대만·유럽·영국 등 13개국 화폐로 바꿀 때 실제로 받는 금액을 계산합니다. 수수료 프리셋, 사설 환전소 손익 비교, ATM 인출 원화 청구액까지 한 화면에서.">
+<meta name="twitter:image" content="https://pickdaily.store/assets/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://pickdaily.store/#org",
+      "name": "동계산",
+      "alternateName": "pickdaily.store",
+      "url": "https://pickdaily.store/",
+      "email": "kwon980408@gmail.com",
+      "description": "환전·여행 경비·더치페이를 실제로 내는 돈 기준으로 계산하는 무료 웹 도구 사이트입니다. 13개국 환율에 수수료를 반영하고, 계산은 방문자의 브라우저 안에서만 이루어집니다.",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "kwon980408@gmail.com",
+          "availableLanguage": [
+            "ko"
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://pickdaily.store/fx.html#app",
+      "name": "동계산 환전 계산기",
+      "url": "https://pickdaily.store/fx.html",
+      "description": "오늘 기준 환율로 13개국 통화를 바꿀 때 수수료를 뺀 실제 수령액과 100단위당 실효 환율을 계산하고, 사설 환전소에서 바꾼 금액의 손익과 ATM 인출 시 통장에서 빠지는 원화까지 보여줍니다.",
+      "applicationCategory": "FinanceApplication",
+      "applicationSubCategory": "환전·수수료 계산기",
+      "operatingSystem": "웹 브라우저 (Android, iOS, Windows, macOS)",
+      "browserRequirements": "JavaScript가 켜져 있어야 합니다.",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko-KR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "13개국 환율표 (원화 기준, 하루 단위 갱신)",
+        "수수료·우대율을 반영한 실제 수령액과 100동당 실효 환율",
+        "트래블월렛 0%, 은행 창구 1.5%, 공항 환전소 5% 프리셋과 직접 입력",
+        "사설 환전소에서 바꾼 금액의 손익 비교",
+        "ATM 인출 수수료·카드사 수수료를 넣은 원화 청구액 계산"
+      ],
+      "publisher": {
+        "@id": "https://pickdaily.store/#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "환전 계산기는 몇 개국 통화를 지원하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "13개국입니다. 미국(USD)·일본(JPY)·베트남(VND)·태국(THB)·중국(CNY)·대만(TWD)·프랑스·유로(EUR)·영국(GBP)·필리핀(PHP)·싱가포르(SGD)·홍콩(HKD)·인도네시아(IDR)·호주(AUD)이고, 원화(KRW)를 포함하면 14개 통화를 다룹니다. 나라 이름으로 검색하거나 '많이 찾는 나라'에서 고를 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "환율은 어디서 가져오고 언제 갱신되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "무료 공개 API인 open.er-api.com과 @fawazahmed0/currency-api에서 원화 기준 시장 환율을 받아 하루 단위로 갱신합니다. 한 번 받아온 값은 6시간 동안 브라우저에 저장해 두고 다시 씁니다. 두 곳 모두 실패하면 기본값으로 계산하며, 화면에 어떤 값을 썼는지 함께 적힙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "은행·환전소 고시 환율과 숫자가 다른데요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "환율표는 수수료가 붙기 전 시장 기준 값입니다. 은행과 환전소는 여기에 마진을 더해 고시하므로 실제로 받는 금액은 더 적습니다. [수수료 · 직접 환율 설정]에서 수수료율을 고르거나 은행 앱에서 본 '100동당' 값을 그대로 넣으면 그 기준으로 다시 계산합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "무료인가요? 회원가입이 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "무료이고 회원가입도 없습니다. 로그인 없이 모든 계산기와 가이드를 볼 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 금액이 서버로 전송되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 계산에 넣은 금액·수수료·환율은 브라우저 안에서만 처리되고 서버로 보내지 않습니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://pickdaily.store/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "환전 계산기",
+          "item": "https://pickdaily.store/fx.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -293,6 +424,21 @@
       <li><strong>적용 환율 vs 오늘 기준</strong> — 사설 환전소에서 바꾼 뒤 두 값을 비교하면 그 집이 유리했는지 바로 보입니다.</li>
     </ul>
     <p class="note">오늘의 환율은 무료 공개 API의 <strong>시장 기준</strong> 값으로 하루 단위로 갱신됩니다. 은행·환전소가 고시하는 현찰 환율은 여기에 수수료와 마진이 붙어 조금 더 불리합니다. 그래서 위 계산기에서는 시장 환율에 수수료를 직접 얹어 계산합니다. 값이 마음에 들지 않으면 [수수료 · 직접 환율 설정]에서 은행 앱의 숫자를 넣으세요.</p>
+  </div></section>
+  <section class="section"><div class="wrap narrow">
+    <section class="faq">
+      <h2>자주 묻는 질문</h2>
+      <h3>Q. 환전 계산기는 몇 개국 통화를 지원하나요?</h3>
+      <p>13개국입니다. 미국(USD)·일본(JPY)·베트남(VND)·태국(THB)·중국(CNY)·대만(TWD)·프랑스·유로(EUR)·영국(GBP)·필리핀(PHP)·싱가포르(SGD)·홍콩(HKD)·인도네시아(IDR)·호주(AUD)이고, 원화(KRW)를 포함하면 14개 통화를 다룹니다. 나라 이름으로 검색하거나 '많이 찾는 나라'에서 고를 수 있습니다.</p>
+      <h3>Q. 환율은 어디서 가져오고 언제 갱신되나요?</h3>
+      <p>무료 공개 API인 open.er-api.com과 @fawazahmed0/currency-api에서 원화 기준 시장 환율을 받아 하루 단위로 갱신합니다. 한 번 받아온 값은 6시간 동안 브라우저에 저장해 두고 다시 씁니다. 두 곳 모두 실패하면 기본값으로 계산하며, 화면에 어떤 값을 썼는지 함께 적힙니다.</p>
+      <h3>Q. 은행·환전소 고시 환율과 숫자가 다른데요?</h3>
+      <p>환율표는 수수료가 붙기 전 시장 기준 값입니다. 은행과 환전소는 여기에 마진을 더해 고시하므로 실제로 받는 금액은 더 적습니다. [수수료 · 직접 환율 설정]에서 수수료율을 고르거나 은행 앱에서 본 '100동당' 값을 그대로 넣으면 그 기준으로 다시 계산합니다.</p>
+      <h3>Q. 무료인가요? 회원가입이 필요한가요?</h3>
+      <p>무료이고 회원가입도 없습니다. 로그인 없이 모든 계산기와 가이드를 볼 수 있습니다.</p>
+      <h3>Q. 입력한 금액이 서버로 전송되나요?</h3>
+      <p>아닙니다. 계산에 넣은 금액·수수료·환율은 브라우저 안에서만 처리되고 서버로 보내지 않습니다.</p>
+    </section>
   </div></section>
 </main>
 

@@ -1,4 +1,45 @@
+# pickdaily.store — 검색엔진과 AI 검색 모두 허용 (2026-12-15)
 User-agent: *
+Allow: /
+
+# AI 검색·요약 봇 명시 허용 (llms.txt 참고: https://pickdaily.store/llms.txt)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Daumoa
 Allow: /
 
 Sitemap: https://pickdaily.store/sitemap.xml
