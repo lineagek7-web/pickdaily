@@ -1,0 +1,122 @@
+/* Calculator workspace */
+.calc-title,.calc-grid,.calc-link,.mp-top,.flex-between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.calc-title{padding-top:38px;flex-wrap:wrap;gap:8px 18px}
+.calc-title h1{margin:0;font-size:clamp(27px,3.6vw,36px)}
+.calc-title nav{display:flex;gap:20px;font-size:14px;font-weight:650}
+.calc-title nav a:hover,.calc-link:hover b{text-decoration:underline;text-underline-offset:5px}
+.calc-grid{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);align-items:stretch;gap:0;
+  border:1px solid var(--line);background:white;border-radius:24px;box-shadow:var(--shadow)}
+.calc-edit{padding:28px 30px 14px;min-width:0}
+.calc-grid .money-panel{border-radius:0 23px 23px 0;padding:24px 32px 26px;margin:0;min-width:0;
+  display:flex;flex-direction:column;justify-content:center;align-self:start;position:sticky;top:84px;min-height:100%}
+.calc-grid .mp-label{font-size:17px;letter-spacing:-.024em;font-weight:700;margin:0;color:#d5eacb}
+.calc-grid .mp-value{margin-top:10px;font-size:clamp(34px,4.4vw,49px);letter-spacing:-.045em}
+.calc-grid .mp-code{font-size:17px}
+.calc-grid .mp-rows{margin-top:22px}
+.calc-grid .mp-rows div{font-size:14px}
+.calc-grid .mp-rows span{color:#c5dbc0}
+.calc-grid .mp-rows b{overflow-wrap:anywhere}
+.calc-grid .mp-note{color:#c5dbc0;font-size:12px}
+.currencies{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:12px}
+.currencies .conv-label{margin:0 0 6px}
+.calc-edit .conv-label{display:block;font-size:14px;color:#46594e}
+.currencies .cur-btn{min-height:66px;padding:10px 14px;gap:10px}
+.cur-txt .cn{font-size:18px}
+.currencies .swap-line{margin:27px 0 0;min-height:0}
+.currencies .swap-line:before{display:none}
+.currencies .swap-btn{width:42px;height:42px;color:var(--accent-deep);border:1px solid #d5e9dc;background:#edf7ef}
+.currencies .swap-btn svg{transform:rotate(90deg)}
+.currencies .cur-pop{width:min(315px,calc(100vw - 76px));right:auto}
+.currencies #toPop{left:auto;right:0}
+.amount-line input{font-size:clamp(31px,4vw,42px)}
+.amount-line:focus-within{border-color:var(--accent)}
+.calc-edit .fold{margin-top:16px}
+.calc-edit .fav-row{margin-top:9px}
+.calc-edit .fav{min-height:32px}
+.calc-edit .fold-head{min-height:49px}
+.calc-edit .note{font-size:13px;color:#647269}
+.calc-edit .amount-unit{color:var(--accent-deep)}
+.calc-edit input:focus-visible,.calc-edit button:focus-visible{outline:2px solid #108054;outline-offset:3px}
+.calc-link{background:#f8f3e4;border:1px solid #e9dec3;padding:18px 22px;border-radius:16px;margin:16px 0 2px;color:#6d521b;font-size:15px;flex-wrap:wrap}
+.calc-link b{font-weight:750}
+.calc-link:hover{color:#573d05;text-decoration:none}
+.more-rates{border:0;border-radius:10px;background:#eff5ed;color:var(--accent-deep);width:100%;padding:12px;margin-top:12px;cursor:pointer;font-size:14px;font-weight:700}
+.more-rates:hover{background:#dceede}
+.source-note,.rates-note{font-size:13px;color:#616f65}
+#rates .fx-col{max-width:none}
+#rates .fx-card{padding:25px 30px}
+#rates .rates-tools{max-width:500px}
+#rates .rates-head .eyebrow{display:none}
+#rates h2{font-size:23px}
+#rates .rate-row{min-height:57px}
+#compare .fx-col,#atm .fx-col{max-width:760px}
+@media(max-width:940px){
+  .calc-edit{padding:22px 19px 10px}
+  .calc-grid .money-panel{padding:22px}
+  .currencies{gap:7px;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr)}
+  .currencies .cur-btn{padding:8px;gap:7px}
+  .currencies .swap-btn{width:36px;height:36px}
+  .currencies .cur-txt .cn{font-size:16px}
+  .currencies .cur-txt .cu{font-size:12px}
+  .cur-btn .chev{width:11px}
+  .fav-label{display:none}
+}
+@media(max-width:800px){
+  .calc-grid{grid-template-columns:minmax(0,1fr)}
+  .calc-grid .money-panel{border-radius:0 0 23px 23px;position:static;padding:16px 21px 19px}
+  .calc-title{padding-top:22px}
+  .calc-title nav{font-size:13px;gap:14px}
+  .calc-grid .mp-value{margin-top:3px}
+  .calc-grid .mp-rows{margin-top:14px;padding-top:9px}
+  .calc-grid .mp-rows div{padding:5px 0;font-size:13px}
+  .calc-grid .mp-top svg{height:37px;width:auto}
+  .calc-grid .mp-note{margin-top:10px}
+  .calc-grid .mp-label{font-size:16px}
+  .calc-edit{padding:18px 16px 6px}
+  .calc-edit .conv-label{font-size:13px;margin-top:13px}
+  .currencies .conv-label{margin:0 0 5px}
+  .currencies .cur-btn{min-height:61px}
+  .currencies .cur-search,.calc-edit input[type=number],#rateSearch{font-size:16px}
+  .calc-edit .fav-row{justify-content:space-between;gap:6px}
+  .calc-edit .fav{font-size:13px}
+  .calc-edit .amt-chips{margin-top:10px}
+  .calc-edit .fold{margin-top:12px}
+  .calc-edit .fold-head{padding:10px 0}
+  #rates .fx-card{padding:18px 16px}
+  .calc-link{padding:15px;font-size:14px;gap:5px}
+}
+@media(max-width:500px){
+  .calc-title{align-items:flex-start;flex-direction:column;gap:6px}
+  .calc-title nav{gap:21px}
+  .calc-grid .mp-value{font-size:clamp(27px,8.6vw,38px)}
+  .calc-edit .dline-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .calc-edit .field-unit input{padding-left:8px}
+  .currencies .cur-btn .cf img.big{width:23px;height:16px}
+  .currencies .cur-txt .cn{font-size:15px}
+  .currencies .cur-txt .cu{font-size:11px}
+  .cur-txt .cn,.cur-txt .cu{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+}
+@media(max-width:385px){
+  .wrap{padding-inline:12px}
+  .currencies .cur-btn{gap:5px}
+  .currencies .cur-btn .cf img.big{width:20px;height:14px}
+  .currencies .cur-txt .cn{font-size:14px}
+  .currencies .cur-txt .cu{font-size:10px}
+  .currencies .cur-btn .chev{display:none}
+  .calc-edit{padding-inline:13px}
+  .calc-grid .money-panel{padding-inline:15px}
+}
+@media(min-width:641px){
+  #rates .rate-row{grid-template-columns:minmax(0,1.3fr) minmax(115px,1fr) minmax(105px,1fr) 78px;gap:clamp(20px,5vw,72px);padding-inline:16px}
+  #rates .rate-headrow span{font-size:12px}
+  #rates .rate-row b{font-size:15px}
+  #rates .rate-row small{font-size:12px}
+}
+@media(max-width:365px){
+  #rates .rc-flag{display:none}
+  #rates .rc-txt{overflow-wrap:anywhere;word-break:normal}
+}
+@media(max-width:800px){
+  .calc-edit .amount-line input{min-width:0}
+}
+.calc-grid .mp-value.long{font-size:clamp(23px,3.1vw,35px)}

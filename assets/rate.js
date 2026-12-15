@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var CACHE_KEY = 'dc_rate_v3';
+  var CACHE_KEY = 'dc_rate_v4';
   var TTL = 6 * 60 * 60 * 1000;              // 6시간
   var ER_URL = 'https://open.er-api.com/v6/latest/KRW';
   var FAW_URL = 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/krw.json';
@@ -78,10 +78,10 @@
     for (var i = 0; i < CURRENCIES.length; i++) {
       var c = CURRENCIES[i];
       if (c.code === 'KRW') continue;
-      var v = 1 / num(perKrw[c.code]);
+      var v = 1 / num(perKrw[c.code] || perKrw[c.code.toLowerCase()]);
       if (plausible(c.code, v)) { rates[c.code] = v; got++; }
     }
-    if (!got || got < Math.ceil(need / 2)) return null;
+    if (got !== need) return null;
     var r = {
       base: 'KRW',
       rates: rates,
@@ -133,7 +133,7 @@
   }
 
   function fromEr(d) {
-    if (!d || !d.rates) return null;
+    if (!d || !d.rates || d.base_code !== 'KRW' || !Number.isFinite(Date.parse(d.time_last_update_utc))) return null;
     return pack(d.rates, 'exchangerate-api · ' + kstLabel(d.time_last_update_utc) + ' 갱신',
       d.time_last_update_utc ? String(d.time_last_update_utc).slice(0, 16) : null,
       d.time_last_update_utc || null);
@@ -141,7 +141,7 @@
 
   function fromFawaz(d) {
     var k = d && d.krw ? d.krw : null;
-    if (!k) return null;
+    if (!k || !/^\d{4}-\d{2}-\d{2}$/.test(d.date)) return null;
     return pack(k, 'currency-api · ' + (d.date ? String(d.date).replace(/-/g, '.') : '오늘') + ' 기준',
       d.date || null, null);
   }
@@ -152,7 +152,9 @@
       if (!raw) return null;
       var o = JSON.parse(raw);
       if (!o || !o.t || (Date.now() - o.t) > TTL) return null;
-      if (!o.rate || !o.rate.rates || !o.rate.live) return null;
+      if (!o.rate || !o.rate.rates || !o.rate.live || o.t > Date.now()) return null;
+      if (!CURRENCIES.every(function(c){ return plausible(c.code, o.rate.rates[c.code]); })) return null;
+      if (dayKey(o.t) !== dayKey(Date.now())) return null;
       return withDerived(o.rate);
     } catch (e) { return null; }
   }
@@ -203,7 +205,24 @@
     }
   }
 
+  // Source timestamps are UTC. A date-only quote already has a publication day.
+  function dayKey(ms) { return new Date(ms + 9 * 3600000).toISOString().slice(0, 10); }
+  function sourceDate(r) {
+    if (!r || r.failed) return '';
+    return r.updatedAt ? dayKey(Date.parse(r.updatedAt)) : r.date;
+  }
+
+  // Percentage taken out of the original amount, after fee discount.
+  function convert(amount, fromRate, toRate, fee, discount) {
+    var pct = fee * (100 - discount) / 100;
+    var raw = amount * fromRate / toRate;
+    return { raw: raw, pct: pct, net: raw * (100 - pct) / 100 };
+  }
+
   window.DCRate = {
+    sourceDate: sourceDate,
+    today: function(){ return dayKey(Date.now()); },
+    convert: convert,
     CURRENCIES: CURRENCIES,
     FALLBACK: FALLBACK,
     load: load,

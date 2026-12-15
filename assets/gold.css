@@ -1,0 +1,92 @@
+.choice,.weights{display:flex;gap:6px}
+.choice button,.weights button,.reset,.plain-button{
+  font-size:14px;font-weight:650;letter-spacing:-.015em;cursor:pointer;line-height:1.3;
+  color:#435448;background:#fff;border:1px solid var(--line);border-radius:11px;padding:0 6px;min-height:42px;
+}
+.choice button,.weights button{flex:1 1 0;white-space:nowrap}
+.choice button:hover,.weights button:hover,.plain-button:hover{background:#f1f5eb}
+.choice button[aria-pressed=true],.weights button[aria-pressed=true]{background:#fff5dc;border-color:#ebca83;color:#794d06}
+.trade,.units,.periods{background:#f0f3ed;border-radius:13px;padding:4px;gap:3px}
+.trade button,.units button,.periods button{background:transparent;border:none}
+.trade button{font-size:16px}
+.trade button[aria-pressed=true]{background:var(--pine);color:white;box-shadow:var(--shadow-sm)}
+.metals{margin:16px 0 20px}
+.metals button:first-child{flex-grow:1.4}
+.calc-edit label{font-size:14px;margin:0}
+.weight-label span{font-size:14px;color:var(--accent-deep);font-weight:700}
+.weight-box{border-bottom:2px solid var(--pine);padding-bottom:5px}
+#weight{min-width:0;padding:0;background:none;border:none;box-shadow:none;font-size:37px;font-weight:800}
+.units button,.periods button{padding:0 14px;min-height:32px}
+.units button[aria-pressed=true],.periods button[aria-pressed=true]{background:white;box-shadow:0 2px 4px #16251812;color:var(--accent-deep)}
+#slider{display:block;margin:6px 0;width:100%;height:34px;padding:0;border:0;cursor:pointer;background:transparent;box-shadow:none}
+#slider::-webkit-slider-runnable-track{height:7px;border-radius:6px;background:linear-gradient(to right,#17855c var(--fill),#e4eae1 var(--fill))}
+#slider::-moz-range-track{height:7px;border-radius:6px;background:linear-gradient(to right,#17855c var(--fill),#e4eae1 var(--fill))}
+#slider::-webkit-slider-thumb{appearance:none;margin-top:-8px;width:23px;height:23px;border-radius:50%;background:var(--accent-deep);border:3px solid white;box-shadow:0 0 0 1px #0b604777,0 4px 8px #25493633}
+#slider::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent-deep);border:3px solid white;box-shadow:0 0 0 1px #0b604777}
+.weights button{min-height:36px;font-size:13px;background:#f7f8f6;padding:0 2px}
+.weights button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-deep)}
+.quote-head{margin:17px 0 7px}
+#quoteUnit{width:auto;height:34px;padding:0 32px 0 9px;background-position:right 9px center;font-size:14px;border-radius:8px}
+.field-unit input{height:47px}
+.compact-note,.caption{margin:8px 0 0;color:#637268;font-size:13px;line-height:1.6}
+.costs{margin-top:14px;border-top:1px solid var(--line-2)}
+.costs summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:11px 0;color:var(--ink-2);font-size:14px;font-weight:650}
+.costs summary::-webkit-details-marker{display:none}
+.costs summary:after{content:'+';color:#768778;font-size:19px}
+.costs[open] summary:after{content:'−'}
+.extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.extras label{margin-bottom:5px}
+.estimate{font-size:14px;color:#fce8ac;margin:16px 0 0;line-height:1.65}
+#goldTotal.long{font-size:31px}
+#profit{color:#ffdf88}
+.reset{margin-top:22px;background:none;color:#e9f5e4;border-color:#ffffff4d;width:max-content;min-height:35px;padding:0 14px;font-size:13px}
+.reset:hover{background:#ffffff14}
+.market-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+.market-grid section{min-width:0;scroll-margin-top:88px;padding:24px}
+.market-grid h2{font-size:21px;margin:0}
+.market-grid .flex-between{flex-wrap:wrap}
+.plain-button{min-height:35px;padding:0 10px;font-size:13px;color:var(--accent-deep)}
+.plain-button:disabled{color:var(--muted)}
+.prices{min-width:0;margin:16px 0 10px;font-variant-numeric:tabular-nums;font-size:14px;border-collapse:separate}
+.prices th,.prices td{padding:10px 12px;text-align:right;white-space:nowrap}
+.prices th:first-child{text-align:left}
+.prices th{font-weight:650}
+.prices tr.active>*{background:#fff7e0;color:#835611;font-weight:700}
+.periods button{padding:0 11px;font-size:13px}
+.readout{margin:20px 0 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.readout strong{font-size:25px;font-weight:800;letter-spacing:-.04em}
+.readout span{font-size:13px;color:#774c0c}
+#chart svg{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
+#chart input{appearance:auto;accent-color:#986713;width:100%;height:24px;padding:0;margin:5px 0 0;cursor:pointer}
+.gold-help{margin:48px auto 0;scroll-margin-top:94px}
+.gold-help h3{margin-top:26px}
+.gold-help p{font-size:15px;color:var(--ink-2);line-height:1.9}
+.gold-help a{font-weight:600}
+@media(max-width:900px){
+  .market-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:800px){
+  .metals{margin:12px 0}
+  .calc-edit .choice button{font-size:13px;padding-inline:5px}
+  .calc-edit .trade button{font-size:15px;min-height:39px}
+  .calc-edit .units button{padding-inline:14px}
+  #weight{font-size:30px;height:41px}
+  #slider{margin:3px 0}
+  .weights{gap:4px}
+  .weights button{font-size:12px}
+  .calc-edit .quote-head{margin:11px 0 6px}
+  .costs{margin-top:9px}
+  .costs summary{padding:9px 0}
+  .estimate{margin-top:10px;font-size:13px}
+  .market-grid section{padding:18px 15px}
+  .market-grid .flex-between{gap:6px}
+  .market-grid h2{font-size:18px}
+  .periods button{padding:0 8px;font-size:12px}
+  .prices th,.prices td{padding:9px 6px;font-size:13px}
+  .compact-note,.caption{font-size:12px}
+}
+@media(max-width:380px){
+  .calc-edit .metals{gap:4px}
+  .calc-edit .metals button{font-size:12px;padding:0 3px}
+  .prices th,.prices td{padding-inline:4px;font-size:12px}
+}

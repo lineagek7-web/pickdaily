@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://open.er-api.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261213f">
+<link rel="stylesheet" href="assets/style.css?v=20261215c">
+<link rel="stylesheet" href="assets/calculators.css?v=20261215b">
 <link rel="canonical" href="https://pickdaily.store/fx.html">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta property="og:type" content="website">
@@ -68,7 +69,7 @@
       "featureList": [
         "13개국 환율표 (원화 기준, 하루 단위 갱신)",
         "수수료·우대율을 반영한 실제 수령액과 100동당 실효 환율",
-        "트래블월렛 0%, 은행 창구 1.5%, 공항 환전소 5% 프리셋과 직접 입력",
+        "수수료 예시 0%, 1.5%, 5% 프리셋과 직접 입력",
         "사설 환전소에서 바꾼 금액의 손익 비교",
         "ATM 인출 수수료·카드사 수수료를 넣은 원화 청구액 계산"
       ],
@@ -147,6 +148,7 @@
   <a class="logo" href="index.html"><span class="mark">₫</span>동계산</a>
   <nav>
     <a href="fx.html" aria-current="page">환전</a>
+    <a href="gold.html">금시세</a>
     <a href="budget.html">경비</a>
     <a href="split.html">정산</a>
     <a href="guide/index.html">가이드</a>
@@ -154,11 +156,128 @@
 </div></header>
 
 <main>
-  <section class="page-head"><div class="wrap"><div class="fx-col">
-    <p class="eyebrow">Exchange calculator</p>
-    <h1>환전 계산기 — 13개국 환율, 수수료까지 한 번에</h1>
-    <p class="lead">오늘의 환율을 열자마자 불러옵니다. 나라를 고르고 금액만 넣으면 수수료를 뺀 실제 수령액이 바로 나옵니다. 일본·중국·미국·베트남·태국·대만·유럽·영국·필리핀·싱가포르·홍콩·호주·인도네시아. 버튼은 없습니다.</p>
-  </div></div></section>
+  <div class="wrap calc-title">
+    <h1>환전 계산기</h1>
+    <nav aria-label="계산기 바로가기"><a href="#rates">13개국 환율</a><a href="#compare">환전 손익</a><a href="#atm">ATM 인출</a></nav>
+  </div>
+  <!-- ── 환전 계산하기 ─────────────────────────── -->
+  <section class="fx-block" id="calc" aria-label="환전 계산하기"><div class="wrap">
+    <div class="calc-grid conv-card" id="convCard">
+      <div class="calc-edit">
+      <div class="currencies">
+        <div>
+      <p class="conv-label">보내는 통화</p>
+      <div class="cur-field">
+        <button type="button" class="cur-btn" id="fromBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="fromPop">
+          <span class="cf" id="fromFlag" aria-hidden="true"><img src="assets/flags/kr.png" alt="" width="32" height="21" decoding="async"></span>
+          <span class="cur-txt"><span class="cn" id="fromName">대한민국</span><span class="cu" id="fromSub">KRW · 원</span></span>
+          <svg class="chev" viewBox="0 0 14 9" aria-hidden="true" focusable="false"><path d="M1 1.5 7 7.5l6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="cur-pop" id="fromPop" hidden>
+          <input type="search" class="cur-search" id="fromSearch" placeholder="나라 또는 통화 검색" autocomplete="off" aria-label="보내는 나라·통화 검색">
+          <ul class="cur-list" id="fromList" role="listbox" aria-label="보내는 나라·통화"></ul>
+        </div>
+      </div>
+
+        </div>
+      <div class="swap-line">
+        <button type="button" class="swap-btn" id="swapBtn" aria-label="보내는 통화와 받는 통화 바꾸기">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4v13M7 4 3.6 7.4M7 4l3.4 3.4M17 20V7M17 20l-3.4-3.4M17 20l3.4-3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+        <div>
+      <p class="conv-label">받는 통화</p>
+      <div class="cur-field">
+        <button type="button" class="cur-btn" id="toBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="toPop">
+          <span class="cf" id="toFlag" aria-hidden="true"><img src="assets/flags/vn.png" alt="" width="32" height="21" decoding="async"></span>
+          <span class="cur-txt"><span class="cn" id="toName">베트남</span><span class="cu" id="toSub">VND · 동</span></span>
+          <svg class="chev" viewBox="0 0 14 9" aria-hidden="true" focusable="false"><path d="M1 1.5 7 7.5l6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="cur-pop" id="toPop" hidden>
+          <input type="search" class="cur-search" id="toSearch" placeholder="나라 또는 통화 검색" autocomplete="off" aria-label="받는 나라·통화 검색">
+          <ul class="cur-list" id="toList" role="listbox" aria-label="받는 나라·통화"></ul>
+        </div>
+      </div>
+
+        </div>
+      </div>
+      <div class="fav-row" id="favRow">
+        <span class="fav-label">많이 찾는 나라</span>
+        <button type="button" class="fav" data-cur="VND">베트남</button>
+        <button type="button" class="fav" data-cur="JPY">일본</button>
+        <button type="button" class="fav" data-cur="USD">미국</button>
+        <button type="button" class="fav" data-cur="CNY">중국</button>
+        <button type="button" class="fav" data-cur="THB">태국</button>
+      </div>
+
+      <label class="conv-label" for="amount">환전할 금액</label>
+      <div class="amount-line">
+        <input id="amount" type="text" inputmode="decimal" value="100,000" autocomplete="off" aria-label="환전할 금액">
+        <span class="amount-unit" id="amountUnit">KRW</span>
+      </div>
+      <div class="amt-chips" id="amountChips"></div>
+
+      <div class="fold">
+        <button type="button" class="fold-head" id="feeToggle" aria-expanded="false" aria-controls="feeBody">
+          <span>수수료 · 직접 환율 설정</span>
+          <span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="fold-body" id="feeBody" hidden>
+          <p class="fold-label">수수료 <span class="hint">예시를 고르거나 실제 수수료율을 입력하세요</span></p>
+          <div class="quick" id="feePresets">
+            <button type="button" class="chip on" data-fee="0" data-disc="0">없음 0%</button>
+            <button type="button" class="chip" data-fee="1.5" data-disc="0">1.5%</button>
+            <button type="button" class="chip" data-fee="5" data-disc="0">5%</button>
+            <button type="button" class="chip" data-fee="custom">직접 입력</button>
+          </div>
+          <div class="dline-grid" id="feeEdit" hidden>
+            <div class="field">
+              <label for="fee">수수료율 (%)</label>
+              <div class="field-unit">
+                <input id="fee" max="100" type="number" inputmode="decimal" value="0" min="0" step="0.1">
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="disc">우대율 (%)</label>
+              <div class="field-unit">
+                <input id="disc" max="100" type="number" inputmode="decimal" value="0" min="0" step="0.1">
+                <span class="unit">%</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="note">예를 들어 수수료율 1.5%에 90% 우대를 받으면 환전할 금액의 0.15%를 차감합니다. 카드 결제와 환전 수수료는 다를 수 있습니다.</p>
+          <div id="directWrap">
+          <p class="fold-label" style="margin-top:16px">직접 환율 <span class="hint" id="directHint">— 은행 앱에 적힌 100동당 값</span></p>
+          <div class="direct-line">
+            <span class="direct-unit">원 /</span>
+            <input id="directRate" type="number" inputmode="decimal" placeholder="오늘 환율" min="0" step="0.01" aria-label="직접 입력 환율">
+            <span class="direct-unit" id="directPer">100 VND</span>
+            <button type="button" class="btn btn-ghost direct-reset" id="directReset">자동 환율로</button>
+          </div>
+          <p class="note" style="margin:8px 0 0">수수료가 포함된 최종 고시 환율을 입력하면 추가 수수료를 자동으로 0%로 바꿉니다. 별도 수수료가 있다면 다시 선택하세요.</p>
+          </div>
+        </div>
+      </div>
+
+      </div>
+      <div class="money-panel" id="result">
+        <div class="mp-top">
+          <h2 class="mp-label">예상 수령 금액</h2>
+          <svg aria-hidden="true" viewBox="0 0 112 46" width="112" height="46" fill="none">
+            <path d="M5 36 Q28 41 42 22 C54 5 37 6 38 18 S58 43 87 16" stroke="#b9eaa4" stroke-dasharray="3 4" stroke-linecap="round" stroke-width="1.6"/>
+            <circle cx="5" cy="36" r="3" stroke="#d9f58c" stroke-width="2"/>
+            <path d="m89 15-10-6 3-2 13 3 7-6q7-4 5 2l-7 8 2 13-3 3-5-11-8 6-1 5-2 1-2-6-5-3 2-2 5 1z" fill="#D9F58C"/>
+          </svg>
+        </div>
+        <p class="mp-value" id="mpValue" aria-live="polite">—</p>
+        <div class="mp-rows" id="mpRows"></div>
+        <p class="mp-note" id="mpNote"></p>
+      </div>
+    </div>
+  </div></section>
 
   <!-- ── 오늘의 환율 ───────────────────────────── -->
   <section class="fx-block" id="rates"><div class="wrap"><div class="fx-col">
@@ -166,7 +285,7 @@
       <div class="rates-head">
         <div>
           <p class="eyebrow">Daily exchange rates</p>
-          <h2>오늘의 환율</h2>
+          <h2>13개국 환율</h2>
         </div>
         <p class="rates-date" id="ratesDate"></p>
       </div>
@@ -190,133 +309,22 @@
         </div>
         <div id="rateRows"></div>
       </div>
+      <button type="button" class="more-rates" id="moreRates" aria-controls="rateRows" aria-expanded="false">13개국 전체 보기</button>
       <p class="rate-empty" id="rateEmpty" hidden></p>
-      <p class="rates-foot">시장 기준 환율이라 은행·환전소 고시보다 조금 유리하게 나옵니다. 실제 고시 환율은 <a href="#calc">계산기의 ‘직접 환율’</a>에 넣으면 됩니다.</p>
+      <p class="rates-foot">시장 기준 환율입니다. 은행이나 환전소의 고시 환율은 <a href="#calc">계산기에서 직접 입력</a>할 수 있습니다.</p>
     </div>
   </div></div></section>
 
-  <!-- ── 환전 계산하기 ─────────────────────────── -->
-  <section class="fx-block" id="calc"><div class="wrap"><div class="fx-col">
-    <div class="fx-card conv-card" id="convCard">
-      <div class="conv-head">
-        <h2>환전 계산하기</h2>
-        <span class="conv-step">01 — 02</span>
-      </div>
-
-      <p class="conv-label">보내는 나라 · 통화</p>
-      <div class="cur-field">
-        <button type="button" class="cur-btn" id="fromBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="fromPop">
-          <span class="cf" id="fromFlag" aria-hidden="true"><img src="assets/flags/kr.png" alt="" width="32" height="21" decoding="async"></span>
-          <span class="cur-txt"><span class="cn" id="fromName">대한민국</span><span class="cu" id="fromSub">KRW · 원</span></span>
-          <svg class="chev" viewBox="0 0 14 9" aria-hidden="true" focusable="false"><path d="M1 1.5 7 7.5l6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="cur-pop" id="fromPop" hidden>
-          <input type="search" class="cur-search" id="fromSearch" placeholder="나라 또는 통화 검색" autocomplete="off" aria-label="보내는 나라·통화 검색">
-          <ul class="cur-list" id="fromList" role="listbox" aria-label="보내는 나라·통화"></ul>
-        </div>
-      </div>
-
-      <p class="conv-label">환전할 금액</p>
-      <div class="amount-line">
-        <input id="amount" type="text" inputmode="decimal" value="100,000" autocomplete="off" aria-label="환전할 금액">
-        <span class="amount-unit" id="amountUnit">KRW</span>
-      </div>
-      <div class="amt-chips" id="amountChips"></div>
-
-      <div class="swap-line">
-        <button type="button" class="swap-btn" id="swapBtn" aria-label="보내는 통화와 받는 통화 바꾸기">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4v13M7 4 3.6 7.4M7 4l3.4 3.4M17 20V7M17 20l-3.4-3.4M17 20l3.4-3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-
-      <div class="conv-label-row">
-        <p class="conv-label">받는 나라 · 통화</p>
-        <span class="conv-hint">나라 이름으로 검색할 수 있어요</span>
-      </div>
-      <div class="cur-field">
-        <button type="button" class="cur-btn" id="toBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="toPop">
-          <span class="cf" id="toFlag" aria-hidden="true"><img src="assets/flags/jp.png" alt="" width="32" height="21" decoding="async"></span>
-          <span class="cur-txt"><span class="cn" id="toName">일본</span><span class="cu" id="toSub">JPY · 엔</span></span>
-          <svg class="chev" viewBox="0 0 14 9" aria-hidden="true" focusable="false"><path d="M1 1.5 7 7.5l6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="cur-pop" id="toPop" hidden>
-          <input type="search" class="cur-search" id="toSearch" placeholder="나라 또는 통화 검색" autocomplete="off" aria-label="받는 나라·통화 검색">
-          <ul class="cur-list" id="toList" role="listbox" aria-label="받는 나라·통화"></ul>
-        </div>
-      </div>
-
-      <div class="fav-row" id="favRow">
-        <span class="fav-label">많이 찾는 나라</span>
-        <button type="button" class="fav" data-cur="VND">베트남</button>
-        <button type="button" class="fav" data-cur="JPY">일본</button>
-        <button type="button" class="fav" data-cur="USD">미국</button>
-        <button type="button" class="fav" data-cur="CNY">중국</button>
-        <button type="button" class="fav" data-cur="THB">태국</button>
-      </div>
-
-      <div class="fold">
-        <button type="button" class="fold-head" id="feeToggle" aria-expanded="false" aria-controls="feeBody">
-          <span>수수료 · 직접 환율 설정</span>
-          <span class="plus" aria-hidden="true">+</span>
-        </button>
-        <div class="fold-body" id="feeBody" hidden>
-          <p class="fold-label">수수료 <span class="hint">— 쓰실 곳을 고르면 끝</span></p>
-          <div class="quick" id="feePresets">
-            <button type="button" class="chip on" data-fee="0" data-disc="0">트래블월렛 0%</button>
-            <button type="button" class="chip" data-fee="1.5" data-disc="0">은행 창구 1.5%</button>
-            <button type="button" class="chip" data-fee="5" data-disc="0">공항 환전소 5%</button>
-            <button type="button" class="chip" data-fee="custom">직접 입력</button>
-          </div>
-          <div class="dline-grid" id="feeEdit" hidden>
-            <div class="field">
-              <label for="fee">수수료율 (%)</label>
-              <div class="field-unit">
-                <input id="fee" type="number" inputmode="decimal" value="0" min="0" step="0.1">
-                <span class="unit">%</span>
-              </div>
-            </div>
-            <div class="field">
-              <label for="disc">우대율 (%)</label>
-              <div class="field-unit">
-                <input id="disc" type="number" inputmode="decimal" value="0" min="0" step="0.1">
-                <span class="unit">%</span>
-              </div>
-            </div>
-          </div>
-
-          <div id="directWrap">
-          <p class="fold-label" style="margin-top:16px">직접 환율 <span class="hint" id="directHint">— 은행 앱에 적힌 100엔당 값</span></p>
-          <div class="direct-line">
-            <span class="direct-unit">원 /</span>
-            <input id="directRate" type="number" inputmode="decimal" placeholder="오늘 환율" min="0" step="0.01" aria-label="직접 입력 환율">
-            <span class="direct-unit" id="directPer">100 JPY</span>
-            <button type="button" class="btn btn-ghost direct-reset" id="directReset">오늘 환율로</button>
-          </div>
-          <p class="note" style="margin:8px 0 0">원화를 넣고 바꿀 때만 적용됩니다. 직접 넣은 값은 이 화면에서만 쓰이고, 새로고침하면 오늘 환율로 돌아갑니다.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="money-panel" id="result">
-        <div class="mp-top">
-          <span class="mp-eyebrow">YOUR TRAVEL MONEY</span>
-          <span class="mp-star" aria-hidden="true">✳</span>
-        </div>
-        <p class="mp-label">예상 수령 금액</p>
-        <p class="mp-value" id="mpValue" aria-live="polite">—</p>
-        <div class="mp-rows" id="mpRows"></div>
-        <p class="mp-note" id="mpNote"></p>
-      </div>
-    </div>
-  </div></div></section>
-
-  <div class="wrap"><div class="ad">광고 영역 (애드센스 승인 후 코드 삽입)</div></div>
+  <div class="wrap"><div class="fx-col">
+    <a class="calc-link" href="gold.html"><span>순금 1돈, 원화로 얼마일까요?</span><b>금시세 계산기</b></a>
+  </div></div>
 
   <!-- ── 사설 환전소 손익 비교 ─────────────────── -->
   <section class="fx-block" id="compare"><div class="wrap"><div class="fx-col">
     <div class="section-head">
       <p class="eyebrow">Was my rate fair?</p>
       <h2>바꾼 금액, 손해였을까?</h2>
+      <p class="source-note" id="compareSource"></p>
       <p>준 돈과 실제로 받은 돈을 그대로 적어 보세요. 내가 적용받은 환율과 오늘 기준 환율의 차이를 이득·손해 금액으로 보여줍니다.</p>
     </div>
 
@@ -367,6 +375,7 @@
     <div class="section-head">
       <p class="eyebrow">ATM withdrawal</p>
       <h2>ATM 인출 — 내 통장에서 빠지는 원화</h2>
+      <p class="source-note" id="atmSource"></p>
       <p>현지 ATM에서 돈을 뽑으면 세 가지 비용이 겹칩니다. 인출 수수료(현지 ATM), 해외 이용 수수료(내 카드사), 그리고 인출 시점의 환율입니다. 1회 한도가 있어 여러 번 뽑으면 인출 수수료가 그만큼 반복됩니다.</p>
     </div>
 
@@ -418,7 +427,7 @@
   <section class="section"><div class="wrap narrow">
     <h2>계산 결과를 읽는 법</h2>
     <ul>
-      <li><strong>예상 수령 금액</strong> — 수수료를 뺀 뒤 실제로 받는 금액입니다.</li>
+      <li><strong>예상 수령 금액</strong> — 수수료를 뺀 뒤 받을 것으로 예상되는 금액입니다.</li>
       <li><strong>실효 환율</strong> — 내가 실제로 낸 원화를 기준으로 다시 계산한 값입니다. 같은 통화 기준에서 이 숫자가 작을수록 유리합니다.</li>
       <li><strong>외화 → 원화</strong> — 환율표의 숫자는 1단위 기준입니다. 일본·베트남처럼 단위가 작은 화폐는 100단위로 보여줍니다.</li>
       <li><strong>적용 환율 vs 오늘 기준</strong> — 사설 환전소에서 바꾼 뒤 두 값을 비교하면 그 집이 유리했는지 바로 보입니다.</li>
@@ -440,6 +449,18 @@
       <p>아닙니다. 계산에 넣은 금액·수수료·환율은 브라우저 안에서만 처리되고 서버로 보내지 않습니다.</p>
     </section>
   </div></section>
+  <div class="wrap narrow">
+    <h2>함께 읽으면 좋은 글</h2>
+    <div class="posts">
+      <a class="post" href="guide/hochiminh-airport-exchange-vs-ben-thanh.html">호치민 공항과 벤탄시장, 어디에서 환전할까?</a>
+      <a class="post" href="guide/vietnam-atm-withdrawal-fee.html">베트남 ATM 수수료와 인출 한도 비교</a>
+    </div>
+    <a class="blog-visit" href="https://blog.naver.com/lineagek7" target="_blank" rel="noopener noreferrer" aria-label="운영자 네이버 블로그 열기 · 테크픽, IT와 AI 실전 노트 (새 창)">
+      <span aria-hidden="true" class="blog-n">N</span>
+      <span><small>운영자 네이버 블로그</small><strong>테크픽 · IT &amp; AI 실전 노트</strong></span>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+    </a>
+  </div>
 </main>
 
 <footer class="site"><div class="wrap">
@@ -451,6 +472,7 @@
     <h4>계산기</h4>
     <a href="fx.html#rates">오늘의 환율</a>
     <a href="fx.html">환전 실수령액</a>
+    <a href="gold.html">금시세 계산기</a>
     <a href="fx.html#compare">환전 손익 비교</a>
     <a href="fx.html#atm">ATM 인출</a>
     <a href="budget.html">여행 경비</a>
@@ -458,6 +480,7 @@
   </div>
   <div class="f-col">
     <h4>사이트</h4>
+    <a class="blog-out" href="https://blog.naver.com/lineagek7" target="_blank" rel="noopener noreferrer" aria-label="운영자 네이버 블로그 (새 창)">네이버 블로그 <span aria-hidden="true">↗</span></a>
     <a href="guide/index.html">가이드</a>
     <a href="about.html">소개</a>
     <a href="contact.html">문의</a>
@@ -465,9 +488,10 @@
     <a href="terms.html">이용약관</a>
   </div>
   <p class="legal">동계산 · pickdaily.store — 환율·수수료는 금융사 고시에 따라 달라지며, 계산 결과는 참고값입니다.</p>
+  <p class="legal attribution"><a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a> · <a href="https://github.com/fawazahmed0/exchange-api" rel="noopener">Currency API</a></p>
 </div></footer>
 
-<script src="assets/rate.js?v=20261213f"></script>
+<script src="assets/rate.js?v=20261215b"></script>
 <script>
 (function(){
   'use strict';
@@ -483,7 +507,6 @@
     return String(s === null || s === undefined ? '' : s)
       .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
-  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
   /* 받침 유무에 따라 을/를, 은/는 */
   function josa(word, withBatchim, without){
     var w = String(word || '');
@@ -538,7 +561,7 @@
   }
 
   /* ══ 상태 ═════════════════════════════════ */
-  var S = { from: 'KRW', to: 'JPY', amount: 100000, fee: 0, disc: 0, direct: 0, directTo: null };
+  var S = { from: 'KRW', to: 'VND', amount: 100000, fee: 0, disc: 0, direct: 0, directTo: null };
   var CMP = { cur: 'VND', mode: 'KRW' };
 
   /* ══ 환율 데이터 ══════════════════════════ */
@@ -551,22 +574,19 @@
       (h < 12 ? '오전 ' : '오후 ') + (h % 12 === 0 ? 12 : h % 12) + ':' + p2(k.getUTCMinutes()) + ':' + p2(k.getUTCSeconds()) + ' KST';
   }
 
-  function paintDate(){
-    var d = new Date();
-    $('ratesDate').textContent = d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' +
-      ['일','월','화','수','목','금','토'][d.getDay()];
+  function rateLabel(){
+    if (!DATA) return '환율 조회 중';
+    if (DATA.failed) return '환율 조회 실패 · 예시용 기본값';
+    var stamp = fmtStamp(DATA.updatedAt) || DATA.date + ' 기준';
+    return (LOADER.sourceDate(DATA) === LOADER.today() ? '오늘 환율' : '최근 제공 환율') + ' · ' + stamp;
   }
 
   function paintNote(){
-    var el = $('ratesNote');
-    if (!DATA) return;
-    if (DATA.failed){
-      el.innerHTML = '환율을 불러오지 못해 <strong>기본값</strong>으로 표시합니다. 값이 비어 있거나 오래된 숫자일 수 있으니 계산기의 직접 환율을 함께 확인하세요.';
-      return;
-    }
-    var stamp = fmtStamp(DATA.updatedAt);
-    var head = stamp ? stamp + ' 데이터 · ' : (DATA.date ? String(DATA.date).replace(/-/g, '.') + ' 기준 · ' : '');
-    el.innerHTML = esc(head) + '하루 단위 갱신 · 오늘 발표된 데이터가 아닙니다. 최신 제공 환율을 표시합니다.';
+    $('ratesDate').textContent = LOADER.sourceDate(DATA) || '예시';
+    $('ratesNote').textContent = DATA.failed ? '환율을 불러오지 못해 예시용 기본값을 사용합니다. 실제 견적은 직접 환율을 입력하세요.' :
+      rateLabel() + ' · 하루 단위 갱신';
+    $('directRate').placeholder = DATA.failed ? '직접 입력' : krw2(rateOf(S.to) * BY[S.to].per) + '원';
+    $('compareSource').textContent = $('atmSource').textContent = rateLabel();
   }
 
   function applyData(r){
@@ -602,12 +622,22 @@
       '<button type="button" class="rate-go" data-cur="' + c.code + '" aria-label="' + esc(c.name) + ' 환율로 계산하기">계산 <span aria-hidden="true">↗</span></button>' +
     '</div>';
   }
+  var expanded = false;
+  var tableOrder = ['VND','JPY','USD','CNY','THB','TWD','EUR','GBP','PHP','SGD','HKD','IDR','AUD'];
+  $('moreRates').addEventListener('click', function(){
+    expanded = !expanded;
+    this.setAttribute('aria-expanded', String(expanded));
+    this.textContent = expanded ? '주요 5개국만 보기' : '13개국 전체 보기';
+    renderRows();
+    if (!expanded) $('rates').scrollIntoView({ block:'start' });
+  });
   function renderRows(){
     var q = ($('rateSearch').value || '').trim().toLowerCase().replace(/\s+/g, '');
     var html = '', n = 0;
-    for (var i = 0; i < CURR.length; i++){
-      var c = CURR[i];
-      if (c.code === 'KRW') continue;
+    $('moreRates').hidden = !!q;
+    for (var i = 0; i < tableOrder.length; i++){
+      if (!expanded && !q && i >= 5) break;
+      var c = BY[tableOrder[i]];
       if (!hit(c, q)) continue;
       html += rowHTML(c);
       n++;
@@ -635,7 +665,6 @@
     S.direct = 0; S.directTo = null;
     syncCalc();
     calc();
-    if (CMP.cur !== code && !CMP.manual) setCmpCur(code);
     var card = $('convCard');
     try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     catch (e) { location.hash = 'calc'; }
@@ -772,6 +801,8 @@
   }
 
   function syncCalc(){
+    var precision = Math.pow(10, BY[S.from].dec);
+    S.amount = Math.round(S.amount * precision) / precision;
     paintCur('from');
     paintCur('to');
     $('amountUnit').textContent = S.from;
@@ -783,43 +814,34 @@
     $('directPer').textContent = to.per + ' ' + to.code;
     $('directHint').textContent = '— 은행 앱에 적힌 ' + to.per + to.code + '당 값';
     $('directRate').value = S.direct > 0 ? S.direct : '';
-    $('directRate').placeholder = '오늘 ' + krw2(rateOf(S.to) * to.per) + '원';
+    $('directRate').placeholder = DATA && DATA.live ? krw2(rateOf(S.to) * to.per) + '원' : '직접 입력';
     $('directWrap').hidden = S.from !== 'KRW';
+    var linked = S.to === 'KRW' ? S.from : S.to;
+    if (!CMP.manual && CMP.cur !== linked) setCmpCur(linked);
     updateCmpLabels();
   }
 
   /* ══ 금액 입력 ═══════════════════════════ */
-  function readAmountInput(el){
-    var d = BY[S.from].dec;
-    var raw = el.value.replace(/[^0-9.,]/g, '').replace(/,/g, '');
-    if (d === 0) raw = raw.replace(/\./g, '');
-    else {
-      var parts = raw.split('.');
-      if (parts.length > 2) raw = parts[0] + '.' + parts.slice(1).join('');
-    }
-    var v = parseFloat(raw);
-    return isFinite(v) ? v : 0;
-  }
-  function formatInput(v){
-    var d = BY[S.from].dec;
-    if (!isFinite(v) || v <= 0) return '';
-    var s = d > 0 ? String(Math.round(v * 100) / 100) : String(Math.round(v));
-    var p = s.split('.');
-    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-    return p.join('.');
-  }
-
   $('amount').addEventListener('input', function(){
-    var atEnd = this.selectionStart === this.value.length;
-    var v = readAmountInput(this);
-    S.amount = v;
-    var out = formatInput(v);
-    if (out !== this.value){
-      this.value = out;
-      if (atEnd){ try { this.setSelectionRange(out.length, out.length); } catch (e) {} }
+    var previous = this.value;
+    var before = previous.slice(0,this.selectionStart).replace(/,/g,'').length;
+    var digits = previous.replace(/[^\d.]/g, '').split('.');
+    var whole = digits.shift().replace(/^0+(?=\d)/,'').slice(0,12);
+    var decimals = BY[S.from].dec;
+    var decimal = decimals && digits.length ? '.' + digits.join('').slice(0,decimals) : '';
+    S.amount = num((whole || '0') + decimal);
+    var shown = (whole || (decimal ? '0' : '')).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + decimal;
+    if (shown !== previous){
+      this.value = shown;
+      var pos = 0;
+      while (pos < shown.length && before > 0) if (shown[pos++] !== ',') before--;
+      this.setSelectionRange(pos,pos);
     }
     calc();
     paintChips();
+  });
+  $('amount').addEventListener('blur', function(){
+    if (S.amount > 0) this.value = money(S.amount, S.from);
   });
 
   $('amountChips').addEventListener('click', function(ev){
@@ -832,6 +854,7 @@
   });
 
   $('swapBtn').addEventListener('click', function(){
+    if ($('mpValue').textContent === '—') return;
     var v = toValue();                 /* 바꾸기 전 결과값 = 새 보내는 금액 */
     var tmp = S.from;
     S.from = S.to;
@@ -873,6 +896,7 @@
 
   $('directRate').addEventListener('input', function(){
     var v = num(this.value);
+    if (v > 0 && !S.direct) $('feePresets').querySelector('[data-fee="0"]').click();
     S.direct = v > 0 ? v : 0;
     S.directTo = v > 0 ? S.to : null;
     calc();
@@ -894,7 +918,7 @@
     S.direct = 0; S.directTo = null;
     syncCalc();
     calc();
-    if (!CMP.manual) setCmpCur(S.to);
+
   });
 
   /* ══ 계산 ═══════════════════════════════ */
@@ -909,16 +933,25 @@
   function toValue(){
     var r = ratesNow();
     if (!(r.tr > 0) || !(r.fr > 0)) return 0;
-    return S.amount * r.fr / r.tr;
+    return LOADER.convert(S.amount, r.fr, r.tr, S.fee, S.disc).net;
   }
   function calc(){
     var r = ratesNow(), from = r.from, to = r.to;
     var amt = S.amount;
-    var raw = r.tr > 0 ? amt * r.fr / r.tr : 0;
-    var feePct = clamp(S.fee - S.disc, 0, 100);
-    var net = raw * (100 - feePct) / 100;
+    $('amount').style.fontSize = $('amount').value.length > 10 ? '22px' : '';
+    var quote = LOADER.convert(amt, r.fr, r.tr, S.fee, S.disc);
+    var raw = quote.raw, feePct = quote.pct, net = quote.net;
     var rows = [];
 
+    var invalid = $('fee').validity.badInput || $('disc').validity.badInput || S.fee < 0 || S.fee >= 100 || S.disc < 0 || S.disc > 100;
+    var badDirect = S.from === 'KRW' && ($('directRate').validity.badInput || ($('directRate').value !== '' && !S.direct));
+    if (invalid || badDirect || (!DATA && !S.direct)){
+      $('mpValue').textContent = '—';
+      $('mpRows').textContent = '';
+      $('mpNote').textContent = invalid ? '수수료율은 0% 이상 100% 미만, 우대율은 0~100%로 입력하세요.' :
+        badDirect ? '직접 환율에 0보다 큰 값을 입력하세요.' : '기준 환율을 불러오는 중입니다.';
+      return;
+    }
     if (!(amt > 0)){
       $('mpValue').innerHTML = '—';
       $('mpRows').innerHTML = '';
@@ -926,6 +959,7 @@
       return;
     }
 
+    $('mpValue').classList.toggle('long', money(net, to.code).length > 12);
     $('mpValue').innerHTML = money(net, to.code) + '<span class="mp-code">' + to.code + '</span>';
 
     if (from.code === 'KRW'){
@@ -934,12 +968,14 @@
         : '1 ' + to.code + ' = ' + krw2(r.tr) + '원']);
     } else {
       var cross = r.tr > 0 ? r.fr / r.tr : 0;
-      rows.push(['적용 환율', '1 ' + from.code + ' = ' + (cross >= 1000 ? nfd(0).format(cross) : nfd(2).format(cross)) + ' ' + to.code]);
+      var per = from.per;
+      var price = cross * per;
+      rows.push(['적용 환율', per + ' ' + from.code + ' = ' + price.toLocaleString('ko-KR',{maximumSignificantDigits:6}) + ' ' + to.code]);
     }
 
     if (feePct > 0){
       var feeKrw = amt * r.fr * feePct / 100;
-      rows.push(['수수료 ' + (Math.round(feePct * 10) / 10) + '%', nf0.format(Math.round(feeKrw)) + '원 · ' + money(raw - net, to.code) + ' ' + to.code + ' 차감']);
+      rows.push(['수수료 ' + (Math.round(feePct * 10000) / 10000) + '%', nf0.format(Math.round(feeKrw)) + '원 · ' + money(raw - net, to.code) + ' ' + to.code + ' 차감']);
     } else {
       rows.push(['수수료', '없음 (0%)']);
     }
@@ -959,18 +995,7 @@
     }
     $('mpRows').innerHTML = html;
 
-    var src = (DATA && DATA.failed) ? '기본값 환율' : '오늘 환율';
-    var when = '';
-    if (DATA && DATA.updatedAt){
-      var ts = Date.parse(DATA.updatedAt);
-      if (isFinite(ts)){
-        var kd = new Date(ts + 9 * 3600 * 1000);
-        var kh = kd.getUTCHours();
-        when = ' · ' + (kd.getUTCMonth() + 1) + '월 ' + kd.getUTCDate() + '일 ' +
-          (kh < 12 ? '오전 ' : '오후 ') + (kh % 12 === 0 ? 12 : kh % 12) + ':' + p2(kd.getUTCMinutes()) + ' 갱신';
-      }
-    }
-    $('mpNote').textContent = src + ' · 시장 기준' + (when || ' · 자동 갱신');
+    $('mpNote').textContent = S.direct ? '직접 입력한 환율 적용' : rateLabel();
   }
 
   /* ══ 비교 · ATM 통화 ══════════════════════ */
@@ -997,6 +1022,10 @@
 
   function setCmpCur(code){
     if (!BY[code] || code === 'KRW') return;
+    if (CMP.cur !== code) {
+      $('cmpGot').value = '';
+      if (CMP.mode !== 'KRW') $('cmpGiven').value = '';
+    }
     CMP.cur = code;
     $('cmpCur').value = code;
     $('atmCur').value = code;
@@ -1085,6 +1114,7 @@
     var got = num($('cmpGot').value);
     var out = $('cmpOut');
     var applyBtn = $('cmpApply');
+    if (!DATA) { out.textContent = '기준 환율 조회 중'; applyBtn.hidden = true; return; }
 
     if (!(given > 0) || !(got > 0) || !(r > 0)){
       out.innerHTML = '<p class="empty">' + (CMP.mode === 'KRW'
@@ -1113,15 +1143,15 @@
       todayText = '1 ' + c.code + ' = ' + krw2(r) + '원';
     }
 
-    var pct = Math.abs(diffKrw) / (CMP.mode === 'KRW' ? (given || 1) : (got || 1)) * 100;
+    var pct = Math.abs(diffKrw) / (CMP.mode === 'KRW' ? given : given * r) * 100;
     var kind = Math.abs(diffKrw) < 1 ? 'even' : (diffKrw > 0 ? 'good' : 'bad');
-    var word = kind === 'even' ? '오늘 환율과 같아요' : (kind === 'good' ? '이득' : '손해');
+    var word = kind === 'even' ? '기준 환율과 같아요' : (kind === 'good' ? '이득' : '손해');
     var cls = kind === 'even' ? 'even' : (kind === 'good' ? 'good' : 'bad');
 
     var rows =
       '<div class="row"><span>적용 환율</span><b class="big">' + pairBig + '</b></div>' +
-      '<div class="row"><span>오늘 기준</span><b>' + todayText + '</b></div>' +
-      '<div class="row"><span>' + (CMP.mode === 'KRW' ? '같은 원화면 오늘 환율로' : '같은 ' + esc(c.unit) + '이면 오늘 환율로') + '</span><b>' +
+      '<div class="row"><span>비교 기준</span><b>' + todayText + '</b></div>' +
+      '<div class="row"><span>' + (CMP.mode === 'KRW' ? '같은 원화면 기준 환율로' : '같은 ' + esc(c.unit) + '이면 기준 환율로') + '</span><b>' +
         (CMP.mode === 'KRW' ? money(given / r, CMP.cur) + ' ' + c.code : nf0.format(Math.round(given * r)) + ' 원') + '</b></div>' +
       '<div class="row"><span>' + (CMP.mode === 'KRW' ? '실제로 받은 금액' : '실제로 받은 원화') + '</span><b>' +
         (CMP.mode === 'KRW' ? money(got, CMP.cur) + ' ' + c.code : nf0.format(Math.round(got)) + ' 원') + '</b></div>' +
@@ -1143,6 +1173,7 @@
     var c = BY[CMP.cur];
     S.from = 'KRW';
     S.to = CMP.cur;
+    S.amount = given;
     S.direct = given / got * c.per;      // 원 / 표시단위
     S.directTo = CMP.cur;
     S.fee = 0; S.disc = 0;
@@ -1166,6 +1197,8 @@
     var card = num($('cardFee').value);
     var out = $('out2');
 
+    if (!DATA) { out.textContent = '기준 환율 조회 중'; return; }
+    if (fee < 0 || card < 0) { out.textContent = '음수 수수료는 적용할 수 없습니다.'; return; }
     if (!(amt > 0) || !(r > 0)){
       out.innerHTML = '<p class="empty">인출할 금액을 넣으면 바로 계산돼요.</p>';
       return;
@@ -1204,7 +1237,6 @@
   });
 
   /* ══ 시작 ═════════════════════════════════ */
-  paintDate();
   fillSelects();
   var qs = /[?&]to=([A-Za-z]{3})/.exec(location.search);
   if (qs && BY[qs[1].toUpperCase()] && qs[1].toUpperCase() !== 'KRW') S.to = qs[1].toUpperCase();
