@@ -4,20 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>금시세 계산기 | 순금 1돈·18K·14K 살 때와 팔 때 금액 | 동계산</title>
-<meta name="description" content="국제 금·은·백금 시세를 1돈과 1g 기준 원화로 확인하세요. 매장 단가로 순금, 18K, 14K의 판매 예상액과 구매 비용, 손익을 계산할 수 있습니다.">
+<meta name="description" content="한국센터금거래소에서 고시한 순금 1돈 살 때와 팔 때 가격, 18K와 14K 매입가를 자동으로 조회합니다. 중량과 비용에 따른 예상 금액과 국제 금·은·백금 시세도 확인하세요.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://kcgold.co.kr" crossorigin>
 <link rel="preconnect" href="https://open.er-api.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/style.css?v=20261215c">
 <link rel="stylesheet" href="assets/calculators.css?v=20261215b">
-<link rel="stylesheet" href="assets/gold.css?v=20261215b">
+<link rel="stylesheet" href="assets/gold.css?v=20261217a">
 <link rel="canonical" href="https://pickdaily.store/gold.html">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="동계산">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="금시세 계산기 | 순금 1돈·18K·14K 살 때와 팔 때 금액 | 동계산">
-<meta property="og:description" content="국제 금·은·백금 시세를 1돈과 1g 기준 원화로 확인하세요. 매장 단가로 순금, 18K, 14K의 판매 예상액과 구매 비용, 손익을 계산할 수 있습니다.">
+<meta property="og:description" content="한국센터금거래소에서 고시한 순금 1돈 살 때와 팔 때 가격, 18K와 14K 매입가를 자동으로 조회합니다. 중량과 비용에 따른 예상 금액과 국제 금·은·백금 시세도 확인하세요.">
 <meta property="og:url" content="https://pickdaily.store/gold.html">
 <meta property="og:image" content="https://pickdaily.store/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -25,7 +26,7 @@
 <meta property="og:image:alt" content="동계산">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="금시세 계산기 | 순금 1돈·18K·14K 살 때와 팔 때 금액 | 동계산">
-<meta name="twitter:description" content="국제 금·은·백금 시세를 1돈과 1g 기준 원화로 확인하세요. 매장 단가로 순금, 18K, 14K의 판매 예상액과 구매 비용, 손익을 계산할 수 있습니다.">
+<meta name="twitter:description" content="한국센터금거래소에서 고시한 순금 1돈 살 때와 팔 때 가격, 18K와 14K 매입가를 자동으로 조회합니다. 중량과 비용에 따른 예상 금액과 국제 금·은·백금 시세도 확인하세요.">
 <meta name="twitter:image" content="https://pickdaily.store/assets/og.png">
 <script type="application/ld+json">
 {
@@ -37,7 +38,7 @@
   "inLanguage": "ko-KR",
   "operatingSystem": "All",
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
-  "description": "국제 귀금속 시세의 원화 환산가를 확인하고 매장 단가와 무게로 판매 예상액, 구매 비용, 손익을 계산합니다."
+  "description": "순금 매매가와 18K·14K 매입가를 자동 조회하고, 입력한 중량과 비용으로 예상 금액을 계산합니다."
 }
 </script>
 </head>
@@ -62,10 +63,6 @@
   <section class="fx-block" id="calc" aria-label="금 매매 계산"><div class="wrap">
     <div class="calc-grid">
       <div class="calc-edit">
-        <div class="choice trade" id="trade" role="group" aria-label="거래 방향">
-          <button type="button" data-mode="sell" aria-pressed="true">내가 팔 때</button>
-          <button type="button" data-mode="buy" aria-pressed="false">내가 살 때</button>
-        </div>
         <div class="choice metals" id="metals" role="group" aria-label="금속과 순도">
           <button type="button" data-metal="24" aria-pressed="true">순금 24K</button>
           <button type="button" data-metal="18" aria-pressed="false">18K</button>
@@ -73,6 +70,15 @@
           <button type="button" data-metal="pt" aria-pressed="false">백금</button>
           <button type="button" data-metal="ag" aria-pressed="false">은</button>
         </div>
+        <div class="flex-between local-head">
+          <b id="localLabel">국내 고시가 · 1돈 (3.75g)</b>
+          <button type="button" class="plain-button" id="localRefresh">새로고침</button>
+        </div>
+        <div class="choice trade" id="trade" role="group" aria-label="거래 방향과 1돈 가격">
+          <button type="button" data-mode="buy" aria-pressed="false"><span>내가 살 때</span><strong id="localBuy">조회 중</strong></button>
+          <button type="button" data-mode="sell" aria-pressed="true"><span>내가 팔 때</span><strong id="localSell">조회 중</strong></button>
+        </div>
+        <p class="compact-note local-info"><a href="https://kcgold.co.kr/prices" target="_blank" rel="noopener noreferrer">한국센터금거래소</a> · <span id="localTime" role="status">시세 조회 중</span></p>
         <div class="flex-between weight-label">
           <label for="weight">중량</label>
           <span id="convertedWeight">18.75g</span>
@@ -91,14 +97,15 @@
           <button type="button" data-weight="50">50돈</button><button type="button" data-weight="100">100돈</button>
         </div>
         <div class="flex-between quote-head">
-          <label for="quote" id="quoteLabel">매장 매입 단가</label>
+          <label for="quote" id="quoteLabel">매장 매입 단가 (선택)</label>
           <select id="quoteUnit" aria-label="매장 단가 기준"><option value="don">1돈당</option><option value="gram">1g당</option></select>
         </div>
         <div class="field-unit">
-          <input type="text" inputmode="numeric" autocomplete="off" id="quote" placeholder="비워두면 국제 환산가 적용" aria-describedby="quoteHelp">
+          <input type="text" inputmode="numeric" autocomplete="off" id="quote" placeholder="고시가 자동 적용" aria-describedby="quoteHelp">
           <span class="unit">원</span>
         </div>
-        <p class="compact-note" id="quoteHelp">선택한 금속을 매장에 팔 때 받을 단가를 넣으세요.</p>
+        <button type="button" class="auto-return" id="autoReturn" hidden>직접 입력 지우기</button>
+        <p class="compact-note" id="quoteHelp">매장 견적이 있으면 직접 입력하세요.</p>
         <details class="costs">
           <summary id="costTitle">차감 비용과 구입가 입력</summary>
           <div class="extras">
@@ -114,7 +121,7 @@
       </div>
       <div class="money-panel">
         <div class="mp-top">
-          <h2 class="mp-label" id="totalLabel">국제 시세 환산액</h2>
+          <h2 class="mp-label" id="totalLabel">예상 판매 수령액</h2>
           <svg width="112" height="69" viewBox="0 0 112 69" aria-hidden="true">
             <defs>
               <linearGradient id="bullion" x1="0%" x2="90%" y1="0%" y2="100%"><stop stop-color="#f8b834"/><stop offset=".51" stop-color="#fff1a3"/><stop offset="1" stop-color="#ffce59"/></linearGradient>
@@ -125,7 +132,7 @@
           </svg>
         </div>
         <p class="mp-value" id="goldTotal" aria-live="polite">—</p>
-        <p class="estimate" id="estimate">국제 기준가를 불러오는 중입니다.</p>
+        <p class="estimate" id="estimate">국내 고시가를 조회하고 있습니다.</p>
         <div class="mp-rows">
           <div><span>종류 · 무게</span><b id="weightSummary">순금 24K · 5돈</b></div>
           <div><span id="perLabel">1돈 환산가</span><b id="unitPrice">—</b></div>
@@ -141,15 +148,24 @@
   <div class="wrap market-grid">
     <section id="prices" class="fx-card">
       <div class="flex-between">
-        <h2>귀금속 시세표</h2>
+        <h2>국내 금시세</h2>
         <button type="button" class="plain-button" id="refresh">새로고침</button>
       </div>
-      <p class="caption">국제 시세의 원화 환산가 · 국내 매장 단가는 직접 입력</p>
+      <p class="caption">한국센터금거래소 · 1돈(3.75g) 기준</p>
+      <table class="prices domestic" aria-label="1돈당 국내 고시가">
+        <thead><tr><th scope="col">종류</th><th scope="col">내가 살 때</th><th scope="col">내가 팔 때</th></tr></thead>
+        <tbody id="domesticTable"></tbody>
+      </table>
+      <p class="compact-note" id="domesticNote"></p>
+      <p class="compact-note">순금 구입가는 부가세 포함, 공임 별도입니다. 매입가는 감정 결과와 비용에 따라 달라질 수 있습니다.</p>
+      <details class="reference"><summary>국제 금·은·백금 시세 보기</summary>
+      <p class="caption">국제 현물가의 원화 환산액입니다. 국내 거래 가격과 차이가 있습니다.</p>
       <table class="prices">
         <thead><tr><th scope="col">종류</th><th scope="col">1돈 (3.75g)</th><th scope="col">1g</th></tr></thead>
         <tbody id="quotesTable"></tbody>
       </table>
       <p class="compact-note" id="marketTime" role="status">시세를 확인하고 있습니다.</p>
+      </details>
     </section>
     <section id="trend" class="fx-card">
       <div class="flex-between">
@@ -160,7 +176,7 @@
           <button type="button" data-days="365" aria-pressed="false">1년</button>
         </div>
       </div>
-      <p class="caption">1돈당 국제 환산가 · Currency API 일별 기준</p>
+      <p class="caption">국제 시세 추이 · 1돈당 원화 환산가 · Currency API</p>
       <div class="readout"><strong id="chartValue">—</strong><span id="change"></span></div>
       <div id="chart"></div>
       <p class="compact-note" id="historyNote" aria-live="polite">과거 시세를 불러오고 있습니다.</p>
@@ -169,12 +185,14 @@
   <section class="wrap narrow gold-help" id="how">
     <h2>금은방 견적과 비교하는 방법</h2>
     <h3>순금 5돈을 팔면 얼마를 받을까요?</h3>
-    <p>‘내가 팔 때’를 선택하고 영수증이나 매장에서 확인한 <strong>매입 단가</strong>를 입력하세요. 예를 들어 1돈에 85만 원이라면 5돈은 425만 원입니다. 별도 감정비가 2만 원이면 예상 수령액은 423만 원입니다. 예시에 쓴 단가는 실제 시세와 무관합니다.</p>
-    <h3>18K와 14K는 어떻게 계산하나요?</h3>
-    <p>장신구에서 보석과 다른 부속의 무게를 뺀 금속 중량을 입력하세요. 국제 환산가에는 18K(750) 75%, 14K(585) 58.5%를 적용합니다. <strong>해당 순도의 매장 단가를 넣으면 함량을 다시 곱하지 않습니다.</strong> 은과 백금은 순금속 기준입니다.</p>
-    <h3>살 때와 팔 때 금액이 같게 나오는 이유는 무엇인가요?</h3>
-    <p>견적을 입력하기 전에는 두 방향 모두 같은 금속의 가치를 보여줍니다. 매장 매매가는 가공비와 유통 마진 등에 따라 다릅니다. ‘내가 살 때’에는 매장의 판매 단가를 넣고 공임이나 세금이 별도인 경우에만 추가 비용에 넣으세요.</p>
-    <h3>시세 기준과 출처</h3>
+    <p>순금 24K와 ‘내가 팔 때’를 선택하고 5돈을 누르면 최근 1돈 매입가의 5배가 표시됩니다. 금은방에서 받은 견적을 직접 입력하면 해당 단가를 우선 적용합니다. 감정비가 따로 있다면 ‘총 차감 비용’에 한 번만 넣으세요.</p>
+    <h3>살 때와 팔 때 어떤 가격을 쓰나요?</h3>
+    <p>내가 살 때는 매장이 파는 가격, 내가 팔 때는 매장이 사들이는 가격을 씁니다. 순금 구입 고시가에는 부가세가 포함되어 있습니다. 완제품의 공임, 포장비 등 따로 내는 비용만 더하세요. 고시가는 한 업체의 참고가이며 최종 거래액은 매장에서 확인하세요.</p>
+    <h3>18K와 14K는 왜 살 때 가격이 없나요?</h3>
+    <p>이 거래소는 18K·14K의 매입가만 고시합니다. 팔 때는 함량이 이미 반영된 고시가에 보석과 부속을 뺀 금속 무게를 곱합니다. 살 때는 제품별 판매 견적을 직접 입력하세요. 국제 시세표에서만 순금 가격에 18K 75%, 14K 58.5%를 적용합니다.</p>
+    <h3>국내 고시 시각과 출처</h3>
+    <p><a href="https://kcgold.co.kr/prices" target="_blank" rel="noopener noreferrer">주식회사 한국센터금거래소</a>의 <a href="https://kcgold.co.kr/docs" target="_blank" rel="noopener noreferrer">공개 시세</a>를 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>에 따라 사용합니다. 동계산에서 고객 관점으로 구분하고 중량과 비용에 맞춰 환산합니다. 화면이 열려 있는 동안 5분마다 다시 조회합니다. 표시 시각은 한국 시간이며 휴일이나 영업시간 외에는 마지막 고시가 표시될 수 있습니다.</p>
+    <h3>국제 시세와 차트</h3>
     <p>국제 가격(달러/트로이온스)에 원·달러 환율을 곱하고 31.1034768로 나누면 1g당 원화 가격이 나옵니다. 1돈은 3.75g입니다. 중간 계산에는 반올림 전 값을 사용합니다.</p>
     <p><a href="https://gold-api.com/faqs" rel="noopener">Gold API</a>의 국제 현물가와 <a href="fx.html?to=USD#calc">달러 환율</a>을 사용합니다. 귀금속 현물가는 1분간, 환율은 최대 6시간 동안 브라우저에서 재사용합니다. 차트와 보조 시세는 <a href="https://github.com/fawazahmed0/exchange-api" rel="noopener">Currency API</a>에서 가져옵니다. 7일은 일별, 30일은 약 3일 간격, 1년은 약 한 달 간격으로 조회하며 제공된 날짜만 표시합니다. 최저·최고는 표시된 시점 기준입니다. 출처별 기준 시각이 달라 차트와 시세표의 마지막 값이 다를 수 있습니다.</p>
     <a class="calc-link" href="fx.html?to=USD#calc"><span>오늘 달러 환율 확인하기</span><b>환전 계산기</b></a>
@@ -188,7 +206,7 @@
 <footer class="site"><div class="wrap">
   <div class="f-brand">
     <a class="logo" href="index.html"><span class="mark">₫</span>동계산</a>
-    <p>국제 시세와 매장의 실제 거래 가격은 다를 수 있습니다. 계산은 브라우저 안에서만 이루어집니다.</p>
+    <p>고시가와 실제 거래 금액은 다를 수 있습니다. 계산은 브라우저 안에서만 이루어집니다.</p>
   </div>
   <div class="f-col">
     <h4>계산기</h4>
@@ -214,6 +232,6 @@
 </div></footer>
 
 <script src="assets/rate.js?v=20261215b"></script>
-<script src="assets/gold.js?v=20261215b"></script>
+<script src="assets/gold.js?v=20261217a"></script>
 </body>
 </html>

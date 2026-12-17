@@ -90,3 +90,35 @@
   .calc-edit .metals button{font-size:12px;padding:0 3px}
   .prices th,.prices td{padding-inline:4px;font-size:12px}
 }
+
+/* Domestic one-don quotes always use the customer's perspective. */
+.calc-edit .metals{margin:0 0 12px}
+.local-head{gap:5px;margin-bottom:7px;font-size:14px;letter-spacing:-.02em}
+.local-head button{min-height:32px}
+.trade{gap:6px;background:#f0f3ed;border-radius:16px;padding:5px}
+.calc-edit .trade button{min-width:0;border-radius:12px;font-weight:650;padding:11px 4px}
+.trade span,.trade strong{display:block}
+.trade span{font-size:14px}
+.trade strong{font-size:clamp(19px,2.05vw,25px);letter-spacing:-.045em;font-weight:780;margin-top:3px;font-variant-numeric:tabular-nums}
+.trade button[aria-pressed=true] strong{color:#ffdf88}
+.local-info{margin:8px 0 17px;line-height:1.55;word-break:keep-all}
+.local-info a,.gold-help a:not(.calc-link){color:var(--accent-deep);text-decoration:underline;text-underline-offset:3px}
+.auto-return{background:none;border:0;cursor:pointer;float:right;color:var(--accent-deep);font-weight:700;font-size:13px;padding:7px 0 6px 10px;text-decoration:underline;text-underline-offset:3px}
+#quote::placeholder{color:#626e68;opacity:1}
+#quoteTime{white-space:pre-line}
+#quoteHelp{min-height:1.6em}
+.costs{clear:both}
+.reference{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.reference summary{font-size:14px;font-weight:700;color:var(--accent-deep);cursor:pointer}
+.prices.domestic td{font-weight:650}
+@media(max-width:800px){
+ .local-info{margin:7px 0 13px}
+ .calc-edit .metals{margin-bottom:8px}
+ .calc-edit .trade button{padding:7px 3px}
+ .trade strong{font-size:20px}
+ .trade span,.local-head,.auto-return{font-size:13px}
+}
+@media(max-width:360px){
+ .trade strong{font-size:17px}
+ .trade span,.local-head,.local-head button{font-size:12px}
+}
