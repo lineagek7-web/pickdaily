@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>금시세 24K·18K·14K 계산법, 팔 때 받는 금액 구하기 | 동계산</title>
+<meta name="description" content="순금 1돈 시세에서 18K·14K 매입가를 계산하는 공식과, 살 때와 팔 때 값이 왜 다른지 정리했습니다. 5돈 18K·3돈 14K·10g 순금을 팔면 얼마인지 예시 계산, 금은방 견적이 다른 이유, 부가세와 공임까지.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css?v=20261215c">
+<link rel="canonical" href="https://pickdaily.store/guide/gold-price-calculation-guide.html">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="동계산">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="금시세 24K·18K·14K 계산법, 팔 때 받는 금액 구하기 | 동계산">
+<meta property="og:description" content="순금 1돈 시세에서 18K·14K 매입가를 계산하는 공식과, 살 때와 팔 때 값이 왜 다른지 정리했습니다. 5돈 18K·3돈 14K·10g 순금을 팔면 얼마인지 예시 계산, 금은방 견적이 다른 이유, 부가세와 공임까지.">
+<meta property="og:url" content="https://pickdaily.store/guide/gold-price-calculation-guide.html">
+<meta property="og:image" content="https://pickdaily.store/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="동계산 — 13개국 환전·여행경비·더치페이 계산기">
+<meta property="article:published_time" content="2026-12-18T09:00:00+09:00">
+<meta property="article:section" content="금·시세">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="금시세 24K·18K·14K 계산법, 팔 때 받는 금액 구하기 | 동계산">
+<meta name="twitter:description" content="순금 1돈 시세에서 18K·14K 매입가를 계산하는 공식과, 살 때와 팔 때 값이 왜 다른지 정리했습니다. 5돈 18K·3돈 14K·10g 순금을 팔면 얼마인지 예시 계산, 금은방 견적이 다른 이유, 부가세와 공임까지.">
+<meta name="twitter:image" content="https://pickdaily.store/assets/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://pickdaily.store/#org",
+      "name": "동계산",
+      "alternateName": "pickdaily.store",
+      "url": "https://pickdaily.store/",
+      "email": "kwon980408@gmail.com",
+      "description": "환전·여행 경비·더치페이를 실제로 내는 돈 기준으로 계산하는 무료 웹 도구 사이트입니다. 13개국 환율에 수수료를 반영하고, 계산은 방문자의 브라우저 안에서만 이루어집니다.",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "kwon980408@gmail.com",
+          "availableLanguage": [
+            "ko"
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://pickdaily.store/guide/gold-price-calculation-guide.html#article",
+      "headline": "금시세 24K·18K·14K 계산법, 팔 때 받는 금액 구하기",
+      "description": "순금 1돈 시세에서 18K·14K 매입가를 계산하는 공식과, 살 때와 팔 때 값이 왜 다른지 정리했습니다. 5돈 18K·3돈 14K·10g 순금을 팔면 얼마인지 예시 계산, 금은방 견적이 다른 이유, 부가세와 공임까지.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "articleSection": "금·시세",
+      "author": {
+        "@id": "https://pickdaily.store/#org"
+      },
+      "publisher": {
+        "@id": "https://pickdaily.store/#org"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://pickdaily.store/guide/gold-price-calculation-guide.html"
+      },
+      "isPartOf": {
+        "@id": "https://pickdaily.store/#website"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "금시세"
+        },
+        {
+          "@type": "Thing",
+          "name": "18K 금"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "18K 목걸이를 팔면 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "무게(g)를 확인해 순금 무게로 환산한 뒤 매입가를 곱합니다. 18K는 함량이 75%이므로 18K 3.75g(1돈)은 순금 2.8125g입니다. 순금 1돈 매입가가 65만 원이면 65만 원의 75%인 487,500원이 기준 금액입니다. 여기서 금은방 마진 몇 %를 뺀 금액을 받습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "살 때와 팔 때 가격이 왜 이렇게 차이가 나나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "살 때는 부가세 10%와 세공비가 붙고, 팔 때는 시세에서 금은방 마진을 뺀 값으로 사기 때문입니다. 순금 1돈 기준으로 살 때 71만 원, 팔 때 65만 원이라면 그 차이는 6만 원으로 약 8.5%입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "국제 금값 뉴스의 달러 숫자와 국내 시세가 다른 이유는?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "국제 금값은 달러/온스(31.1035g)로 표시되고, 원화 환산 시점의 환율과 국내 부가세·유통 마진이 붙습니다. 순금 1돈 가격은 국제 금값에 3.75/31.1035를 곱하고 환율을 반영해 구한 뒤, 국내 고시 마진이 더해집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "금은방에서 무게를 재면 광고된 무게와 다른데요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "목걸이 고리·장식(큐빗)의 무게와 귀금속이 아닌 부분이 포함되거나, 저울 오차가 있을 수 있습니다. 팔기 전에 집에서 디지털 저울로 재 보면 차이를 확인할 수 있습니다. 중량이 0.1g만 달라도 순금 1돈 매입가 기준으로 약 1만 7천 원이 차이납니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://pickdaily.store/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://pickdaily.store/guide/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "금시세 24K·18K·14K 계산법, 팔 때 받는 금액 구하기",
+          "item": "https://pickdaily.store/guide/gold-price-calculation-guide.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/"><span class="mark">₫</span>동계산</a>
+  <nav>
+    <a href="/fx.html">환전</a>
+    <a href="/gold.html">금시세</a>
+    <a href="/budget.html">경비</a>
+    <a href="/split.html">정산</a>
+    <a href="/guide/" aria-current="page">가이드</a>
+  </nav>
+</div></header>
+
+<main>
+  <div class="wrap narrow">
+    <nav class="crumb"><a href="/">홈</a><span>/</span><a href="/guide/">가이드</a></nav>
+    <article class="article">
+      <p class="eyebrow">Guide</p>
+      <h1>금시세 24K·18K·14K 계산법, 팔 때 받는 금액 구하기</h1>
+      <p class="meta">2026년 12월 18일 · 읽는 시간 7분 · 예시 시세: 순금 1돈 살 때 71만 원, 팔 때 65만 원</p>
+
+      <div class="toc">
+        <strong>세 줄 결론</strong>
+        <ol>
+          <li>1돈은 <strong>3.75g</strong>입니다. 24K는 99.9%, 18K는 75%, 14K는 <strong>58.5%</strong>의 순금이 들어 있습니다.</li>
+          <li>팔 때 받는 금액은 <strong>순금 1돈 매입가 × 함량 × 돈수</strong>입니다. 18K 5돈이면 순금 3.75돈어치입니다.</li>
+          <li>살 때와 팔 때 차이는 8% 안팎입니다. 살 때는 부가세 10%와 세공비가, 팔 때는 금은방 마진이 붙기 때문입니다.</li>
+        </ol>
+      </div>
+
+      <h2>1. 1돈·24K·18K·14K 먼저 정리</h2>
+      <div class="table-wrap"><table class="wide">
+        <thead><tr><th>표기</th><th class="num">순금 함량</th><th class="num">1돈의 순금 무게</th><th>주로 쓰는 곳</th></tr></thead>
+        <tbody>
+          <tr><td>24K (순금)</td><td class="num">99.9%</td><td class="num">3.75g</td><td>골드바, 돌반지, 순금 목걸이</td></tr>
+          <tr><td>18K</td><td class="num">75%</td><td class="num">2.8125g</td><td>주얼리 대부분, 결혼반지</td></tr>
+          <tr><td>14K</td><td class="num">58.5%</td><td class="num">2.19g</td><td>가벼운 주얼리, 귀걸이</td></tr>
+          <tr><td>백금·은</td><td class="num">별도</td><td class="num">—</td><td>금과 시세가 따로 움직임</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note table-hint">표가 넓어 좌우로 넘겨 볼 수 있습니다.</p>
+      <p>18K가 "18/24 = 75%"라서 0.75, 14K가 "14/24 = 58.3%"인데 국내 관행은 <strong>58.5%</strong>를 씁니다. 금은방에서 계산할 때도 0.585로 잡으니 이 숫자를 기억해 두면 견적이 맞는지 바로 확인할 수 있습니다.</p>
+
+      <h2>2. 살 때와 팔 때 — 왜 8%가 벌어지나</h2>
+      <p>금은방 창에 적힌 <strong>살 때(매도)</strong>와 <strong>팔 때(매입)</strong> 가격은 다릅니다. 구조가 이렇게 다릅니다.</p>
+      <div class="table-wrap"><table class="wide">
+        <thead><tr><th>구분</th><th>가격 구성</th><th class="num">순금 1돈 예시</th></tr></thead>
+        <tbody>
+          <tr><td>살 때</td><td>순금 시세 + 부가세 10% + 세공비(공임)</td><td class="num">710,000원</td></tr>
+          <tr><td>팔 때 (매입)</td><td>순금 시세 − 금은방 마진</td><td class="num">650,000원</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note table-hint">표가 넓어 좌우로 넘겨 볼 수 있습니다.</p>
+      <p>같은 날 사고팔면 <strong>6만 원(8.5%)</strong>이 사라집니다. 금값이 8.5% 오르기 전에 팔면 손해라는 뜻이고, 반대로 장신구를 사는 순간 이미 그만큼의 값이 빠진다고 보면 됩니다.</p>
+      <p class="note">부가세는 순금값에 붙습니다. 세공비가 비싼 디자인일수록 살 때 가격에서 차지하는 비중이 커지고, 팔 때는 세공비를 거의 인정하지 않습니다.</p>
+
+      <h2>3. 팔 때 받는 금액 계산 공식</h2>
+      <p>공식은 하나입니다.</p>
+      <div class="toc">
+        <strong>매입가 = 순금 1돈 매입가 × 함량 × 돈수</strong>
+        <ol>
+          <li>24K: 함량 <strong>1</strong></li>
+          <li>18K: 함량 <strong>0.75</strong></li>
+          <li>14K: 함량 <strong>0.585</strong></li>
+        </ol>
+      </div>
+      <p>무게가 그램으로 적혀 있으면 먼저 돈으로 바꿉니다. <strong>그램 ÷ 3.75 = 돈수</strong>입니다. 순금 1돈 매입가 65만 원을 기준으로 계산해 봤습니다.</p>
+      <div class="table-wrap"><table class="wide">
+        <thead><tr><th>가진 것</th><th class="num">순금 환산</th><th class="num">계산</th><th class="num">받는 금액</th></tr></thead>
+        <tbody>
+          <tr><td>24K 10g</td><td class="num">2.67돈</td><td class="num">650,000 × 10 ÷ 3.75</td><td class="num"><strong>1,733,333원</strong></td></tr>
+          <tr><td>24K 1돈 (3.75g)</td><td class="num">1돈</td><td class="num">650,000 × 1</td><td class="num"><strong>650,000원</strong></td></tr>
+          <tr><td>18K 5돈 (18.75g)</td><td class="num">3.75돈</td><td class="num">650,000 × 0.75 × 5</td><td class="num"><strong>2,437,500원</strong></td></tr>
+          <tr><td>18K 1돈 (3.75g)</td><td class="num">0.75돈</td><td class="num">650,000 × 0.75</td><td class="num"><strong>487,500원</strong></td></tr>
+          <tr><td>14K 3돈 (11.25g)</td><td class="num">1.755돈</td><td class="num">650,000 × 0.585 × 3</td><td class="num"><strong>1,140,750원</strong></td></tr>
+        </tbody>
+      </table></div>
+      <p class="note table-hint">표가 넓어 좌우로 넘겨 볼 수 있습니다.</p>
+      <p>여기서 금은방이 마진을 조금 더 떼는 경우가 있습니다. 위 금액은 <strong>고시 매입가 그대로</strong> 받는 경우이고, 실제로는 1~3% 낮게 부르는 곳도 있습니다. 18K 5돈이면 2만 4천~7만 원 차이입니다. 두세 곳에서 견적을 받으면 이 차이를 바로 알 수 있습니다.</p>
+      <p>직접 계산하지 않아도 됩니다. <a href="/gold.html">금시세 계산기</a>에 무게와 함량을 넣으면 오늘 고시가 기준 매입가가 바로 나옵니다. 순금·18K·14K를 한 화면에서 비교할 수 있습니다.</p>
+
+      <h2>4. 금은방마다 견적이 다른 이유</h2>
+      <ul>
+        <li><strong>고시가 기준일</strong> — 한국금거래소 고시는 하루에도 몇 번 바뀝니다. 오전에 잰 견적과 오후 가격이 다를 수 있습니다.</li>
+        <li><strong>마진</strong> — 매입가에서 1~3%를 더 떼는 곳이 있습니다.</li>
+        <li><strong>무게 측정</strong> — 목걸이 고리·장식(큐빗)처럼 순금이 아닌 부분을 빼고 재는지, 포함해서 재는지.</li>
+        <li><strong>세공비 인정 여부</strong> — 디자인이 좋은 제품은 "장신구로" 사 가며 세공비를 일부 인정하기도 합니다.</li>
+        <li><strong>VAT</strong> — 개인이 파는 경우 부가세는 붙지 않습니다. 사업자에게 팔면 다릅니다.</li>
+      </ul>
+      <p>중량이 0.1g만 달라도 순금 1돈 매입가 기준 <strong>약 1만 7천 원</strong>이 차이납니다. 팔기 전에 집에서 디지털 저울로 한 번 재 보고, 가능하면 <strong>영수증·보증서</strong>를 같이 가져가세요.</p>
+
+      <h2>5. 국제 금값(달러/온스)을 원화 1돈으로 바꾸기</h2>
+      <p>뉴스에 나오는 금값은 <strong>달러/온스</strong>입니다. 1온스는 31.1035g이고, 1돈은 3.75g입니다.</p>
+      <div class="toc">
+        <strong>계산 예시 (금 4,000달러/온스, 환율 1,461원)</strong>
+        <ol>
+          <li>4,000달러 × 1,461원 = <strong>5,844,000원</strong> (1온스)</li>
+          <li>3.75 ÷ 31.1035 = <strong>0.1206</strong> (1돈이 1온스에서 차지하는 비율)</li>
+          <li>5,844,000 × 0.1206 = <strong>약 704,600원</strong> (순금 1돈의 국제가 환산액)</li>
+        </ol>
+      </div>
+      <p>국내 매입가 65만 원은 이 환산액의 <strong>92%</strong> 수준입니다. 국제 금값이 오르면 국내 매입가도 따라 오르지만, 환율이 같이 움직이기 때문에 뉴스 숫자만 보고 판단하기는 어렵습니다. 판단 기준은 항상 <strong>국내 고시 매입가</strong>입니다.</p>
+
+      <h2>6. 살 때 아끼는 법</h2>
+      <ul>
+        <li><strong>골드바 vs 장신구</strong> — 투자 목적이면 세공비가 낮은 골드바가 유리합니다. 장신구는 세공비가 살 때 가격의 5~20%를 차지합니다.</li>
+        <li><strong>부가세 10%</strong> — 순금 제품은 부가세가 붙습니다. 면세점·해외 구매는 한도와 신고 규정이 따로 있으니 확인이 필요합니다.</li>
+        <li><strong>무게 표시 확인</strong> — 3.75g(1돈)인지, 3.75g 미만인데 "1돈"으로 표기된 제품이 있는지 확인하세요.</li>
+        <li><strong>매입 조건</strong> — "나중에 우리 가게에서 팔면 수수료 면제" 같은 조건은 그 가게 가격에 묶이는 것입니다. 현금 매입가를 기준으로 비교하세요.</li>
+      </ul>
+
+      <section class="faq">
+      <h2>자주 묻는 질문</h2>
+      <h3>Q. 18K 목걸이를 팔면 어떻게 계산하나요?</h3>
+      <p>무게(g)를 확인해 순금 무게로 환산한 뒤 매입가를 곱합니다. 18K는 함량이 75%이므로 18K 3.75g(1돈)은 순금 2.8125g입니다. 순금 1돈 매입가가 65만 원이면 65만 원의 75%인 487,500원이 기준 금액입니다. 여기서 금은방 마진 몇 %를 뺀 금액을 받습니다.</p>
+
+      <h3>Q. 살 때와 팔 때 가격이 왜 이렇게 차이가 나나요?</h3>
+      <p>살 때는 부가세 10%와 세공비가 붙고, 팔 때는 시세에서 금은방 마진을 뺀 값으로 사기 때문입니다. 순금 1돈 기준으로 살 때 71만 원, 팔 때 65만 원이라면 그 차이는 6만 원으로 약 8.5%입니다.</p>
+
+      <h3>Q. 국제 금값 뉴스의 달러 숫자와 국내 시세가 다른 이유는?</h3>
+      <p>국제 금값은 달러/온스(31.1035g)로 표시되고, 원화 환산 시점의 환율과 국내 부가세·유통 마진이 붙습니다. 순금 1돈 가격은 국제 금값에 3.75/31.1035를 곱하고 환율을 반영해 구한 뒤, 국내 고시 마진이 더해집니다.</p>
+
+      <h3>Q. 금은방에서 무게를 재면 광고된 무게와 다른데요?</h3>
+      <p>목걸이 고리·장식(큐빗)의 무게와 귀금속이 아닌 부분이 포함되거나, 저울 오차가 있을 수 있습니다. 팔기 전에 집에서 디지털 저울로 재 보면 차이를 확인할 수 있습니다. 중량이 0.1g만 달라도 순금 1돈 매입가 기준으로 약 1만 7천 원이 차이납니다.</p>
+      </section>
+
+      <h2>참고한 기준</h2>
+      <ul>
+        <li>함량 기준: 24K 99.9%, 18K 75%, 14K 58.5%(국내 유통 관행), 1돈 = 3.75g, 1온스 = 31.1034768g</li>
+        <li>시세: 한국금거래소·한국센터금거래소 고시 순금 매매가와 국제 현물가(gold-api) — <a href="/gold.html">금시세 계산기</a>가 자동으로 불러옵니다</li>
+        <li>예시 금액은 계산 방법을 보여 주기 위한 가정값입니다. 실제 금액은 거래 시점 고시가와 매장 정책에 따릅니다.</li>
+        <li>이 글은 금 투자 권유가 아닙니다. 거래 조건은 매장에서 직접 확인하세요.</li>
+      </ul>
+
+      <h2>함께 읽기</h2>
+      <ul>
+        <li><a href="/guide/group-travel-split-guide.html">단체 여행 경비 정산, 더치페이 실수 줄이는 5가지</a></li>
+        <li><a href="/guide/vietnam-trip-budget-3nights.html">베트남 3박4일 경비, 실제로 얼마 나올까 — 항목별 계산</a></li>
+        <li><a href="/guide/overseas-card-dcc-guide.html">해외 카드결제 원화결제(DCC) 차단, 카드사별 설정</a></li>
+      </ul>
+    </article>
+  </div>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="f-brand">
+    <a class="logo" href="/"><span class="mark">₫</span>동계산</a>
+    <p>베트남 여행 전에 실제로 낼 돈을 계산하는 정보 사이트입니다. 계산은 브라우저 안에서만 이루어집니다.</p>
+  </div>
+  <div class="f-col">
+    <h4>계산기</h4>
+    <a href="/fx.html">환전 실수령액</a>
+    <a href="/gold.html">금시세 계산기</a>
+    <a href="/fx.html#atm">ATM 인출</a>
+    <a href="/budget.html">여행 경비</a>
+    <a href="/split.html">더치페이</a>
+  </div>
+  <div class="f-col">
+    <h4>사이트</h4>
+    <a class="blog-out" href="https://blog.naver.com/lineagek7" target="_blank" rel="noopener noreferrer" aria-label="운영자 네이버 블로그 (새 창)">네이버 블로그 <span aria-hidden="true">↗</span></a>
+    <a href="/guide/">가이드</a>
+    <a href="/about.html">소개</a>
+    <a href="/contact.html">문의</a>
+    <a href="/privacy.html">개인정보처리방침</a>
+    <a href="/terms.html">이용약관</a>
+  </div>
+  <p class="legal">동계산 · pickdaily.store — 환율·수수료는 금융사 고시에 따라 달라지며, 계산 결과는 참고값입니다.</p>
+</div></footer>
+</body>
+</html>

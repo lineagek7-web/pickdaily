@@ -1,17 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pickdaily.store/</loc><lastmod>2026-12-17</lastmod><priority>1.0</priority></url>
+  <url><loc>https://pickdaily.store/</loc><lastmod>2026-12-18</lastmod><priority>1.0</priority></url>
   <url><loc>https://pickdaily.store/fx.html</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
   <url><loc>https://pickdaily.store/gold.html</loc><lastmod>2026-12-17</lastmod><priority>0.9</priority></url>
   <url><loc>https://pickdaily.store/budget.html</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
   <url><loc>https://pickdaily.store/split.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://pickdaily.store/guide/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://pickdaily.store/guide/</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
+  <url><loc>https://pickdaily.store/guide/japan-yen-exchange-guide.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pickdaily.store/guide/thailand-baht-exchange-guide.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pickdaily.store/guide/taiwan-china-payment-guide.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pickdaily.store/guide/overseas-card-dcc-guide.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pickdaily.store/guide/group-travel-split-guide.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pickdaily.store/guide/gold-price-calculation-guide.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
   <url><loc>https://pickdaily.store/guide/vietnam-trip-budget-3nights.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://pickdaily.store/guide/vietnam-atm-withdrawal-fee.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://pickdaily.store/guide/hochiminh-airport-exchange-vs-ben-thanh.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://pickdaily.store/guide/vietnam-grab-card-vs-cash-dcc.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://pickdaily.store/about.html</loc><lastmod>2026-12-17</lastmod><priority>0.3</priority></url>
   <url><loc>https://pickdaily.store/contact.html</loc><lastmod>2026-12-15</lastmod><priority>0.3</priority></url>
-  <url><loc>https://pickdaily.store/privacy.html</loc><lastmod>2026-12-17</lastmod><priority>0.2</priority></url>
+  <url><loc>https://pickdaily.store/privacy.html</loc><lastmod>2026-12-18</lastmod><priority>0.2</priority></url>
   <url><loc>https://pickdaily.store/terms.html</loc><lastmod>2026-12-15</lastmod><priority>0.2</priority></url>
 </urlset>
