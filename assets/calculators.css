@@ -120,3 +120,39 @@
   .calc-edit .amount-line input{min-width:0}
 }
 .calc-grid .mp-value.long{font-size:clamp(23px,3.1vw,35px)}
+
+/* ── 홈: 계산기 우선 첫 화면 (2026-12-20) ── */
+.home-calc{position:relative;padding:18px 0 10px;overflow:hidden}
+.home-calc::before{content:"";position:absolute;left:-10%;right:-10%;top:-200px;height:460px;z-index:0;pointer-events:none;
+  background:radial-gradient(46% 52% at 74% 30%,#DFF3E4 0,rgba(223,243,228,0) 72%),radial-gradient(38% 46% at 8% 8%,#F0F5E3 0,rgba(240,245,227,0) 74%)}
+.home-calc>.wrap{position:relative;z-index:1}
+.hc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:6px 14px;margin:0 0 10px;flex-wrap:wrap}
+.hc-head .eyebrow{margin:0 0 3px}
+.hc-title{margin:0;font-size:clamp(22px,5.4vw,28px);line-height:1.25;letter-spacing:-.045em}
+.hc-more{font-size:13px;font-weight:700;color:var(--accent-deep);white-space:nowrap;padding-bottom:3px}
+.hc-more:hover{text-decoration:underline;text-underline-offset:4px}
+.hc-note{margin:12px 2px 0;font-size:12.5px;color:var(--muted);line-height:1.65}
+.hc-note a{font-weight:700;color:var(--accent-deep)}
+.hc-note a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero.home-about{padding:30px 0 6px}
+.hero.home-about::before{display:none}
+@media(max-width:640px){
+  .home-calc{padding:14px 0 6px}
+  .hc-head{margin-bottom:8px}
+  .hc-head .eyebrow{font-size:10.5px;letter-spacing:.14em;margin-bottom:2px}
+  .hc-note{font-size:12px;margin-top:10px}
+  .hero.home-about{padding:22px 0 4px}
+  .home-calc .calc-edit{padding:15px 14px 4px}
+  .home-calc .calc-grid .money-panel{padding:14px 17px 17px}
+  .home-calc .currencies .cur-btn{min-height:56px}
+  .home-calc .calc-edit .conv-label{margin-top:10px}
+  .home-calc .calc-edit .fav-row{margin-top:5px}
+  .home-calc .calc-edit .fav{min-height:27px;padding:1px 0}
+  .home-calc .amount-line{padding:2px 2px 8px}
+  .home-calc .amt-chips{margin-top:9px}
+  .home-calc .amt-chips button{height:40px}
+  .home-calc .calc-grid .mp-top svg{height:32px;width:auto}
+  .home-calc .calc-grid .mp-rows{margin-top:11px;padding-top:7px}
+  .home-calc .calc-grid .mp-rows div{padding:4px 0}
+  .home-calc .calc-grid .mp-note{margin-top:8px}
+}
