@@ -300,6 +300,73 @@
     <p>동(VND)으로 입력하고, 여행이 끝나면 지난 여행을 보관해 두는 앱을 함께 쓰면 환율이 바뀌어도 기록이 남습니다. 여행 공금 지갑은 공금·더치페이·여행 보관함을 한 화면에 둔 웹앱입니다. → <a href="https://lineagek7-web.github.io/travel-pool/" rel="noopener">여행 공금 지갑 열기</a></p>
     <p class="note">계산은 브라우저 안에서만 이루어지며 어떤 값도 서버로 보내지 않습니다. 적은 내용은 이 화면을 닫으면 사라집니다.</p>
   </div></section>
+
+  <!-- ── 최소 송금 정산 계산 예시 ─────────────── -->
+  <section class="section" id="settle-example"><div class="wrap narrow">
+    <p class="eyebrow">Worked example</p>
+    <h2>최소 송금 정산 계산 예시 — 4인·3건 지출</h2>
+    <p>지출이 여러 건이면 '누가 누구에게 얼마'를 지출마다 주고받기 쉽습니다. 계산기는 각자 <strong>낸 돈</strong>과 각자 <strong>쓸 돈</strong>의 차이만 남긴 뒤, 가장 적은 횟수로 맞추는 조합을 만듭니다. 아래는 A·B·C·D 네 명이 3건의 지출을 나눈 예시입니다.</p>
+    <div class="table-wrap"><table class="wide">
+      <thead><tr><th>지출</th><th class="num">금액</th><th>낸 사람</th><th>함께 쓴 사람</th></tr></thead>
+      <tbody>
+        <tr><td>저녁 식사</td><td class="num">240,000원</td><td>A</td><td>4명 (A·B·C·D)</td></tr>
+        <tr><td>그랩</td><td class="num">60,000원</td><td>B</td><td>4명 (A·B·C·D)</td></tr>
+        <tr><td>마사지</td><td class="num">150,000원</td><td>C</td><td>3명 (A·B·C)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note table-hint">표가 넓어 좌우로 넘겨 볼 수 있습니다.</p>
+
+    <h3>① 각자 낸 돈과 쓸 돈의 차이를 구합니다</h3>
+    <div class="table-wrap"><table class="wide">
+      <thead><tr><th>사람</th><th class="num">낸 돈</th><th class="num">쓸 돈 (부담)</th><th class="num">차이</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td class="num">240,000원</td><td class="num">125,000원</td><td class="num"><strong>+115,000원 받을 돈</strong></td></tr>
+        <tr><td>B</td><td class="num">60,000원</td><td class="num">125,000원</td><td class="num">−65,000원 줄 돈</td></tr>
+        <tr><td>C</td><td class="num">150,000원</td><td class="num">125,000원</td><td class="num"><strong>+25,000원 받을 돈</strong></td></tr>
+        <tr><td>D</td><td class="num">0원</td><td class="num">75,000원</td><td class="num">−75,000원 줄 돈</td></tr>
+        <tr><td><strong>합계</strong></td><td class="num">450,000원</td><td class="num">450,000원</td><td class="num">0원</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note table-hint">표가 넓어 좌우로 넘겨 볼 수 있습니다.</p>
+    <p>저녁 식사 240,000원 ÷ 4명 = 60,000원, 그랩 60,000원 ÷ 4명 = 15,000원, 마사지 150,000원 ÷ 3명 = 50,000원입니다. A·B·C는 세 건 모두에 들어가 <strong>60,000 + 15,000 + 50,000 = 125,000원</strong>, 마사지를 하지 않은 D는 <strong>60,000 + 15,000 = 75,000원</strong>만 부담합니다. 낸 돈에서 쓸 돈을 빼면 받을 사람(A·C)과 줄 사람(B·D)이 갈리고, 합은 0원으로 맞아떨어집니다.</p>
+
+    <h3>② 지출마다 그때그때 정산하면 8건</h3>
+    <div class="table-wrap"><table class="wide">
+      <thead><tr><th>지출</th><th class="num">1인 몫</th><th>송금</th><th class="num">건수</th></tr></thead>
+      <tbody>
+        <tr><td>저녁 식사 (A가 냄)</td><td class="num">60,000원</td><td>B→A 60,000원 · C→A 60,000원 · D→A 60,000원</td><td class="num">3건</td></tr>
+        <tr><td>그랩 (B가 냄)</td><td class="num">15,000원</td><td>A→B 15,000원 · C→B 15,000원 · D→B 15,000원</td><td class="num">3건</td></tr>
+        <tr><td>마사지 (C가 냄)</td><td class="num">50,000원</td><td>A→C 50,000원 · B→C 50,000원</td><td class="num">2건</td></tr>
+        <tr><td><strong>합계</strong></td><td class="num">—</td><td>같은 돈이 오가고 겹침</td><td class="num"><strong>8건</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note table-hint">표가 넓어 좌우로 넘겨 볼 수 있습니다.</p>
+    <p>A는 B·C에게서 받으면서 다시 B·C에게 보내야 합니다. 이처럼 서로 주고받는 돈을 상계하지 않으면 건수만 늘고, 누가 얼마를 냈는지 확인하기도 어려워집니다.</p>
+
+    <h3>③ 차이만 남겨 최소 송금으로 정산하면 3건</h3>
+    <p>계산기는 이렇게 계산합니다. ① 받을 사람과 줄 사람을 금액이 큰 순서로 줄 세웁니다. ② 가장 많이 받을 사람과 가장 많이 줄 사람을 맞붙여, 둘 중 작은 금액만큼 송금합니다. ③ 한쪽이 0원이 되면 그 사람은 끝내고, 남은 사람은 남은 금액으로 다음 상대와 이어서 맞춥니다. ④ 모두 0원이 될 때까지 반복합니다.</p>
+    <div class="table-wrap"><table class="wide">
+      <thead><tr><th class="num">순서</th><th>받을 사람 (남은 금액)</th><th>줄 사람 (남은 금액)</th><th class="num">송금</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>A (115,000원)</td><td>D (75,000원)</td><td class="num">D→A 75,000원</td></tr>
+        <tr><td class="num">2</td><td>A (남은 40,000원)</td><td>B (65,000원)</td><td class="num">B→A 40,000원</td></tr>
+        <tr><td class="num">3</td><td>C (25,000원)</td><td>B (남은 25,000원)</td><td class="num">B→C 25,000원</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note table-hint">표가 넓어 좌우로 넘겨 볼 수 있습니다.</p>
+    <p>D가 A에게 75,000원을 보내며 줄 돈을 다 갚고, A는 115,000원 중 40,000원을 B에게서 받아 받을 돈을 다 받습니다. 남은 B의 25,000원은 C에게 갑니다. <strong>8건이 3건</strong>으로 줄었고, 오가는 금액도 실제 차이만큼입니다. 송금 건수는 인원이 아무리 많아도 '받을 사람 수 + 줄 사람 수 − 1'건을 넘지 않습니다.</p>
+    <p class="note">위 3건이 나오는지 직접 확인하려면 [여러 건 지출] 탭에서 일행 이름을 A·B·C·D로 바꾸고, 세 지출을 넣으세요. 마사지의 [함께 쓴 사람]에서 D만 끄면 됩니다. 정산이 끝나면 [카톡 정산 문구 복사]로 결과를 단체방에 붙여넣을 수 있습니다.</p>
+
+    <h3>흔히 걸리는 부분</h3>
+    <ul>
+      <li><strong>1원·1동 이하 반올림</strong> — 나눈 몫(예: 100,000원 ÷ 3 = 33,333.33…)을 반올림하지 않고 그대로 더한 뒤, 마지막 송금 금액만 원·동 단위로 반올림해 보여줍니다. 3명이 100,000원을 나누면 화면에는 33,333원씩으로 보여 1원이 모자라 보일 수 있는데, 그 1원은 총무가 부담하거나 한 사람이 1원 더 보내면 맞습니다. 차이가 0.5원 이하인 사람은 송금 목록에서 빠집니다.</li>
+      <li><strong>일부만 참여한 식사</strong> — 지출마다 [함께 쓴 사람]에서 빠진 사람은 그 지출의 부담에서 제외됩니다. 위 예시의 마사지처럼 3명만 했다면 150,000원 ÷ 3명 = 50,000원씩입니다. [함께 쓴 사람]을 모두 다시 켜면 '전원'으로 돌아가고, 최소 한 명은 남습니다.</li>
+      <li><strong>금액이 0원인 줄</strong> — 이름만 있고 금액이 비어 있는 지출은 계산에서 빠집니다. 지출을 0원으로 두면 합계와 건수에도 들어가지 않습니다.</li>
+      <li><strong>동(VND)으로 적을 때</strong> — 동으로 적은 금액은 오늘 환율로 원화 환산을 함께 보여줍니다. 원과 동을 전환하면 입력한 금액을 1,000동 단위로 반올림합니다.</li>
+      <li><strong>1/N 공금 모드와의 차이</strong> — [1/N · 공금 정산] 탭은 한 사람이 전부 냈다는 가정입니다. 여러 사람이 나눠 냈다면 [여러 건 지출] 탭을 쓰세요.</li>
+    </ul>
+    <p class="note">위 예시는 모두 원화 기준이며, 계산기에 같은 내용을 넣으면 같은 결과가 나옵니다. 계산은 브라우저 안에서만 이루어지고 적은 내용은 화면을 닫으면 사라집니다.</p>
+  </div></section>
   <section class="section"><div class="wrap narrow">
     <section class="faq">
       <h2>자주 묻는 질문</h2>
