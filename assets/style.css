@@ -890,3 +890,4 @@ header.site nav a.nav-map .nm-short{display:none}
 .city-switch a{display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border-radius:999px;color:#E7F1E4;font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.25;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
 .city-switch a:hover{background:rgba(255,255,255,.18);color:#fff;text-decoration:none}
 .city-switch a[aria-current="page"]{background:var(--lime);color:var(--pine)}
+.city-switch a .cs-flag{width:18px;height:12px;object-fit:cover;border-radius:2px;flex:0 0 auto;display:block;box-shadow:0 0 0 1px rgba(21,37,28,.08)}
