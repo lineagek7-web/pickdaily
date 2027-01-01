@@ -879,3 +879,14 @@ header.site nav a.nav-map .nm-short{display:none}
   header.site nav a.nav-map .nm-long{display:none}
   header.site nav a.nav-map .nm-short{display:inline}
 }
+
+/* 오사카 지도 링크: 넓은 화면에서만 보여 주고, 좁은 화면에서는 '지도'(호치민) 하나로 두고 지도 페이지 안의 도시 전환 칩으로 오갑니다. */
+@media (max-width:900px){
+  header.site nav a.nav-osaka{display:none}
+}
+
+/* 도시 전환 칩 (호치민 ↔ 오사카) — 두 지도 페이지 히어로 상단 */
+.city-switch{display:flex;width:fit-content;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);margin-bottom:18px;max-width:100%}
+.city-switch a{display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border-radius:999px;color:#E7F1E4;font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.25;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.city-switch a:hover{background:rgba(255,255,255,.18);color:#fff;text-decoration:none}
+.city-switch a[aria-current="page"]{background:var(--lime);color:var(--pine)}
