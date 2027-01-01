@@ -872,3 +872,10 @@ a.blog-visit:hover,a.blog-visit:focus-visible{background:#f4fcf7;border-color:#8
  .blog-visit small{font-size:12px}
  .blog-visit .blog-n{width:34px;height:34px;font-size:19px;border-radius:10px}
 }
+
+/* 호치민 지도 링크: 좁은 화면에서는 '지도'로 줄여 기존 5개 메뉴와 한 줄에 들어가게 합니다. */
+header.site nav a.nav-map .nm-short{display:none}
+@media (max-width:640px){
+  header.site nav a.nav-map .nm-long{display:none}
+  header.site nav a.nav-map .nm-short{display:inline}
+}
