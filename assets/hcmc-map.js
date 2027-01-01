@@ -131,7 +131,7 @@
   function cardHTML(p) {
     var c = colorOf(p.category);
     var title = p.short_name || p.name;
-    var sub = p.subname || (p.short_name ? p.name : '');
+    var sub = p.subname || '';
     var rating = (p.rating != null) ? (
       '<span class="hm-rating" title="Google Maps 평점">' +
       '<span class="star" aria-hidden="true">★</span> ' + Number(p.rating).toFixed(1) +
@@ -310,6 +310,17 @@
     }
   }
 
+  // Leaflet 지도(#hmMap)는 overflow:hidden이라 scrollIntoView가 지도 안에서 끝나 버립니다.
+  // 그래서 창 자체를 스크롤합니다(고정 헤더+툴바 높이만큼 offset).
+  function scrollWindowTo(node) {
+    if (!node) return;
+    var hdr = document.querySelector('header.site');
+    var tb = document.querySelector('.hm-toolbar');
+    var off = (hdr ? hdr.offsetHeight : 0) + (tb ? tb.offsetHeight : 0) + 14;
+    var y = node.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - off;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }
+
   function focusPlace(id, opts) {
     opts = opts || {};
     var p = state.byId[id];
@@ -321,7 +332,7 @@
       var m = state.markers[id];
       if (m && state.map.hasLayer(m)) {
         if (opts.scrollMap) {
-          el.map.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          scrollWindowTo(document.querySelector('.hm-map-sec'));
         }
         var target = Math.max(state.map.getZoom(), 15.5);
         state.map.setView([p.lat, p.lng], target, { animate: true });
