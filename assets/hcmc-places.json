@@ -25,8 +25,8 @@
    "count": 2
   },
   {
-   "key": "마사지",
-   "label": "마사지",
+   "key": "스파",
+   "label": "스파",
    "count": 2
   }
  ],
@@ -840,7 +840,7 @@
    "no": 25,
    "id": "sen-trang-spa",
    "name": "Sen Trắng Spa & Wellness-GỘI ĐẦU DƯỠNG SINH & MASSAGE BODY QUẬN 1",
-   "category": "마사지",
+   "category": "스파",
    "google_category": "건강 스파",
    "address": "72 Trần Đình Xu, Cầu Ông Lãnh, Hồ Chí Minh",
    "district": "Cầu Ông Lãnh (1군)",
@@ -855,11 +855,11 @@
    "website": "https://www.facebook.com/profile.php?id=61558113301151&mibextid=ZbWKwL",
    "maps_url": "https://maps.google.com/?cid=7876371278686813211",
    "place_id": "ChIJw__yYAAvdTERG3w3efJ9Tm0",
-   "line": "소프트 마사지 잘하는 곳 · 끝나고 삶은 계란 나옴(맛있음)",
+   "line": "소프트 스파 잘하는 곳 · 끝나고 삶은 계란 나옴(맛있음)",
    "tip": null,
    "subname": null,
    "short_name": "Sen Trắng Spa & Wellness",
-   "keywords": "마사지 sen trang spa 센짱 소프트 마사지 삶은계란 1군",
+   "keywords": "스파 마사지 sen trang spa 센짱 소프트 스파 삶은계란 1군",
    "photos": [
     {
      "src": "assets/hcmc/sentrang-lobby.webp",
@@ -873,8 +873,8 @@
    "no": 26,
    "id": "quynh-nhu-137-foot-massage",
    "name": "Quynh Nhu 137 Foot Massage",
-   "category": "마사지",
-   "google_category": "마사지사",
+   "category": "스파",
+   "google_category": "스파",
    "address": "147-149 Hàm Nghi, Bến Thành, Hồ Chí Minh 700000",
    "district": "Bến Thành (1군)",
    "lat": 10.7707901,
@@ -888,11 +888,11 @@
    "website": "http://www.quynhnhu137.com/",
    "maps_url": "https://maps.google.com/?cid=10300592947502585859",
    "place_id": "ChIJoadg-0kpdTERAxjJ-7UO844",
-   "line": "강한 마사지를 받고 싶을 때 · 비용도 싼 곳",
+   "line": "강한 스파를 받고 싶을 때 · 비용도 싼 곳",
    "tip": null,
    "subname": null,
    "short_name": null,
-   "keywords": "마사지 발마사지 quynh nhu 137 꾸인누 foot massage 강한 마사지 가성비",
+   "keywords": "스파 마사지 발마사지 quynh nhu 137 꾸인누 foot massage 강한 스파 가성비",
    "photos": [],
    "reviewed_on": "2027-01-01"
   }

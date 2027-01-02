@@ -9,9 +9,9 @@
     '맛집': { c: '#C9573A', soft: '#FBEAE3' },
     '카페': { c: '#8C6226', soft: '#F8EFDD' },
     '환전': { c: '#2A6C99', soft: '#E4F0F8' },
-    '마사지': { c: '#6E55A3', soft: '#EEE9F8' }
+    '스파': { c: '#6E55A3', soft: '#EEE9F8' }
   };
-  var CAT_ORDER = ['전체', '맛집', '카페', '환전', '마사지'];
+  var CAT_ORDER = ['전체', '맛집', '카페', '환전', '스파'];
 
   var el = {
     chips: document.getElementById('hmChips'),
@@ -82,7 +82,7 @@
       return '<div class="hm-media hm-noimg" aria-hidden="true">' +
         '<span class="hm-num" style="--c:' + c.c + '">No.' + String(p.no).padStart(2, '0') + '</span>' +
         '<span class="hm-big">' + String(p.no).padStart(2, '0') + '</span>' +
-        '<span class="hm-cat-label">' + esc(p.category) + ' · ' + esc(p.google_category || '') + '</span>' +
+        '<span class="hm-cat-label">' + esc(p.category) + (p.google_category && p.google_category !== p.category ? ' · ' + esc(p.google_category) : '') + '</span>' +
         '</div>';
     }
     var n = p.photos.length;
@@ -386,7 +386,7 @@
     if (!vis.length) {
       el.count.textContent = '조건에 맞는 장소가 없습니다 (전체 ' + total + '곳)';
     } else if (vis.length === total) {
-      el.count.textContent = '지도에 ' + total + '곳 표시 중 · 맛집 ' + countCat('맛집') + ' · 카페 ' + countCat('카페') + ' · 환전 ' + countCat('환전') + ' · 마사지 ' + countCat('마사지');
+      el.count.textContent = '지도에 ' + total + '곳 표시 중 · 맛집 ' + countCat('맛집') + ' · 카페 ' + countCat('카페') + ' · 환전 ' + countCat('환전') + ' · 스파 ' + countCat('스파');
     } else {
       el.count.textContent = vis.length + '곳 표시 중 (전체 ' + total + '곳)' + (state.cat !== '전체' ? ' · ' + state.cat : '') + (state.q ? ' · “' + state.q + '”' : '');
     }
