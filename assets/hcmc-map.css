@@ -894,3 +894,4 @@
 .hm-esim-line b{color:var(--ink)}
 .hm-esim-line a{font-weight:700;white-space:nowrap}
 .hm-esim-line .disc{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
+.hm-esim-line + .hm-esim-line{margin-top:8px}
