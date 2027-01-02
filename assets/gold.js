@@ -335,7 +335,11 @@
   onChoice('weights','weight',n=>setWeight(Number(n)*DON));
   onChoice('units','unit',next=>{ unit=next; updateChoice('units','unit',unit); setWeight(grams); });
   $('slider').addEventListener('input',e=>setWeight(+e.target.value * DON));
-  $('weight').addEventListener('input',e=>setWeight(e.target.valueAsNumber,true));
+  // Direct typing uses the unit selected beside the field: 돈 is converted to grams (1돈 = 3.75g), g stays as grams.
+  $('weight').addEventListener('input',e=>{
+    const typed = e.target.valueAsNumber;
+    setWeight(unit === 'don' ? typed * DON : typed, true);
+  });
   $('quoteUnit').addEventListener('change',render);
   for (const id of ['quote','basis','cost']) {
     $(id).addEventListener('input',e=>{
