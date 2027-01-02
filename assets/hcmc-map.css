@@ -887,3 +887,10 @@
   .hm-rating { font-size: 12.5px; }
   .hm-meta > div { grid-template-columns: 56px minmax(0, 1fr); }
 }
+
+/* 운영자 실사용 팁 — 베트남 eSIM (한 줄 안내) */
+.hm-esim-line{margin:16px 0 0;padding:12px 15px;background:#f4faf5;border:1px solid #cfe6d6;border-radius:14px;font-size:13.5px;line-height:1.7;color:var(--ink-2)}
+.hm-esim-line .k{display:inline-block;margin-right:6px;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--accent-deep)}
+.hm-esim-line b{color:var(--ink)}
+.hm-esim-line a{font-weight:700;white-space:nowrap}
+.hm-esim-line .disc{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
