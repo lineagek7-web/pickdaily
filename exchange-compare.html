@@ -526,8 +526,11 @@
             '<span class="sm">' + fmtForeign(best.foreign, c) + ' ' + c.name + ' · ' + lossText(best.loss) + '</span></b></div>';
     html += '<div class="row"><span>가장 불리한 방법</span><b>' + worst.name +
             '<span class="sm">' + fmtForeign(worst.foreign, c) + ' ' + c.name + '</span></b></div>';
+    var curDiffTxt = (Math.abs(curDiff) > 0.0001)
+      ? (fmtForeign(Math.abs(curDiff), c) + ' ' + c.name + ' 차이(약 ' + nf0.format(Math.round(Math.abs(curDiff) * base / unit)) + '원)')
+      : '받는 외화는 같고 별도 수수료 차이만 있습니다';
     html += '<div class="row"><span>가장 불리한 방법 대비 절약액</span><b>' + nf0.format(Math.round(saving)) + '원' +
-            '<span class="sm">' + fmtForeign(Math.abs(curDiff), c) + ' ' + c.name + ' 차이(약 ' + nf0.format(Math.round(Math.abs(curDiff) * base / unit)) + '원)</span></b></div>';
+            '<span class="sm">' + curDiffTxt + '</span></b></div>';
     for (var m = 0; m < rows.length; m++){
       var x = rows[m];
       if (!x.ok){
