@@ -11,28 +11,29 @@
   gtag('config', 'G-T95BM1JP2H');
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>동계산 | 환전 계산기·오늘의 환율·금시세·여행 경비</title>
-<meta name="description" content="오늘의 환율 13개국을 한눈에 보고, 환전 수수료·DCC·ATM 인출 수수료를 반영한 실수령액을 계산합니다. 여행 경비, 더치페이와 금시세 계산기도 이용해 보세요.">
+<title>동계산 | 환전 계산기·환전 비용 비교·카드 수수료(DCC)·여행 경비</title>
+<meta name="description" content="오늘의 환율 13개국을 한눈에 보고, 환전 수수료·우대율·카드 수수료·DCC·ATM 인출 수수료를 반영한 실수령액을 계산합니다. 국내 은행·현지 환전소·ATM·트래블카드 비교와 여행 경비, 더치페이, 금시세 계산기도 이용해 보세요.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://open.er-api.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/style.css?v=20270101b">
 <link rel="stylesheet" href="assets/calculators.css?v=20261220a">
+<style>@media(min-width:900px){.home-tools{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
 <link rel="canonical" href="https://pickdaily.store/">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="동계산">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="동계산 | 환전 계산기·오늘의 환율·금시세·여행 경비">
-<meta property="og:description" content="오늘의 환율 13개국을 한눈에 보고, 환전 수수료·DCC·ATM 인출 수수료를 반영한 실수령액을 계산합니다. 여행 경비, 더치페이와 금시세 계산기도 이용해 보세요.">
+<meta property="og:title" content="동계산 | 환전 계산기·환전 비용 비교·카드 수수료(DCC)·여행 경비">
+<meta property="og:description" content="오늘의 환율 13개국을 한눈에 보고, 환전 수수료·우대율·카드 수수료·DCC·ATM 인출 수수료를 반영한 실수령액을 계산합니다. 국내 은행·현지 환전소·ATM·트래블카드 비교와 여행 경비, 더치페이, 금시세 계산기도 이용해 보세요.">
 <meta property="og:url" content="https://pickdaily.store/">
 <meta property="og:image" content="https://pickdaily.store/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="동계산 — 13개국 환전·여행경비·더치페이 계산기">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="동계산 | 환전 계산기·오늘의 환율·금시세·여행 경비">
-<meta name="twitter:description" content="오늘의 환율 13개국을 한눈에 보고, 환전 수수료·DCC·ATM 인출 수수료를 반영한 실수령액을 계산합니다. 여행 경비, 더치페이와 금시세 계산기도 이용해 보세요.">
+<meta name="twitter:title" content="동계산 | 환전 계산기·환전 비용 비교·카드 수수료(DCC)·여행 경비">
+<meta name="twitter:description" content="오늘의 환율 13개국을 한눈에 보고, 환전 수수료·우대율·카드 수수료·DCC·ATM 인출 수수료를 반영한 실수령액을 계산합니다. 국내 은행·현지 환전소·ATM·트래블카드 비교와 여행 경비, 더치페이, 금시세 계산기도 이용해 보세요.">
 <meta name="twitter:image" content="https://pickdaily.store/assets/og.png">
 <meta name="naver-site-verification" content="305963555db6f849e15162611a90f0224991f196" />
 <script type="application/ld+json">
@@ -153,6 +154,60 @@
       }
     },
     {
+      "@type": "WebApplication",
+      "@id": "https://pickdaily.store/exchange-compare.html#app",
+      "name": "동계산 환전 비용 비교 계산기",
+      "url": "https://pickdaily.store/exchange-compare.html",
+      "description": "원화 금액과 기준 환율·기본 수수료율·우대율을 넣으면 국내 은행·현지 환전소·해외 ATM·트래블카드로 바꿀 때 받는 외화와 가장 유리한 방법, 절약액을 비교합니다.",
+      "applicationCategory": "FinanceApplication",
+      "applicationSubCategory": "환전 수수료 비교 계산기",
+      "operatingSystem": "웹 브라우저 (Android, iOS, Windows, macOS)",
+      "browserRequirements": "JavaScript가 켜져 있어야 합니다.",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko-KR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "국내 은행·현지 환전소·해외 ATM·트래블카드 비교",
+        "환율 우대율 0·50·90·100% 반영",
+        "방법별 적용 환율·별도 수수료 직접 수정",
+        "가장 유리한 방법 배지와 절약액 계산"
+      ],
+      "publisher": {
+        "@id": "https://pickdaily.store/#org"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://pickdaily.store/card-fee.html#app",
+      "name": "동계산 해외 카드 결제·DCC 수수료 계산기",
+      "url": "https://pickdaily.store/card-fee.html",
+      "description": "현지 결제 금액과 기준 환율, 국제브랜드 수수료·카드사 해외서비스 수수료·DCC 가산 수수료율을 넣으면 현지 통화 결제와 원화결제(DCC)의 최종 원화 청구액과 차액을 계산합니다.",
+      "applicationCategory": "FinanceApplication",
+      "applicationSubCategory": "해외 카드 수수료 계산기",
+      "operatingSystem": "웹 브라우저 (Android, iOS, Windows, macOS)",
+      "browserRequirements": "JavaScript가 켜져 있어야 합니다.",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko-KR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "현지 통화 결제 vs 원화결제(DCC) 최종 청구액 비교",
+        "국제브랜드(Visa·Mastercard·JCB·AMEX) 수수료 반영",
+        "카드사 해외서비스 수수료·DCC 가산 수수료율 직접 수정",
+        "통화 5종(USD·JPY·VND·THB·EUR) 프리셋"
+      ],
+      "publisher": {
+        "@id": "https://pickdaily.store/#org"
+      }
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -160,7 +215,7 @@
           "name": "어떤 계산기가 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "13개국 환전, 금시세와 매매 금액, 여행 경비, 더치페이 정산을 계산할 수 있습니다."
+            "text": "13개국 환전, 환전 비용 비교, 카드 수수료·원화결제(DCC), 금시세와 매매 금액, 여행 경비, 더치페이 정산을 계산할 수 있습니다."
           }
         },
         {
@@ -379,8 +434,8 @@
   <section class="section"><div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Calculators</p>
-      <h2>계산기 4종</h2>
-      <p>환전과 금 거래에 드는 비용부터 여행 경비와 정산까지 계산해 보세요.</p>
+      <h2>계산기 6종</h2>
+      <p>환전·카드 수수료 비교부터 금 거래, 여행 경비와 정산까지 계산해 보세요.</p>
     </div>
     <div class="cards home-tools">
       <a class="tool" href="/fx.html?to=VND#calc">
@@ -407,14 +462,28 @@
         <p>공금과 개인 지출을 구분해 1인당 부담액과 주고받을 금액을 계산합니다.</p>
         <span class="go">계산하기 <span>→</span></span>
       </a>
+      <a class="tool" href="/exchange-compare.html">
+        <span class="ico">⇄</span>
+        <h3>환전 비용 비교</h3>
+        <p>국내 은행·현지 환전소·해외 ATM·트래블카드를 같은 금액으로 비교해 가장 유리한 방법과 절약액을 계산합니다.</p>
+        <span class="go">계산하기 <span>→</span></span>
+      </a>
+      <a class="tool" href="/card-fee.html">
+        <span class="ico">％</span>
+        <h3>카드 수수료·DCC</h3>
+        <p>해외 카드 결제의 국제브랜드·카드사 수수료와 원화결제(DCC) 가산금을 비교해 손해액을 계산합니다.</p>
+        <span class="go">계산하기 <span>→</span></span>
+      </a>
     </div>
     <div class="quicklinks">
       <a href="/fx.html#rates">오늘의 환율 13개국 →</a>
+      <a href="/exchange-compare.html">환전 비용 비교 →</a>
+      <a href="/card-fee.html">카드 수수료·DCC →</a>
       <a href="/fx.html#atm">ATM 인출 원화 환산 →</a>
       <a href="/hcmc-map.html">호치민 로컬 지도 26곳 →</a>
       <a href="/osaka-map.html">오사카 지도 20곳 →</a>
       <a href="/guide/vietnam-trip-budget-3nights.html">3박4일 경비 예시 보기 →</a>
-      <a href="/guide/">전체 가이드 13편 →</a>
+      <a href="/guide/">전체 가이드 30편 →</a>
     </div>
     <a class="blog-visit" href="https://blog.naver.com/lineagek7" target="_blank" rel="noopener noreferrer" aria-label="운영자 네이버 블로그 열기 · 테크픽, IT와 AI 실전 노트 (새 창)">
       <span aria-hidden="true" class="blog-n">N</span>
@@ -448,87 +517,63 @@
       <p>계산기와 함께 읽으면 실제로 쓰는 금액이 나옵니다.</p>
     </div>
     <div class="posts">
-      <a class="post" href="/guide/japan-trip-budget-3nights.html">
-        <span class="cat">경비·예산</span>
-        <h3>일본 3박 4일 경비 총정리 — 도쿄·오사카·후쿠오카</h3>
-        <p>100엔=825원 기준 2인 보통 도쿄 215만·오사카 174만·후쿠오카 141만 원.</p>
-        <time datetime="2026-12-25">2026-12-25</time>
+      <a class="post" href="/guide/exchange-rate-discount-90.html">
+        <span class="cat">환전·돈 관리</span>
+        <h3>환율 우대 90%의 정확한 의미와 실제 절약액</h3>
+        <p>기본 마진 1.75%면 실효 0.175%. 100만 원 기준 15,452원을 아낍니다.</p>
+        <time datetime="2027-01-02">2027-01-02</time>
       </a>
-      <a class="post" href="/guide/japan-transport-ic-pass-guide.html">
-        <span class="cat">교통·패스</span>
-        <h3>일본 교통카드·패스 정리 — 스이카·파스모·이코카, 실물 vs 모바일</h3>
-        <p>공항철도 요금과 도쿄 지하철 72시간권 2,000엔, 오사카 주유패스 3,500엔 본전 계산.</p>
-        <time datetime="2026-12-25">2026-12-25</time>
+      <a class="post" href="/guide/vietnam-vnd-money-bills.html">
+        <span class="cat">베트남</span>
+        <h3>베트남 돈 단위(동·VND)와 헷갈리는 지폐 구별법</h3>
+        <p>20,000동과 200,000동, 색과 0 개수로 구별하고 3초에 원화로 바꾸는 법.</p>
+        <time datetime="2027-01-02">2027-01-02</time>
       </a>
-      <a class="post" href="/guide/japan-tax-free-shopping-payment-guide.html">
-        <span class="cat">환전·결제</span>
-        <h3>일본 면세·결제·쇼핑 실전 가이드 — 2026년 11월 리팩드 방식</h3>
-        <p>출국 때 세관 키오스크부터. 돈키호테 0%·마쓰키요 3.3% 수수료와 DCC 대처.</p>
-        <time datetime="2026-12-25">2026-12-25</time>
+      <a class="post" href="/guide/vietnam-1million-won-exchange-plan.html">
+        <span class="cat">베트남</span>
+        <h3>베트남 100만 원 환전 계획 — 항목별 배분</h3>
+        <p>100만 원 = 17,793,594동. 공항 15만·시내 55만·ATM 20만·카드 10만 배분표.</p>
+        <time datetime="2027-01-02">2027-01-02</time>
       </a>
-      <a class="post" href="/guide/japan-yen-exchange-guide.html">
-        <span class="cat">환전·결제</span>
-        <h3>일본 엔화 환전, 트래블카드 vs 현금 수수료 비교</h3>
-        <p>100만 원 기준 네 경로. 엔화는 마진이 작고 결제 수단에서 갈립니다.</p>
-        <time datetime="2026-12-18">2026-12-18</time>
+      <a class="post" href="/guide/japan-exchange-amount-by-days.html">
+        <span class="cat">일본·태국</span>
+        <h3>일본 여행 환전 얼마 해야 할까 — 일수별 계산표</h3>
+        <p>3박 4일 1인 현금 5만~8만 엔. 현금 = 하루 12,000~16,000엔 × 일수 + 예비.</p>
+        <time datetime="2027-01-02">2027-01-02</time>
       </a>
-      <a class="post" href="/guide/thailand-baht-exchange-guide.html">
-        <span class="cat">환전·결제</span>
-        <h3>태국 바트 환전, 슈퍼리치 vs 은행 vs ATM 수수료 비교</h3>
-        <p>ATM 220바트 정액 수수료의 함정과 공항에서 바꿀 금액.</p>
-        <time datetime="2026-12-18">2026-12-18</time>
+      <a class="post" href="/guide/thailand-atm-fee-guide.html">
+        <span class="cat">일본·태국</span>
+        <h3>태국 ATM 출금 수수료 220바트 확인법과 인출 한도</h3>
+        <p>1회 220바트 정액, 한도 2만 바트. 5,000바트는 5.4%, 20,000바트는 2.1%.</p>
+        <time datetime="2027-01-02">2027-01-02</time>
       </a>
-      <a class="post" href="/guide/taiwan-china-payment-guide.html">
-        <span class="cat">환전·결제</span>
-        <h3>대만·중국 여행 결제, 알리페이·위챗페이 vs 현금</h3>
-        <p>대만은 카드+현금, 중국은 QR. 200위안 기준 수수료와 준비 3단계.</p>
-        <time datetime="2026-12-18">2026-12-18</time>
+      <a class="post" href="/guide/japan-convenience-store-atm.html">
+        <span class="cat">일본·태국</span>
+        <h3>일본 편의점 ATM(세븐은행·로손) 출금 방법과 수수료</h3>
+        <p>수수료 110~220엔, 1회 한도 10만 엔. 화면에서 Without conversion 선택.</p>
+        <time datetime="2027-01-02">2027-01-02</time>
       </a>
-      <a class="post" href="/guide/overseas-card-dcc-guide.html">
-        <span class="cat">환전·결제</span>
-        <h3>해외 카드결제 원화결제(DCC) 차단, 카드사별 설정</h3>
-        <p>100달러에 6,376원 차이. 카드사 앱에서 3분이면 막을 수 있습니다.</p>
-        <time datetime="2026-12-18">2026-12-18</time>
+      <a class="post" href="/guide/travel-budget-planning-order.html">
+        <span class="cat">환전·돈 관리</span>
+        <h3>해외여행 예산표 짜는 순서 5단계</h3>
+        <p>고정비→변동비→쇼핑→환전·수수료→예비비 10%. 2인 4박 5일 예시 247만 원.</p>
+        <time datetime="2027-01-02">2027-01-02</time>
       </a>
-      <a class="post" href="/guide/group-travel-split-guide.html">
-        <span class="cat">경비·예산</span>
-        <h3>단체 여행 경비 정산, 더치페이 실수 줄이는 5가지</h3>
-        <p>4인 3박4일 정산표와 송금 3건으로 끝내는 법.</p>
-        <time datetime="2026-12-18">2026-12-18</time>
+      <a class="post" href="/guide/danang-trip-budget-4nights.html">
+        <span class="cat">베트남</span>
+        <h3>다낭 4박 5일 여행 경비 — 1인·2인 예산표</h3>
+        <p>2인 보통 약 195만 원(1인 98만). 바나힐 입장 950,000동, 알뜰 1인 60만.</p>
+        <time datetime="2027-01-02">2027-01-02</time>
       </a>
-      <a class="post" href="/guide/gold-price-calculation-guide.html">
-        <span class="cat">금·시세</span>
-        <h3>금시세 24K·18K·14K 계산법, 팔 때 받는 금액</h3>
-        <p>1돈 3.75g, 18K 0.75, 14K 0.585. 공식 하나로 매입가 계산.</p>
-        <time datetime="2026-12-18">2026-12-18</time>
-      </a>
-      <a class="post" href="/guide/vietnam-grab-card-vs-cash-dcc.html">
-        <span class="cat">환전·결제</span>
-        <h3>그랩·식당 카드 결제 vs 현금, DCC 3~8% 피하는 법</h3>
-        <p>원화결제를 고르면 얼마가 더 나가는지, 그랩 4%는 얼마인지 금액별로 계산했습니다.</p>
-        <time datetime="2026-12-12">2026-12-12</time>
-      </a>
-      <a class="post" href="/guide/hochiminh-airport-exchange-vs-ben-thanh.html">
-        <span class="cat">환전·결제</span>
-        <h3>호치민 공항 환전 vs 벤탄시장, 어디서 바꿔야 하나</h3>
-        <p>공항과 시내의 환율 차이 1~5%를 원화 금액으로 바꿔 비교했습니다.</p>
-        <time datetime="2026-12-12">2026-12-12</time>
-      </a>
-      <a class="post" href="/guide/vietnam-atm-withdrawal-fee.html">
-        <span class="cat">환전·결제</span>
-        <h3>베트남 ATM 인출 수수료, 은행별로 얼마나 다른가</h3>
-        <p>정액 은행과 비율 은행의 차이, 트래블월렛·트래블로그 비교, DCC 거절법.</p>
-        <time datetime="2026-12-12">2026-12-12</time>
-      </a>
-      <a class="post" href="/guide/vietnam-trip-budget-3nights.html">
-        <span class="cat">경비·예산</span>
-        <h3>베트남 3박4일, 실제로 얼마 나올까 — 항목별 계산</h3>
-        <p>항공·숙소·식비·이동·환전 손실까지 넣은 2인·4인 시나리오.</p>
-        <time datetime="2026-12-12">2026-12-12</time>
+      <a class="post" href="/guide/card-overseas-fee-check.html">
+        <span class="cat">환전·돈 관리</span>
+        <h3>해외 결제 카드 수수료 확인법</h3>
+        <p>국제브랜드 1.0~1.4% + 카드사 0.18~0.3%. 내 카드 요율 3분 만에 찾기.</p>
+        <time datetime="2027-01-02">2027-01-02</time>
       </a>
     </div>
     <div class="quicklinks">
-      <a href="/guide/">전체 가이드 목록 보기 →</a>
+      <a href="/guide/">전체 가이드 30편 목록 보기 →</a>
     </div>
     <p class="note" style="margin-top:28px">환율은 무료 공개 API의 시장 기준 값으로 하루 단위로 갱신됩니다. 은행·환전소 고시 환율과는 수수료·마진만큼 차이가 있습니다. 계산기는 숫자를 직접 넣어 쓰는 방식이라, 은행 앱에서 본 환율을 그대로 넣어도 됩니다.</p>
   </div></section>
@@ -536,7 +581,7 @@
     <section class="faq">
       <h2>자주 묻는 질문</h2>
       <h3>Q. 어떤 계산기가 있나요?</h3>
-      <p>13개국 환전, 금시세와 매매 금액, 여행 경비, 더치페이 정산을 계산할 수 있습니다.</p>
+      <p>13개국 환전, 환전 비용 비교, 카드 수수료·원화결제(DCC), 금시세와 매매 금액, 여행 경비, 더치페이 정산을 계산할 수 있습니다.</p>
       <h3>Q. 13개국이 어느 나라인가요?</h3>
       <p>미국·일본·베트남·태국·중국·대만·프랑스(유로)·영국·필리핀·싱가포르·홍콩·인도네시아·호주입니다. 원화를 포함하면 14개 통화를 다룹니다.</p>
       <h3>Q. 회원가입이나 결제가 필요한가요?</h3>
@@ -557,6 +602,8 @@
   <div class="f-col">
     <h4>계산기</h4>
     <a href="/fx.html">환전 실수령액</a>
+    <a href="/exchange-compare.html">환전 비용 비교</a>
+    <a href="/card-fee.html">카드 수수료·DCC</a>
     <a href="/gold.html">금시세 계산기</a>
     <a href="/fx.html#atm">ATM 인출</a>
     <a href="/budget.html">여행 경비</a>

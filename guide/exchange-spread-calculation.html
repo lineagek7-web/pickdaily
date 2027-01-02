@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T95BM1JP2H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T95BM1JP2H');
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>환전 수수료(스프레드) 계산법 — 살 때·팔 때 마진과 왕복 비용 | 동계산</title>
+<meta name="description" content="환율 스프레드(환전 수수료)를 계산하는 공식과 살 때·팔 때 환율 차이로 왕복 비용을 구하는 법을 예시로 정리했습니다. 엔·바트·동·달러 계산 예시와 DCC·ATM 수수료와의 비교 포함.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css?v=20270101b">
+<link rel="canonical" href="https://pickdaily.store/guide/exchange-spread-calculation.html">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="동계산">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="환전 수수료(스프레드) 계산법 — 살 때·팔 때 마진과 왕복 비용 | 동계산">
+<meta property="og:description" content="환율 스프레드(환전 수수료)를 계산하는 공식과 살 때·팔 때 환율 차이로 왕복 비용을 구하는 법을 예시로 정리했습니다. 엔·바트·동·달러 계산 예시와 DCC·ATM 수수료와의 비교 포함.">
+<meta property="og:url" content="https://pickdaily.store/guide/exchange-spread-calculation.html">
+<meta property="og:image" content="https://pickdaily.store/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="동계산 — 13개국 환전·여행경비·더치페이 계산기">
+<meta property="article:published_time" content="2027-01-02T09:00:00+09:00">
+<meta property="article:section" content="환전·여행 돈 관리">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="환전 수수료(스프레드) 계산법 — 살 때·팔 때 마진과 왕복 비용 | 동계산">
+<meta name="twitter:description" content="환율 스프레드(환전 수수료)를 계산하는 공식과 살 때·팔 때 환율 차이로 왕복 비용을 구하는 법을 예시로 정리했습니다. 엔·바트·동·달러 계산 예시와 DCC·ATM 수수료와의 비교 포함.">
+<meta name="twitter:image" content="https://pickdaily.store/assets/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://pickdaily.store/#org",
+      "name": "동계산",
+      "alternateName": "pickdaily.store",
+      "url": "https://pickdaily.store/",
+      "email": "kwon980408@gmail.com",
+      "description": "환전·여행 경비·더치페이를 실제로 내는 돈 기준으로 계산하는 무료 웹 도구 사이트입니다. 13개국 환율에 수수료를 반영하고, 계산은 방문자의 브라우저 안에서만 이루어집니다.",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "kwon980408@gmail.com",
+          "availableLanguage": [
+            "ko"
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://pickdaily.store/guide/exchange-spread-calculation.html#article",
+      "headline": "환전 수수료(스프레드) 계산하는 방법",
+      "description": "환율 스프레드(환전 수수료)를 계산하는 공식과 살 때·팔 때 환율 차이로 왕복 비용을 구하는 법을 예시로 정리했습니다. 엔·바트·동·달러 계산 예시와 DCC·ATM 수수료와의 비교 포함.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2027-01-02",
+      "dateModified": "2027-01-02",
+      "articleSection": "환전·여행 돈 관리",
+      "author": {
+        "@id": "https://pickdaily.store/#org"
+      },
+      "publisher": {
+        "@id": "https://pickdaily.store/#org"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://pickdaily.store/guide/exchange-spread-calculation.html"
+      },
+      "isPartOf": {
+        "@id": "https://pickdaily.store/#website"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "스프레드"
+        },
+        {
+          "@type": "Thing",
+          "name": "환전 수수료"
+        },
+        {
+          "@type": "Thing",
+          "name": "환율"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "환전 스프레드는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "(적용 환율 − 매매기준율) ÷ 매매기준율 × 100입니다. 매매기준율 100엔 = 825원, 적용 환율 837원이면 (837 − 825) ÷ 825 × 100 = 1.45%입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "살 때와 팔 때 수수료가 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "은행은 살 때 환율을 높게, 팔 때 환율을 낮게 고시해 양쪽 모두 마진이 붙습니다. 예를 들어 100엔을 837원에 사서 813원에 팔면 왕복 2.91%가 사라집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "스프레드가 작은 곳이 항상 유리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. ATM 정액 수수료·송금 수수료·공항 할증이 붙으면 총비용이 커집니다. 표시 환율이 아니라 실제 받은 외화와 낸 원화로 계산한 실효 환율을 비교하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "100만 원을 바꿀 때 스프레드 1%는 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "약 1만 원입니다. 1.75%면 1만 7천 원 안팎입니다. 우대율을 적용하면 이 마진이 줄어듭니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://pickdaily.store/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://pickdaily.store/guide/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "환전 수수료(스프레드) 계산하는 방법",
+          "item": "https://pickdaily.store/guide/exchange-spread-calculation.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9908198911033922" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/"><span class="mark">₫</span>동계산</a>
+  <nav>
+    <a href="/fx.html">환전</a>
+    <a href="/gold.html">금시세</a>
+    <a href="/budget.html">경비</a>
+    <a href="/split.html">정산</a>
+    <a href="/guide/" aria-current="page">가이드</a>
+    <a href="/hcmc-map.html" class="nav-map" aria-label="호치민 지도"><span class="nm-long">호치민 지도</span><span class="nm-short">지도</span></a>
+    <a href="/osaka-map.html" class="nav-map nav-osaka" aria-label="오사카 지도"><span class="nm-long">오사카 지도</span><span class="nm-short">오사카</span></a>
+  </nav>
+</div></header>
+
+<main>
+  <div class="wrap narrow">
+    <nav class="crumb"><a href="/">홈</a><span>/</span><a href="/guide/">가이드</a></nav>
+    <article class="article">
+      <p class="eyebrow">Guide</p>
+      <h1>환전 수수료(스프레드) 계산하는 방법 — 살 때와 팔 때의 차이</h1>
+      <p class="meta">2027년 1월 2일 · 읽는 시간 6분 · 계산 기준: 가정 환율(100엔 = 825원, 1바트 = 42원, 100동 = 5.62원, 1달러 = 1,461원)</p>
+
+      <div class="toc">
+        <strong>세 줄 결론</strong>
+        <ol>
+          <li>스프레드는 <strong>(적용 환율 − 매매기준율) ÷ 매매기준율</strong>로 계산합니다. 100엔 = 825원일 때 837원에 바꿨다면 <strong>1.45%</strong>입니다.</li>
+          <li>같은 돈을 <strong>샀다가 다시 팔면</strong> 살 때 마진과 팔 때 마진이 두 번 붙습니다. 100엔 기준 왕복 <strong>2.91%</strong>가 사라집니다.</li>
+          <li>환전 스프레드 1~2%는 카드 DCC 3~8%보다 작습니다. <strong>스프레드보다 DCC를 먼저 막는 것</strong>이 돈을 아끼는 순서입니다.</li>
+        </ol>
+      </div>
+
+      <h2>1. 스프레드 공식 — 한 줄이면 끝</h2>
+      <p>환율 스프레드는 <strong>은행·환전소가 사고파는 가격의 차이</strong>이고, 우리 입장에서는 환전 수수료와 같습니다.</p>
+      <p><strong>스프레드율(%) = (적용 환율 − 매매기준율) ÷ 매매기준율 × 100</strong></p>
+      <p>예를 들어 매매기준율이 100엔 = 825원인데 은행 현찰 살 때 환율이 837원이면, (837 − 825) ÷ 825 × 100 = <strong>1.45%</strong>입니다. 100만 원을 바꿀 때 약 14,500원을 마진으로 낸다는 뜻입니다.</p>
+
+      <h2>2. 살 때와 팔 때 — 왕복하면 두 번 붙는다</h2>
+      <p>은행은 살 때 환율을 높게, 팔 때 환율을 낮게 고시합니다. 그래서 같은 통화를 샀다가 남아서 되팔면 <strong>마진을 두 번</strong> 냅니다.</p>
+      <div class="table-wrap"><table class="wide">
+        <thead><tr><th>통화</th><th class="num">매매기준율</th><th class="num">현찰 살 때(예시)</th><th class="num">현찰 팔 때(예시)</th><th class="num">살 때 마진</th><th class="num">왕복 마진</th></tr></thead>
+        <tbody>
+          <tr><td>일본 엔 (100엔)</td><td class="num">825원</td><td class="num">837원</td><td class="num">813원</td><td class="num">1.45%</td><td class="num">2.91%</td></tr>
+          <tr><td>태국 바트 (1바트)</td><td class="num">42원</td><td class="num">42.63원</td><td class="num">41.37원</td><td class="num">1.50%</td><td class="num">3.00%</td></tr>
+          <tr><td>베트남 동 (100동)</td><td class="num">5.62원</td><td class="num">5.70원</td><td class="num">5.54원</td><td class="num">1.42%</td><td class="num">2.85%</td></tr>
+          <tr><td>미국 달러 (1달러)</td><td class="num">1,461원</td><td class="num">1,486.57원</td><td class="num">1,435.43원</td><td class="num">1.75%</td><td class="num">3.50%</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note table-hint">표가 넓어 좌우로 넘겨 볼 수 있습니다.</p>
+      <p>100엔 기준으로 837원에 사서 813원에 되팔면, 100엔당 24원(2.91%)이 사라집니다. <strong>10만 엔을 남겨 되팔면</strong> 837,000원에 사서 813,000원을 받아 <strong>24,000원</strong> 손해입니다. 그래서 남은 외화는 되파는 대신 다음 여행용으로 둘지 고려해야 합니다. 자세한 방법은 <a href="/guide/leftover-foreign-currency-exchange.html">남은 외화 활용법</a>에 있습니다.</p>
+
+      <h2>3. 내가 낸 진짜 수수료는 "실효 환율"로 본다</h2>
+      <p>게시판 환율만 보면 어느 곳이 싼지 헷갈립니다. <strong>실효 환율 = 내가 낸 원화 ÷ 받은 외화 × 표시 단위</strong>로 비교하세요.</p>
+      <ul>
+        <li>100만 원을 내고 119,421엔을 받았다면 → 1,000,000 ÷ 119,421 × 100 = <strong>837.4원</strong>(100엔당). 기준 825원 대비 1.5% 마진입니다.</li>
+        <li>100만 원을 내고 17,487,562동을 받았다면 → 1,000,000 ÷ 17,487,562 × 100 = <strong>5.72원</strong>(100동당). 기준 5.62원 대비 1.75% 마진입니다.</li>
+      </ul>
+      <p>같은 원화로 받는 외화가 1%만 달라도 100만 원에서 1만 원 차이입니다. 표시 환율이 아니라 <strong>받은 외화 총액</strong>으로 비교하는 것이 정확합니다.</p>
+
+      <h2>4. 환전 스프레드 vs 다른 수수료</h2>
+      <div class="table-wrap"><table class="wide">
+        <thead><tr><th>비용</th><th class="num">규모(예시)</th><th>어디서 붙나</th></tr></thead>
+        <tbody>
+          <tr><td>환전 스프레드 (현찰)</td><td class="num">0.5~2%</td><td>환전할 때 한 번</td></tr>
+          <tr><td>해외 카드 이용 수수료</td><td class="num">1.2~1.5%</td><td>카드 결제마다</td></tr>
+          <tr><td>원화결제(DCC) 가산</td><td class="num">3~8%</td><td>결제·인출할 때마다</td></tr>
+          <tr><td>해외 ATM 수수료</td><td class="num">정액 110~220엔·220바트·5만~6만6천동</td><td>인출할 때마다</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note table-hint">표가 넓어 좌우로 넘겨 볼 수 있습니다.</p>
+      <p>스프레드는 한 번 내는 비용이고, DCC는 결제할 때마다 붙습니다. 결제가 많으면 <strong>DCC를 먼저 막는 것</strong>이 환전 스프레드를 1%p 낮추는 것보다 훨씬 큰 절약입니다.</p>
+
+      <h2>5. 스프레드가 작아도 손해가 커지는 경우</h2>
+      <ol>
+        <li><strong>작게 여러 번 바꾸기</strong> — 정액 수수료(ATM·송금)가 반복되면 비율이 커집니다. 필요 금액을 한 번에 바꾸세요.</li>
+        <li><strong>공항에서 바꾸기</strong> — 공항 환전소는 시내보다 1~5% 더 붙는 경우가 많습니다.</li>
+        <li><strong>덜 팔고 남기기</strong> — 남은 외화를 되팔면 왕복 마진이 두 번 붙습니다.</li>
+        <li><strong>트래블카드 수수료 무시</strong> — 충전·출금·해외 이용 수수료 조건을 확인하지 않으면 무료 혜택이 줄어듭니다.</li>
+      </ol>
+
+      <h2>6. 직접 계산하기</h2>
+      <p>공식에 숫자를 넣어 보거나, <a href="/exchange-compare.html">환전 비용 비교 계산기</a>에 금액·환율·수수료를 넣으면 방법별 손실이 자동으로 나옵니다. 오늘 환율 기준으로 바꿀 때 받는 금액은 <a href="/fx.html">환전 계산기</a>에서 확인하세요.</p>
+
+      <h2>7. 환전소·은행 게시판을 읽는 법</h2>
+      <p>환전소 게시판에는 보통 두 줄(사실 때·팔 때)이 적혀 있습니다. 내가 원화를 주고 외화를 받는 거래는 <strong>환전소 입장에서 "팔 때"</strong>이므로, 게시판의 낮은 숫자(현찰 살 때·매매기준율에 가까운 쪽)가 내가 적용받는 환율입니다.</p>
+      <ul>
+        <li><strong>단위 확인</strong> — 100동당・100엔당・1바트당인지 먼저 봅니다. 단위를 놓치면 100배 차이가 납니다.</li>
+        <li><strong>수수료 별도 표시</strong> — "수수료 별도"나 "Commission"이 적혀 있으면 환율에 더해 따로 붙습니다.</li>
+        <li><strong>기준 환율과 대조</strong> — 내가 가진 돈으로 받을 수 있는 기준 금액을 계산해 두고, 게시판 숫자로 받는 금액과 비교합니다. 차이를 기준 금액으로 나누면 내가 낸 마진율이 됩니다.</li>
+      </ul>
+      <p>예를 들어 100엔 = 825원이 기준인데 게시판 현찰 살 때가 837원이면, 마진은 1.45%입니다. 같은 날 다른 환전소가 829원을 적어 두었다면 마진은 0.48%로 더 쌉니다. 두 곳을 비교해 보는 것만으로 100만 원에서 1만 원 가까이 차이가 납니다.</p>
+
+      <section class="faq">
+      <h2>자주 묻는 질문</h2>
+      <h3>Q. 환전 스프레드는 어떻게 계산하나요?</h3>
+      <p>(적용 환율 − 매매기준율) ÷ 매매기준율 × 100입니다. 매매기준율 100엔 = 825원, 적용 환율 837원이면 (837 − 825) ÷ 825 × 100 = 1.45%입니다.</p>
+      <h3>Q. 살 때와 팔 때 수수료가 다른가요?</h3>
+      <p>은행은 살 때 환율을 높게, 팔 때 환율을 낮게 고시해 양쪽 모두 마진이 붙습니다. 예를 들어 100엔을 837원에 사서 813원에 팔면 왕복 2.91%가 사라집니다.</p>
+      <h3>Q. 스프레드가 작은 곳이 항상 유리한가요?</h3>
+      <p>아닙니다. ATM 정액 수수료·송금 수수료·공항 할증이 붙으면 총비용이 커집니다. 표시 환율이 아니라 실제 받은 외화와 낸 원화로 계산한 실효 환율을 비교하세요.</p>
+      <h3>Q. 100만 원을 바꿀 때 스프레드 1%는 얼마인가요?</h3>
+      <p>약 1만 원입니다. 1.75%면 1만 7천 원 안팎입니다. 우대율을 적용하면 이 마진이 줄어듭니다.</p>
+      </section>
+
+      <h2>참고한 기준</h2>
+      <ul>
+        <li>가정 환율과 살 때·팔 때 환율: 100엔 = 825원, 1바트 = 42원, 100동 = 5.62원, 1달러 = 1,461원 기준 예시</li>
+        <li>스프레드 범위: 국내 은행 현찰 살 때·팔 때 환율 고시 구조 기준</li>
+        <li>DCC 3~8%: 카드사·결제대행사 안내 범위</li>
+      </ul>
+      <p class="note">이 글의 숫자는 가정 환율·예시 기준입니다. 실제 요율·가격은 시점과 지점·카드 상품에 따라 달라지며, 최종 금액은 환전 영수증·ATM 화면·카드 명세서가 기준입니다.</p>
+
+      <h2>함께 읽기</h2>
+      <ul>
+        <li><a href="/guide/exchange-rate-discount-90.html">환율 우대 90%의 정확한 의미와 실제 절약액</a></li>
+        <li><a href="/guide/leftover-foreign-currency-exchange.html">여행 후 남은 외화 다시 환전·활용하는 법</a></li>
+        <li><a href="/exchange-compare.html">환전 비용 비교 계산기</a></li>
+        <li><a href="/fx.html">환전 계산기 — 실효 환율 확인</a></li>
+      </ul>
+    </article>
+  </div>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="f-brand">
+    <a class="logo" href="/"><span class="mark">₫</span>동계산</a>
+    <p>베트남 여행 전에 실제로 낼 돈을 계산하는 정보 사이트입니다. 계산은 브라우저 안에서만 이루어집니다.</p>
+  </div>
+  <div class="f-col">
+    <h4>계산기</h4>
+    <a href="/fx.html">환전 실수령액</a>
+    <a href="/exchange-compare.html">환전 비용 비교</a>
+    <a href="/card-fee.html">카드 수수료·DCC</a>
+    <a href="/gold.html">금시세 계산기</a>
+    <a href="/fx.html#atm">ATM 인출</a>
+    <a href="/budget.html">여행 경비</a>
+    <a href="/split.html">더치페이</a>
+  </div>
+  <div class="f-col">
+    <h4>사이트</h4>
+    <a class="blog-out" href="https://blog.naver.com/lineagek7" target="_blank" rel="noopener noreferrer" aria-label="운영자 네이버 블로그 (새 창)">네이버 블로그 <span aria-hidden="true">↗</span></a>
+    <a href="/guide/">가이드</a>
+    <a href="/hcmc-map.html">호치민 로컬 지도</a>
+    <a href="/osaka-map.html">오사카 맛집·명소 지도</a>
+    <a href="/about.html">소개</a>
+    <a href="/contact.html">문의</a>
+    <a href="/privacy.html">개인정보처리방침</a>
+    <a href="/terms.html">이용약관</a>
+  </div>
+  <p class="legal">동계산 · pickdaily.store — 환율·수수료는 금융사 고시에 따라 달라지며, 계산 결과는 참고값입니다.</p>
+</div></footer>
+</body>
+</html>

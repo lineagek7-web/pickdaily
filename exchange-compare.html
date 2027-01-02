@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T95BM1JP2H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T95BM1JP2H');
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>환전 비용 비교 계산기 | 국내 은행·현지 환전소·ATM·트래블카드 | 동계산</title>
+<meta name="description" content="원화 금액과 기준 환율·우대율을 넣으면 국내 은행·현지 환전소·해외 ATM·트래블카드로 바꿀 때 받는 금액과 가장 유리한 방법, 가장 불리한 방법 대비 절약액을 바로 비교합니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://open.er-api.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20270101b">
+<link rel="stylesheet" href="assets/calculators.css?v=20261220a">
+<link rel="canonical" href="https://pickdaily.store/exchange-compare.html">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="동계산">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="환전 비용 비교 계산기 | 국내 은행·현지 환전소·ATM·트래블카드 | 동계산">
+<meta property="og:description" content="원화 금액과 기준 환율·우대율을 넣으면 국내 은행·현지 환전소·해외 ATM·트래블카드로 바꿀 때 받는 금액과 가장 유리한 방법, 절약액을 바로 비교합니다.">
+<meta property="og:url" content="https://pickdaily.store/exchange-compare.html">
+<meta property="og:image" content="https://pickdaily.store/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="동계산 — 13개국 환전·여행경비·더치페이 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="환전 비용 비교 계산기 | 국내 은행·현지 환전소·ATM·트래블카드 | 동계산">
+<meta name="twitter:description" content="원화 금액과 기준 환율·우대율을 넣으면 국내 은행·현지 환전소·해외 ATM·트래블카드로 바꿀 때 받는 금액과 가장 유리한 방법, 절약액을 바로 비교합니다.">
+<meta name="twitter:image" content="https://pickdaily.store/assets/og.png">
+<style>
+.method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:4px}
+.method-card{border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;background:#fbfdf9;min-width:0}
+.method-card h3{margin:0 0 4px;font-size:15px;letter-spacing:-.03em;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.method-card .m-tag{font-size:10.5px;font-weight:700;color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.method-card label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:9px 0 4px}
+.method-card .field-unit input{height:42px;padding:0 42px 0 10px;font-size:15px;border-radius:11px}
+.method-card .field-unit .unit{right:10px;font-size:12px}
+.seg-cur .seg-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;padding:8px 4px}
+.seg-cur .seg-btn img{width:20px;height:14px;object-fit:cover;border-radius:3px;display:block;box-shadow:0 0 0 1px rgba(21,37,28,.08)}
+@media(max-width:520px){
+  .method-grid{grid-template-columns:1fr}
+  .method-card{padding:12px 12px 10px}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://pickdaily.store/#org",
+      "name": "동계산",
+      "alternateName": "pickdaily.store",
+      "url": "https://pickdaily.store/",
+      "email": "kwon980408@gmail.com",
+      "description": "환전·여행 경비·더치페이를 실제로 내는 돈 기준으로 계산하는 무료 웹 도구 사이트입니다. 13개국 환율에 수수료를 반영하고, 계산은 방문자의 브라우저 안에서만 이루어집니다.",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "kwon980408@gmail.com",
+          "availableLanguage": [
+            "ko"
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://pickdaily.store/exchange-compare.html#app",
+      "name": "동계산 환전 비용 비교 계산기",
+      "url": "https://pickdaily.store/exchange-compare.html",
+      "description": "원화 금액과 기준 환율·기본 수수료율·우대율을 넣으면 국내 은행·현지 환전소·해외 ATM·트래블카드로 바꿀 때 받는 외화와 가장 유리한 방법, 가장 불리한 방법 대비 절약액을 비교합니다.",
+      "applicationCategory": "FinanceApplication",
+      "applicationSubCategory": "환전 수수료 비교 계산기",
+      "operatingSystem": "웹 브라우저 (Android, iOS, Windows, macOS)",
+      "browserRequirements": "JavaScript가 켜져 있어야 합니다.",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko-KR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "국내 은행·현지 환전소·해외 ATM·트래블카드 비교",
+        "환율 우대율 0·50·90·100% 반영",
+        "방법별 적용 환율·별도 수수료 직접 수정",
+        "가장 유리한 방법 배지와 절약액 계산"
+      ],
+      "publisher": {
+        "@id": "https://pickdaily.store/#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "환율 우대 90%는 무슨 뜻인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "은행이 매매기준율에 붙이는 마진(스프레드)의 90%를 깎아 준다는 뜻입니다. 기본 수수료율이 1.75%라면 실효 수수료율은 0.175%가 됩니다. 환율 자체가 90% 할인되는 것은 아닙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 방법이 가장 유리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "금액·통화·우대율에 따라 달라집니다. 우대 90%를 받는 국내 은행은 실효 마진이 0.175% 안팎으로 낮아 시내 환전소와 비슷하거나 유리하고, 트래블카드는 수수료가 0%면 가장 유리합니다. 해외 ATM은 정액 수수료 때문에 소액일수록 불리합니다. 계산기에 숫자를 넣으면 가장 유리한 방법이 표시됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "해외 ATM은 언제 유리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "한 번에 많이 인출할수록 유리합니다. 일본 세븐뱅크 ATM 110~220엔, 태국 220바트, 베트남 5만~6만6천동처럼 정액 수수료가 붙기 때문입니다. 인출 한도까지 한 번에 뽑고 화면에서 원화 환산(DCC)은 거절하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "계산 결과가 실제와 다른 이유는?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "환율·수수료·우대율은 은행과 시점마다 달라집니다. 이 계산기는 입력한 가정 환율과 요율로 계산하는 참고 도구이며, 실제 수령액은 환전 영수증과 ATM 화면이 기준입니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://pickdaily.store/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "환전 비용 비교 계산기",
+          "item": "https://pickdaily.store/exchange-compare.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9908198911033922" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/"><span class="mark">₫</span>동계산</a>
+  <nav>
+    <a href="/fx.html">환전</a>
+    <a href="/gold.html">금시세</a>
+    <a href="/budget.html">경비</a>
+    <a href="/split.html">정산</a>
+    <a href="/guide/">가이드</a>
+    <a href="/hcmc-map.html" class="nav-map" aria-label="호치민 지도"><span class="nm-long">호치민 지도</span><span class="nm-short">지도</span></a>
+    <a href="/osaka-map.html" class="nav-map nav-osaka" aria-label="오사카 지도"><span class="nm-long">오사카 지도</span><span class="nm-short">오사카</span></a>
+  </nav>
+</div></header>
+
+<main>
+  <section class="page-head"><div class="wrap">
+    <p class="eyebrow">Exchange compare</p>
+    <h1>환전 비용 비교 계산기</h1>
+    <p class="lead">같은 100만 원을 바꿔도 국내 은행·현지 환전소·해외 ATM·트래블카드에 따라 받는 돈이 다릅니다. 금액과 환율을 넣으면 방법별로 받는 외화와 가장 유리한 방법, 가장 불리한 방법보다 얼마를 아끼는지 바로 보여줍니다.</p>
+  </div></section>
+
+  <section class="calc-block" id="calc" aria-label="환전 비용 비교 계산"><div class="wrap">
+    <div class="calc-layout">
+      <div class="panel">
+        <div class="panel-head"><span class="step">01</span><h2>금액과 기준 환율</h2></div>
+
+        <div class="field">
+          <label for="krw">바꿀 원화 금액</label>
+          <div class="field-unit">
+            <input id="krw" type="number" inputmode="numeric" value="1000000" min="0" step="10000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <div class="quick">
+            <button type="button" class="chip" data-fill="#krw" data-value="500000">50만</button>
+            <button type="button" class="chip" data-fill="#krw" data-value="1000000">100만</button>
+            <button type="button" class="chip" data-fill="#krw" data-value="2000000">200만</button>
+            <button type="button" class="chip" data-fill="#krw" data-value="3000000">300만</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>통화</label>
+          <div class="seg seg-cur" id="curSeg" role="group" aria-label="통화 선택">
+            <button type="button" class="seg-btn on" data-cur="VND"><img src="assets/flags/vn.png" alt="" width="20" height="14">동</button>
+            <button type="button" class="seg-btn" data-cur="JPY"><img src="assets/flags/jp.png" alt="" width="20" height="14">엔</button>
+            <button type="button" class="seg-btn" data-cur="THB"><img src="assets/flags/th.png" alt="" width="20" height="14">바트</button>
+            <button type="button" class="seg-btn" data-cur="USD"><img src="assets/flags/us.png" alt="" width="20" height="14">달러</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="baseRate" id="baseRateLabel">기준 환율 (원 / 100동)</label>
+          <div class="field-unit">
+            <input id="baseRate" type="number" inputmode="decimal" value="5.62" min="0" step="0.01" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <p class="note" id="rateSrc" role="status">예시 환율(가정)로 시작합니다. 오늘 기준 환율을 불러오는 중…</p>
+        </div>
+
+        <div class="panel-head" style="margin-top:24px"><span class="step">02</span><h2>국내 은행 환전 조건</h2></div>
+
+        <div class="field">
+          <label for="baseFee">기본 수수료율(스프레드) <span class="hint">— 현찰 살 때 마진</span></label>
+          <div class="field-unit">
+            <input id="baseFee" type="number" inputmode="decimal" value="1.75" min="0" step="0.05" autocomplete="off">
+            <span class="unit">%</span>
+          </div>
+          <div class="quick">
+            <button type="button" class="chip" data-fill="#baseFee" data-value="1.5">1.5%</button>
+            <button type="button" class="chip" data-fill="#baseFee" data-value="1.75">1.75%</button>
+            <button type="button" class="chip" data-fill="#baseFee" data-value="2.0">2.0%</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>환율 우대율</label>
+          <div class="seg mini" id="discSeg" role="group" aria-label="환율 우대율">
+            <button type="button" class="seg-btn" data-disc="0">0%</button>
+            <button type="button" class="seg-btn" data-disc="50">50%</button>
+            <button type="button" class="seg-btn on" data-disc="90">90%</button>
+            <button type="button" class="seg-btn" data-disc="100">100%</button>
+          </div>
+          <p class="note" id="discNote">실효 수수료율: 0.175% (기본 1.75% × (1 − 90%))</p>
+        </div>
+
+        <div class="panel-head" style="margin-top:24px"><span class="step">03</span><h2>비교할 방법 4가지</h2></div>
+        <p class="note" style="margin:-8px 0 12px">각 방법의 <strong>적용 환율</strong>과 <strong>별도 수수료</strong>를 직접 고쳐 쓸 수 있습니다. 국내 은행은 위 조건(기본 수수료율·우대율)으로 자동 계산됩니다.</p>
+
+        <div class="method-grid">
+          <div class="method-card">
+            <h3>국내 은행 <span class="m-tag">조건 자동</span></h3>
+            <label for="rDomestic">적용 환율 (원 / <span class="u-unit">100동</span>)</label>
+            <div class="field-unit"><input id="rDomestic" type="number" inputmode="decimal" min="0" step="0.0001" autocomplete="off"><span class="unit">원</span></div>
+            <label for="fDomestic">별도 수수료</label>
+            <div class="field-unit"><input id="fDomestic" type="number" inputmode="numeric" value="0" min="0" step="1000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div class="method-card">
+            <h3>현지 환전소</h3>
+            <label for="rLocal">적용 환율 (원 / <span class="u-unit">100동</span>)</label>
+            <div class="field-unit"><input id="rLocal" type="number" inputmode="decimal" min="0" step="0.01" autocomplete="off"><span class="unit">원</span></div>
+            <label for="fLocal">별도 수수료</label>
+            <div class="field-unit"><input id="fLocal" type="number" inputmode="numeric" value="0" min="0" step="1000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div class="method-card">
+            <h3>해외 ATM</h3>
+            <label for="rAtm">적용 환율 (원 / <span class="u-unit">100동</span>)</label>
+            <div class="field-unit"><input id="rAtm" type="number" inputmode="decimal" min="0" step="0.01" autocomplete="off"><span class="unit">원</span></div>
+            <label for="fAtm">별도 수수료 <span class="hint">(현지 ATM·카드사)</span></label>
+            <div class="field-unit"><input id="fAtm" type="number" inputmode="numeric" value="5000" min="0" step="1000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div class="method-card">
+            <h3>트래블카드</h3>
+            <label for="rCard">적용 환율 (원 / <span class="u-unit">100동</span>)</label>
+            <div class="field-unit"><input id="rCard" type="number" inputmode="decimal" min="0" step="0.01" autocomplete="off"><span class="unit">원</span></div>
+            <label for="fCard">별도 수수료</label>
+            <div class="field-unit"><input id="fCard" type="number" inputmode="numeric" value="0" min="0" step="1000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="result" aria-label="비교 결과">
+        <div class="result-top"><p class="eyebrow">Result</p><span class="tag" id="tagBest">가장 유리한 방법</span></div>
+        <div class="out" id="out" aria-live="polite">
+          <p class="empty">금액을 넣으면 바로 계산됩니다.</p>
+        </div>
+        <p class="note" style="margin:14px 0 0">계산은 브라우저 안에서만 이루어지며 입력값은 서버로 보내지 않습니다. 결과는 참고값이고, 실제 수령액은 환전 영수증·ATM 화면이 기준입니다.</p>
+      </aside>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap narrow">
+    <p class="eyebrow">How it works</p>
+    <h2>환율 우대 90%의 진짜 뜻</h2>
+    <p>많은 분이 "우대 90%"를 환율이 90% 싸지는 것으로 오해합니다. 실제로는 은행이 매매기준율에 붙이는 <strong>마진(스프레드)의 90%를 깎아 주는</strong> 것입니다. 기본 수수료율이 1.75%라면 우대 90%의 실효 수수료율은 1.75% × (1 − 0.9) = <strong>0.175%</strong>입니다.</p>
+    <div class="panel" style="margin:0 0 22px">
+      <p style="margin:0 0 6px"><strong>계산기 공식</strong></p>
+      <p style="margin:0 0 10px;font-weight:700">국내 은행 적용 환율 = 기준 환율 × (1 + 기본 수수료율 × (1 − 우대율))</p>
+      <p class="note" style="margin:0">방법별 받는 외화 = 원화 금액 ÷ 적용 환율 × 표시 단위 · 순비용 = 원화 금액 + 별도 수수료 − (받는 외화 × 기준 환율 ÷ 표시 단위) · 가장 유리한 방법 = 순비용이 가장 낮은 방법</p>
+    </div>
+
+    <h3>100만 원 비교표 — 100동 = 5.62원, 기본 수수료율 1.75%, 우대 90%</h3>
+    <p>계산기 기본값(금액 1,000,000원, 베트남 동, 기준 환율 5.62원, 기본 수수료율 1.75%, 우대 90%)으로 계산한 예시입니다. 아래 숫자는 <strong>가정 환율·예시 요율 기준</strong>이며 실제 요율은 시점·은행·지점에 따라 다릅니다.</p>
+    <div class="table-wrap"><table class="wide">
+      <thead><tr><th>방법</th><th class="num">적용 환율</th><th class="num">별도 수수료</th><th class="num">받는 동</th><th class="num">기준 환율 대비 순손실</th><th>판정</th></tr></thead>
+      <tbody>
+        <tr><td>국내 은행 (우대 90%)</td><td class="num">5.6298원</td><td class="num">0원</td><td class="num">17,762,510동</td><td class="num">1,747원</td><td>2위</td></tr>
+        <tr><td>현지 환전소</td><td class="num">5.64원</td><td class="num">0원</td><td class="num">17,730,496동</td><td class="num">3,546원</td><td>3위</td></tr>
+        <tr><td>해외 ATM</td><td class="num">5.62원</td><td class="num">5,000원</td><td class="num">17,793,594동</td><td class="num">5,000원</td><td>가장 불리</td></tr>
+        <tr><td><strong>트래블카드</strong></td><td class="num">5.62원</td><td class="num">0원</td><td class="num"><strong>17,793,594동</strong></td><td class="num">0원</td><td><strong>가장 유리</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note table-hint">표가 넓어 좌우로 넘겨 볼 수 있습니다.</p>
+    <p>위 예시에서 가장 유리한 방법(트래블카드)과 가장 불리한 방법(해외 ATM)의 차이는 <strong>5,000원</strong>, 받는 동의 차이는 63,098동(약 3,546원)입니다. 우대율이 0%라면 국내 은행 순손실이 17,199원으로 커져 가장 불리한 방법이 됩니다. 우대율이 내 조건에 맞는지 꼭 확인하세요.</p>
+
+    <h3>우대율만 바꿔 보면 (100만 원, 베트남 동)</h3>
+    <div class="table-wrap"><table class="wide">
+      <thead><tr><th class="num">우대율</th><th class="num">적용 환율</th><th class="num">받는 동</th><th class="num">기준 대비 손실</th><th class="num">아낀 금액</th></tr></thead>
+      <tbody>
+        <tr><td class="num">0%</td><td class="num">5.7184원</td><td class="num">17,487,562동</td><td class="num">17,199원</td><td class="num">—</td></tr>
+        <tr><td class="num">50%</td><td class="num">5.6692원</td><td class="num">17,639,251동</td><td class="num">8,674원</td><td class="num">8,525원</td></tr>
+        <tr><td class="num"><strong>90%</strong></td><td class="num">5.6298원</td><td class="num">17,762,510동</td><td class="num">1,747원</td><td class="num">15,452원</td></tr>
+        <tr><td class="num">100%</td><td class="num">5.6200원</td><td class="num">17,793,594동</td><td class="num">0원</td><td class="num">17,199원</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note table-hint">표가 넓어 좌우로 넘겨 볼 수 있습니다.</p>
+
+    <h2>방법별로 주의할 점</h2>
+    <div class="table-wrap"><table class="wide">
+      <thead><tr><th>방법</th><th>유리한 때</th><th>주의점</th></tr></thead>
+      <tbody>
+        <tr><td>국내 은행</td><td>우대율 50~100%, 큰 금액</td><td>우대 적용 후 실효 환율·창구 수수료 확인. 동(VND)처럼 기본 마진이 큰 통화는 남는 마진이 있음</td></tr>
+        <tr><td>현지 환전소</td><td>도착 후 남은 금액 전부</td><td>공항보다 시내가 1~5% 유리. 영업시간·영수증·지폐 상태 확인</td></tr>
+        <tr><td>해외 ATM</td><td>현금이 급할 때, 한도까지 한 번에</td><td>정액 수수료(1회 1,800~9,200원) · 화면에서 원화 환산(DCC) 거절</td></tr>
+        <tr><td>트래블카드</td><td>가맹점 결제·수수료 0% 조건 충족 시</td><td>충전 한도·ATM 출금 수수료 조건 확인. 결제 시 현지 통화(VND) 선택</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note table-hint">표가 넓어 좌우로 넘겨 볼 수 있습니다.</p>
+
+    <h2>환전 전 3분 체크리스트</h2>
+    <ul>
+      <li>은행 앱에서 내 <strong>환율 우대율</strong>을 확인했나요? (30~100%로 제각각입니다)</li>
+      <li>공항에서는 <strong>첫날 쓸 돈만</strong> 바꾸고 나머지는 시내에서 바꾸나요?</li>
+      <li>카드 결제 화면에서 <strong>현지 통화</strong>를 골랐나요? (원화를 고르면 DCC 3~8%가 붙습니다)</li>
+      <li>ATM은 <strong>한 번에 한도까지</strong> 뽑나요?</li>
+      <li>가져갈 카드의 <strong>해외 이용 수수료율</strong>과 DCC 차단 설정을 확인했나요?</li>
+    </ul>
+    <p>오늘 환율로 실수령액을 보려면 <a href="/fx.html">환전 계산기</a>를, 카드 결제·DCC 수수료는 <a href="/card-fee.html">해외 카드 결제·DCC 수수료 계산기</a>를 쓰세요. 여행 전체 경비는 <a href="/budget.html">여행 경비 계산기</a>에서 계산할 수 있습니다.</p>
+
+    <section class="faq">
+      <h2>자주 묻는 질문</h2>
+      <h3>Q. 환율 우대 90%는 무슨 뜻인가요?</h3>
+      <p>은행이 매매기준율에 붙이는 마진(스프레드)의 90%를 깎아 준다는 뜻입니다. 기본 수수료율이 1.75%라면 실효 수수료율은 0.175%가 됩니다. 환율 자체가 90% 할인되는 것은 아닙니다.</p>
+      <h3>Q. 어떤 방법이 가장 유리한가요?</h3>
+      <p>금액·통화·우대율에 따라 달라집니다. 우대 90%를 받는 국내 은행은 실효 마진이 0.175% 안팎으로 낮아 시내 환전소와 비슷하거나 유리하고, 트래블카드는 수수료가 0%면 가장 유리합니다. 해외 ATM은 정액 수수료 때문에 소액일수록 불리합니다. 계산기에 숫자를 넣으면 가장 유리한 방법이 표시됩니다.</p>
+      <h3>Q. 해외 ATM은 언제 유리한가요?</h3>
+      <p>한 번에 많이 인출할수록 유리합니다. 일본 세븐뱅크 ATM 110~220엔, 태국 220바트, 베트남 5만~6만6천동처럼 정액 수수료가 붙기 때문입니다. 인출 한도까지 한 번에 뽑고 화면에서 원화 환산(DCC)은 거절하세요.</p>
+      <h3>Q. 계산 결과가 실제와 다른 이유는?</h3>
+      <p>환율·수수료·우대율은 은행과 시점마다 달라집니다. 이 계산기는 입력한 가정 환율과 요율로 계산하는 참고 도구이며, 실제 수령액은 환전 영수증과 ATM 화면이 기준입니다.</p>
+    </section>
+
+    <h2>함께 읽기</h2>
+    <ul>
+      <li><a href="/guide/exchange-rate-discount-90.html">환율 우대 90%의 정확한 의미와 실제 절약액</a></li>
+      <li><a href="/guide/exchange-spread-calculation.html">환전 수수료(스프레드) 계산하는 방법</a></li>
+      <li><a href="/guide/airport-exchange-checklist.html">공항 환전 전 꼭 확인할 체크리스트 10가지</a></li>
+      <li><a href="/guide/vietnam-1million-won-exchange-plan.html">베트남 100만 원 환전 계획 — 항목별 배분</a></li>
+      <li><a href="/guide/leftover-foreign-currency-exchange.html">여행 후 남은 외화 다시 환전·활용하는 법</a></li>
+    </ul>
+    <p class="note">환율은 무료 공개 API(open.er-api.com → @fawazahmed0/currency-api)의 시장 환율을 불러와 채웁니다. 불러오지 못하면 예시 환율을 사용하며, 어느 경우든 직접 수정할 수 있습니다.</p>
+  </div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="f-brand">
+    <a class="logo" href="/"><span class="mark">₫</span>동계산</a>
+    <p>베트남 여행 전에 실제로 낼 돈을 계산하는 정보 사이트입니다. 계산은 브라우저 안에서만 이루어집니다.</p>
+  </div>
+  <div class="f-col">
+    <h4>계산기</h4>
+    <a href="/fx.html">환전 실수령액</a>
+    <a href="/exchange-compare.html">환전 비용 비교</a>
+    <a href="/card-fee.html">카드 수수료·DCC</a>
+    <a href="/gold.html">금시세 계산기</a>
+    <a href="/fx.html#atm">ATM 인출</a>
+    <a href="/budget.html">여행 경비</a>
+    <a href="/split.html">더치페이</a>
+  </div>
+  <div class="f-col">
+    <h4>사이트</h4>
+    <a class="blog-out" href="https://blog.naver.com/lineagek7" target="_blank" rel="noopener noreferrer" aria-label="운영자 네이버 블로그 (새 창)">네이버 블로그 <span aria-hidden="true">↗</span></a>
+    <a href="/guide/">가이드</a>
+    <a href="/hcmc-map.html">호치민 로컬 지도</a>
+    <a href="/osaka-map.html">오사카 맛집·명소 지도</a>
+    <a href="/about.html">소개</a>
+    <a href="/contact.html">문의</a>
+    <a href="/privacy.html">개인정보처리방침</a>
+    <a href="/terms.html">이용약관</a>
+  </div>
+  <p class="legal">동계산 · pickdaily.store — 환율·수수료는 금융사 고시에 따라 달라지며, 계산 결과는 참고값입니다.</p>
+</div></footer>
+
+<script src="assets/rate.js?v=20261215b"></script>
+<script>
+(function(){
+  'use strict';
+  function $(id){ return document.getElementById(id); }
+  function num(v){ var n = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isFinite(n) ? n : 0; }
+  var nf0 = new Intl.NumberFormat('ko-KR');
+  function round(v, d){ var p = Math.pow(10, d); return Math.round(v * p) / p; }
+  function rateStr(v){ return String(round(v, 4)); }
+
+  var CUR = {
+    VND: {code:'VND', name:'동',    unit:100, unitLabel:'100동', dec:0, step:'0.01', base:5.62, shopF:5.64/5.62, atmFee:5000, label:'원 / 100동'},
+    JPY: {code:'JPY', name:'엔',    unit:100, unitLabel:'100엔', dec:0, step:'0.1',  base:825,  shopF:828/825,   atmFee:1815, label:'원 / 100엔'},
+    THB: {code:'THB', name:'바트',  unit:1,   unitLabel:'1바트', dec:2, step:'0.01', base:42,   shopF:41.8/42,   atmFee:9240, label:'원 / 1바트'},
+    USD: {code:'USD', name:'달러',  unit:1,   unitLabel:'1달러', dec:2, step:'0.01', base:1461, shopF:1462/1461, atmFee:7305, label:'원 / 1달러'}
+  };
+  var state = { cur:'VND', disc:90, edited:{local:false, atm:false, card:false}, touched:false, live:false };
+
+  function curDef(){ return CUR[state.cur]; }
+  function fmtForeign(v, c){
+    try {
+      return v.toLocaleString('ko-KR', {minimumFractionDigits:c.dec, maximumFractionDigits:c.dec});
+    } catch(e){
+      return c.dec ? v.toFixed(c.dec) : nf0.format(Math.floor(v));
+    }
+  }
+  function lossText(loss){
+    var r = Math.round(loss);
+    if (r > 0) return '기준 환율 대비 ' + nf0.format(r) + '원 손해';
+    if (r < 0) return '기준 환율보다 ' + nf0.format(-r) + '원 유리';
+    return '기준 환율과 같음(손해 0원)';
+  }
+  function setUnitLabels(c){
+    var spans = document.querySelectorAll('.u-unit');
+    for (var i = 0; i < spans.length; i++) spans[i].textContent = c.unitLabel;
+    $('baseRateLabel').textContent = '기준 환율 (' + c.label + ')';
+    $('baseRate').step = c.step;
+  }
+  function updateDomestic(){
+    var c = curDef();
+    var base = num($('baseRate').value);
+    var bf = num($('baseFee').value);
+    var eff = bf * (1 - state.disc / 100);
+    if (!(base > 0)) { $('rDomestic').value = ''; $('discNote').textContent = '기준 환율을 입력하세요.'; return; }
+    var r = base * (1 + eff / 100);
+    $('rDomestic').value = rateStr(r);
+    $('discNote').textContent = '실효 수수료율: ' + String(round(eff, 4)) + '% (기본 ' + bf + '% × (1 − ' + state.disc + '%))';
+  }
+  function applyPreset(){
+    var c = curDef();
+    var base = c.base;
+    setUnitLabels(c);
+    $('baseRate').value = rateStr(base);
+    $('baseFee').value = '1.75';
+    $('rLocal').value = rateStr(base * c.shopF);
+    $('rAtm').value = rateStr(base);
+    $('rCard').value = rateStr(base);
+    $('fDomestic').value = '0';
+    $('fLocal').value = '0';
+    $('fAtm').value = String(c.atmFee);
+    $('fCard').value = '0';
+    state.edited = {local:false, atm:false, card:false};
+    updateDomestic();
+    calc();
+    markCur();
+  }
+  function markCur(){
+    var btns = document.querySelectorAll('#curSeg .seg-btn');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', btns[i].dataset.cur === state.cur);
+    var db = document.querySelectorAll('#discSeg .seg-btn');
+    for (var j = 0; j < db.length; j++) db[j].classList.toggle('on', Number(db[j].dataset.disc) === state.disc);
+  }
+  function markChips(){
+    var chips = document.querySelectorAll('.chip[data-fill]');
+    for (var i = 0; i < chips.length; i++){
+      var t = document.querySelector(chips[i].dataset.fill);
+      chips[i].classList.toggle('on', !!t && num(t.value) === num(chips[i].dataset.value));
+    }
+  }
+
+  function calc(){
+    var c = curDef();
+    var unit = c.unit;
+    var A = num($('krw').value);
+    var base = num($('baseRate').value);
+    var out = $('out');
+    if (!(A > 0) || !(base > 0)){
+      out.innerHTML = '<p class="empty">바꿀 원화 금액과 기준 환율(0보다 큰 값)을 넣으면 바로 계산됩니다.</p>';
+      $('tagBest').textContent = '가장 유리한 방법';
+      return;
+    }
+    var rows = [
+      {key:'domestic', name:'국내 은행',  rate:num($('rDomestic').value), fee:num($('fDomestic').value)},
+      {key:'local',    name:'현지 환전소', rate:num($('rLocal').value),    fee:num($('fLocal').value)},
+      {key:'atm',      name:'해외 ATM',   rate:num($('rAtm').value),      fee:num($('fAtm').value)},
+      {key:'card',     name:'트래블카드', rate:num($('rCard').value),     fee:num($('fCard').value)}
+    ];
+    var valid = [];
+    for (var i = 0; i < rows.length; i++){
+      var r = rows[i];
+      if (!(r.rate > 0)) { r.ok = false; continue; }
+      r.ok = true;
+      r.foreign = A / r.rate * unit;
+      r.value = r.foreign * base / unit;
+      r.cost = A + r.fee;
+      r.loss = r.cost - r.value;
+      r.eff = r.cost / r.foreign * unit;
+      valid.push(r);
+    }
+    if (!valid.length){
+      out.innerHTML = '<p class="empty">비교할 방법의 적용 환율을 하나 이상 입력하세요.</p>';
+      $('tagBest').textContent = '가장 유리한 방법';
+      return;
+    }
+    var best = valid[0], worst = valid[0];
+    for (var k = 1; k < valid.length; k++){
+      if (valid[k].loss < best.loss) best = valid[k];
+      if (valid[k].loss > worst.loss) worst = valid[k];
+    }
+    var saving = worst.loss - best.loss;
+    var curDiff = best.foreign - worst.foreign;
+    var html = '';
+    html += '<div class="row"><span>가장 유리한 방법</span><b class="big">' + best.name +
+            '<span class="sm">' + fmtForeign(best.foreign, c) + ' ' + c.name + ' · ' + lossText(best.loss) + '</span></b></div>';
+    html += '<div class="row"><span>가장 불리한 방법</span><b>' + worst.name +
+            '<span class="sm">' + fmtForeign(worst.foreign, c) + ' ' + c.name + '</span></b></div>';
+    html += '<div class="row"><span>가장 불리한 방법 대비 절약액</span><b>' + nf0.format(Math.round(saving)) + '원' +
+            '<span class="sm">' + fmtForeign(Math.abs(curDiff), c) + ' ' + c.name + ' 차이(약 ' + nf0.format(Math.round(Math.abs(curDiff) * base / unit)) + '원)</span></b></div>';
+    for (var m = 0; m < rows.length; m++){
+      var x = rows[m];
+      if (!x.ok){
+        html += '<div class="row"><span>' + x.name + '</span><b>환율을 입력하세요</b></div>';
+        continue;
+      }
+      var diff = Math.round(x.loss - best.loss);
+      var sub = (x === best) ? ('실효 환율 ' + rateStr(x.eff) + '원 · 가장 유리') : ('최선 대비 +' + nf0.format(Math.max(0, diff)) + '원');
+      var meta = '환율 ' + rateStr(x.rate) + '원' + (x.fee > 0 ? ' · 수수료 ' + nf0.format(x.fee) + '원' : '');
+      html += '<div class="row"><span>' + x.name + ' <small>' + meta + '</small></span><b>' + fmtForeign(x.foreign, c) + ' ' + c.name +
+              '<span class="sm">' + sub + '</span></b></div>';
+    }
+    out.innerHTML = html;
+    $('tagBest').textContent = '가장 유리: ' + best.name;
+    markChips();
+  }
+
+  document.addEventListener('click', function(ev){
+    if (!ev.target.closest) return;
+    var chip = ev.target.closest('.chip[data-fill]');
+    if (chip){
+      var target = document.querySelector(chip.dataset.fill);
+      if (target){ target.value = chip.dataset.value; target.dispatchEvent(new Event('input', {bubbles:true})); }
+      return;
+    }
+    var cb = ev.target.closest('#curSeg .seg-btn');
+    if (cb){
+      state.cur = cb.dataset.cur; state.touched = true; applyPreset();
+      return;
+    }
+    var db = ev.target.closest('#discSeg .seg-btn');
+    if (db){
+      state.disc = Number(db.dataset.disc); state.touched = true;
+      updateDomestic(); calc(); markCur();
+    }
+  });
+
+  $('krw').addEventListener('input', function(){ state.touched = true; calc(); markChips(); });
+  $('baseRate').addEventListener('input', function(){
+    state.touched = true;
+    var c = curDef(); var base = num($('baseRate').value);
+    if (base > 0){
+      if (!state.edited.local) $('rLocal').value = rateStr(base * c.shopF);
+      if (!state.edited.atm) $('rAtm').value = rateStr(base);
+      if (!state.edited.card) $('rCard').value = rateStr(base);
+    }
+    updateDomestic(); calc();
+  });
+  $('baseFee').addEventListener('input', function(){ state.touched = true; updateDomestic(); calc(); markChips(); });
+  $('rDomestic').addEventListener('input', function(){ state.touched = true; calc(); });
+  $('fDomestic').addEventListener('input', function(){ state.touched = true; calc(); });
+  $('rLocal').addEventListener('input', function(){ state.edited.local = true; state.touched = true; calc(); });
+  $('fLocal').addEventListener('input', function(){ state.touched = true; calc(); });
+  $('rAtm').addEventListener('input', function(){ state.edited.atm = true; state.touched = true; calc(); });
+  $('fAtm').addEventListener('input', function(){ state.touched = true; calc(); });
+  $('rCard').addEventListener('input', function(){ state.edited.card = true; state.touched = true; calc(); });
+  $('fCard').addEventListener('input', function(){ state.touched = true; calc(); });
+
+  applyPreset();
+
+  if (window.DCRate && typeof window.DCRate.load === 'function'){
+    window.DCRate.load(function(r){
+      if (r && r.live && !r.failed){
+        var codes = ['VND','JPY','THB','USD'];
+        for (var i = 0; i < codes.length; i++){
+          var code = codes[i];
+          var v = window.DCRate.rate(code);
+          if (!(v > 0)) continue;
+          var c = CUR[code];
+          var lb = v * c.unit;
+          if (!(lb > 0)) continue;
+          c.base = round(lb, 4);
+        }
+        state.live = true;
+        var d = (typeof window.DCRate.sourceDate === 'function') ? window.DCRate.sourceDate(r) : '';
+        $('rateSrc').textContent = '오늘 기준 환율(시장 환율' + (d ? ' · ' + d : '') + ')을 불러왔습니다. 직접 수정할 수 있습니다.';
+        if (!state.touched) applyPreset();
+      } else {
+        $('rateSrc').textContent = '오늘 환율을 불러오지 못해 예시 환율을 사용합니다. 직접 수정할 수 있습니다.';
+      }
+    });
+  } else {
+    $('rateSrc').textContent = '예시 환율(가정)을 사용합니다. 직접 수정할 수 있습니다.';
+  }
+})();
+</script>
+</body>
+</html>
